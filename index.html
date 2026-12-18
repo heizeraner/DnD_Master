@@ -917,6 +917,30 @@
 .cs-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-bottom:8px}
 .cs-big{font-size:20px;font-weight:700;color:var(--gold-bright);text-align:center;padding:4px;border:1px solid var(--border);border-radius:6px;background:var(--bg-dark)}
 .cs-atk{display:grid;grid-template-columns:2fr 70px 2fr 2fr 34px;gap:4px;margin-bottom:4px}
+/* ===== COMBAT MAP ===== */
+.cb-wrap{overflow-x:auto;padding-bottom:4px}
+.cb-map{display:grid;gap:2px;width:max-content;padding:8px;background:var(--bg-dark);border:1px solid var(--border);border-radius:10px}
+.cb-lbl{font-size:10px;color:var(--text-dim);display:flex;align-items:center;justify-content:center}
+.cb-cell{width:var(--cs);height:var(--cs);position:relative;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border-radius:4px;font-size:calc(var(--cs)*.55)}
+.cb-cell.alt{background:rgba(255,255,255,.07)}
+.cb-cell.t-wall{background:#2a2a30}.cb-cell.t-water{background:rgba(60,120,200,.35)}.cb-cell.t-cover{background:rgba(150,100,50,.35)}.cb-cell.t-difficult{background:rgba(70,140,60,.3)}.cb-cell.t-hazard{background:rgba(220,80,40,.3)}.cb-cell.t-door{background:rgba(180,140,60,.3)}.cb-cell.t-obstacle{background:rgba(120,120,120,.35)}
+.cb-ter{position:absolute;opacity:.6;font-size:calc(var(--cs)*.5)}
+.cb-tok{position:relative;z-index:1;width:88%;height:88%;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid;background:var(--bg-card)}
+.cb-tok.ally{border-color:var(--green)}.cb-tok.enemy{border-color:var(--red)}
+.cb-tok.cur{box-shadow:0 0 0 2px var(--gold),0 0 10px var(--gold);animation:cbp 1.4s infinite}
+.cb-tok.dead{opacity:.45;filter:grayscale(1)}.cb-tok.sel{outline:2px dashed #fff;outline-offset:2px}
+.cb-hp{position:absolute;left:10%;right:10%;bottom:-4px;height:4px;background:#0007;border-radius:2px;overflow:hidden}.cb-hp b{display:block;height:100%}
+@keyframes cbp{50%{box-shadow:0 0 0 2px var(--gold),0 0 18px var(--gold)}}
+.cb-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:3px 12px;font-size:12px;margin:10px 0}
+.cb-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.cb-chip{min-width:140px;border:1px solid var(--border);border-left:4px solid;border-radius:8px;padding:6px 8px;background:var(--bg-card);font-size:12px}
+.cb-chip.ally{border-left-color:var(--green)}.cb-chip.enemy{border-left-color:var(--red)}.cb-chip.cur{box-shadow:0 0 0 1px var(--gold);background:rgba(212,168,87,.12)}
+.cb-bar{height:6px;border-radius:3px;background:#0007;overflow:hidden;margin:4px 0}.cb-bar b{display:block;height:100%}
+.cb-res{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.cb-res button,.cb-res span.r{border:1px solid var(--border);border-radius:14px;padding:3px 10px;font-size:12px;background:var(--bg-card);color:var(--text);cursor:pointer}
+.cb-res .used{opacity:.45;text-decoration:line-through}
+.cb-card{margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:10px;background:rgba(0,0,0,.18)}
+.cb-card h5{margin:0 0 8px;color:var(--gold-bright);font-family:'MedievalSharp',serif;font-size:14px}
 </style>
 </head>
 <body>
@@ -1808,7 +1832,7 @@ function renderMessage(msg) {
           <span class="msg-name">${name}</span>
           <span class="msg-time">${time}</span>
         </div>
-        <div class="msg-content ${contentClass}">${html}</div>
+        <div class="msg-content ${contentClass}">${html}${msg.combat ? combatCardHTML(msg.combat) : ''}</div>
       </div>
     </div>
   `;
@@ -1998,7 +2022,7 @@ async function buildSystemPrompt() {
     prompt += '\nВикористовуй інформацію з цих файлів, коли гравець запитує про правила, монстрів, заклинання тощо. Якщо чогось немає в файлах, скажи: "У моїх джерелах цього не знайшов".\n';
   }
 
-  return dmInstruction + '\n\n' + APP_NOTE + (await toolNote()) + '\n\n' + prompt + '\n\n' + buildStateDump();
+  return dmInstruction + '\n\n' + APP_NOTE + (await toolNote()) + combatNote() + '\n\n' + prompt + '\n\n' + buildStateDump();
 }
 const APP_NOTE = "## Інтеграція із застосунком\nЗміни бази передавай прихованим блоком <dm_state> (формат нижче). Окрім combat, characters, inventory, у ньому можна передавати: quests, npcs, locations, spells, bestiary (масиви об'єктів; запис шукається за полем name й оновлюється, нові додаються; використовуй ті самі назви полів, що в даних бази нижче), chronicle (один об'єкт із полями session, date, summary, decisions, open, next — додається як запис Хроніки) і settings ({\"inGameDate\":\"...\",\"sessionNumber\":N}). Після блоку або перед ним у видимому тексті напиши один короткий рядок «Збережено: ...».";
 
@@ -2036,15 +2060,17 @@ async function callAI() {
 
     const data = await runAgent(messages);
     document.getElementById('typing-msg')?.remove();
-    const reply = applyDMState(data.choices?.[0]?.message?.content || 'ДМ замовк...');
+    const reply = await processReply(data.choices?.[0]?.message?.content || 'ДМ замовк...');
 
     db.chatHistory.push({
       role: 'assistant',
       name: 'Майстер Підземель',
       content: reply,
+      combat: takeCombatSnap(),
       time: Date.now()
     });
 
+    flushCbNotes();
     updateApiStatus(true);
   } catch (err) {
     document.getElementById('typing-msg')?.remove();
@@ -2709,58 +2735,6 @@ function deleteMonster(idx) {
 }
 
 /* ==================== COMBAT ==================== */
-function renderCombat() {
-  const body = document.getElementById('combat-view-body');
-  if (!db.combat.active) {
-    body.innerHTML = `
-      <div class="empty-state">
-        <div class="icon">⚔️</div>
-        <div class="title">Немає активного бою</div>
-        <p>ШІ-ДМ сам визначить початок бою за ходом гри. За потреби можна запустити вручну.</p>
-        <button class="btn primary" onclick="startCombat()" style="margin-top:12px;">▶️ Почати новий бій</button>
-      </div>
-    `;
-    return;
-  }
-  const c = db.combat;
-  body.innerHTML = `
-    <div class="info-card">
-      <h4>⚔️ Раунд ${c.round}</h4>
-      <div class="stat-row"><span class="label">Поточний хід:</span><span class="value highlight">${c.participants[c.currentTurn]?.name || '—'}</span></div>
-    </div>
-    <div class="info-card">
-      <h4>📋 Учасники (за ініціативою)</h4>
-      ${c.participants.map((p, i) => `
-        <div style="padding:8px;border-bottom:1px solid var(--border);${i === c.currentTurn ? 'background:rgba(212,168,87,0.1);' : ''}">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <strong style="color:${p.side === 'ally' ? 'var(--green)' : 'var(--red)'};">${i+1}. ${p.name}</strong>
-            <span style="color:var(--text-dim);font-size:11px;">ініціатива: ${p.initiative}</span>
-            ${i === c.currentTurn ? '<span style="color:var(--gold);">◄ ЗАРАЗ</span>' : ''}
-          </div>
-          <div style="font-size:12px;color:var(--text-dim);margin-top:4px;">
-            HP: ${p.hpCurrent}/${p.hpMax} | КЗ: ${p.ac} ${p.conditions ? '| Стан: ' + p.conditions : ''} ${p.reaction ? '| Реакція ✓' : ''}
-          </div>
-          <div style="display:flex;gap:4px;margin-top:6px;">
-            <button class="btn" onclick="editCombatant(${i})" style="padding:3px 8px;font-size:11px;">✏️</button>
-            <button class="btn danger" onclick="removeCombatant(${i})" style="padding:3px 8px;font-size:11px;">✕</button>
-          </div>
-        </div>
-      `).join('')}
-    </div>
-    <div style="display:flex;gap:8px;margin-top:12px;">
-      <button class="btn" onclick="addCombatant()">+ Додати учасника</button>
-      <button class="btn" onclick="rollInitiative()">🎲 Перекинути ініціативу</button>
-    </div>
-    ${c.log.length ? `
-      <div class="info-card" style="margin-top:12px;">
-        <h4>📜 Журнал бою</h4>
-        <div style="font-size:12px;max-height:200px;overflow-y:auto;">
-          ${c.log.slice().reverse().map(l => `<div style="padding:4px 0;border-bottom:1px solid var(--border);">${l}</div>`).join('')}
-        </div>
-      </div>
-    ` : ''}
-  `;
-}
 
 function startCombat() {
   db.combat = { active: true, round: 1, participants: [], currentTurn: 0, log: [] };
@@ -2784,8 +2758,8 @@ function endCombat() {
 }
 
 function nextRound() {
-  db.combat.currentTurn = (db.combat.currentTurn + 1) % db.combat.participants.length;
-  if (db.combat.currentTurn === 0) db.combat.round++;
+  { const P = db.combat.participants; let n = 0; do { db.combat.currentTurn = (db.combat.currentTurn + 1) % P.length; if (db.combat.currentTurn === 0) db.combat.round++; n++; } while (P[db.combat.currentTurn]?.dead && n <= P.length); }
+  { const _p = db.combat.participants[db.combat.currentTurn]; if (_p) { _p.used = {}; _p.reaction = false; } }
   db.combat.log.push(`Раунд ${db.combat.round}: хід ${db.combat.participants[db.combat.currentTurn].name}`);
   saveDB();
   renderCombat();
@@ -3422,18 +3396,33 @@ function applyState(s){
 function applyCombat(k){
   const C=db.combat;
   if(k.active===false){if(C.active){C.active=false;C.log.push(`--- Бій завершено (раунд ${C.round}) ---`);toast('🏁 ШІ завершив бій','info');}return;}
-  if(!C.active){Object.assign(C,{active:true,round:1,participants:[],currentTurn:0,log:['Бій розпочато (визначено ШІ)']});toast('⚔️ ШІ розпочав бій!','success');}
-  const P=C.participants,cur=P[C.currentTurn]?.name;
+  if(!C.active){Object.assign(C,{active:true,round:1,participants:[],currentTurn:0,log:['Бій розпочато (визначено ШІ)'],_fresh:true});toast('⚔️ ШІ розпочав бій!','success');}
+  if(k.grid)C.grid={w:Math.min(26,Math.max(4,(k.grid.w|0)||12)),h:Math.min(20,Math.max(3,(k.grid.h|0)||8))};
+  if(Array.isArray(k.terrain))C.terrain=k.terrain.filter(o=>o&&TERRAIN[o.t]).map(o=>({x:o.x|0,y:o.y|0,t:o.t}));
+  C.grid=C.grid||{w:12,h:8};C.terrain=C.terrain||[];
+  const P=C.participants,cur=P[C.currentTurn]?.name,moves=[];
   (k.participants||[]).forEach(p=>{
     let e=P.find(x=>x.name.toLowerCase()===String(p.name).toLowerCase());
-    if(!e){e={name:p.name,side:'enemy',initiative:10,hpMax:10,hpCurrent:10,ac:10,conditions:'',reaction:false};P.push(e);if(p.hpMax!==undefined&&p.hpCurrent===undefined)e.hpCurrent=p.hpMax;}
-    ['side','initiative','hpMax','hpCurrent','ac','conditions','reaction'].forEach(f=>{if(p[f]!==undefined)e[f]=p[f];});
+    if(!e){e={name:p.name,side:'enemy',initiative:null,hpMax:10,hpCurrent:10,ac:10,conditions:'',reaction:false};P.push(e);if(p.hpMax!==undefined&&p.hpCurrent===undefined)e.hpCurrent=p.hpMax;}
+    ['side','initiative','hpMax','hpCurrent','ac','conditions','reaction','icon','used','speed','dead'].forEach(f=>{if(p[f]!==undefined)e[f]=p[f];});
+    if(p.x!==undefined&&p.y!==undefined)moves.push([e,p.x|0,p.y|0,!!p.forced]);
     const pc=db.characters.find(c=>c.name===e.name);if(pc){e.side='ally';if(p.hpCurrent!==undefined)pc.hpCurrent=p.hpCurrent;}
   });
-  db.characters.forEach(c=>{if(!P.some(x=>x.name===c.name))P.push({name:c.name,side:'ally',initiative:Math.floor(Math.random()*20)+1+csMod(c.dex),hpMax:c.hpMax,hpCurrent:c.hpCurrent,ac:c.ac,conditions:c.conditions||'',reaction:false});});
+  db.characters.forEach(c=>{if(!P.some(x=>x.name===c.name))P.push({name:c.name,side:'ally',initiative:null,initBonus:(c.initiative??csMod(c.dex)),hpMax:c.hpMax,hpCurrent:c.hpCurrent,ac:c.ac,conditions:c.conditions||'',reaction:false});});
   (k.remove||[]).forEach(n=>{const i=P.findIndex(x=>x.name.toLowerCase()===String(n).toLowerCase());if(i>=0)P.splice(i,1);});
+  const rolled=[];P.forEach(q=>{if(q.initiative==null||isNaN(+q.initiative)){const r=Math.floor(Math.random()*20)+1,b=+q.initBonus||0;q.initiative=r+b;rolled.push(`${q.name} d20(${r})${b?sg(b):''}=${q.initiative}`);}});
+  P.forEach(q=>{if(q.side==='enemy'&&q.hpCurrent<=0)q.dead=true;});
+  if(k.clearDead){for(let i=P.length-1;i>=0;i--)if(P[i].dead&&P[i].side==='enemy')P.splice(i,1);}
   P.sort((a,b)=>b.initiative-a.initiative);
-  C.currentTurn=Math.max(0,P.findIndex(x=>x.name===(k.turn||cur)));
+  C.currentTurn=Math.max(0,P.findIndex(x=>x.name===(C._fresh?undefined:(k.turn||cur))));delete C._fresh;
+  if(rolled.length)cbNotes.push('🎲 Ініціатива (кидає ДМ автоматично): '+rolled.join(', ')+'. Порядок ходів: '+P.filter(q=>!q.dead).map(q=>q.name+' '+q.initiative).join(' → ')+'. Першим ходить '+(P[C.currentTurn]?.name||'—')+'.');
+  let guard=0;while(P[C.currentTurn]?.dead&&guard++<P.length)C.currentTurn=(C.currentTurn+1)%P.length;
+  const nowCur=P[C.currentTurn];if(nowCur&&nowCur.name!==cur){nowCur.used={};nowCur.reaction=false;}
+  if(k.grid)C.grid={w:Math.min(26,Math.max(4,(k.grid.w|0)||12)),h:Math.min(20,Math.max(3,(k.grid.h|0)||8))};
+  if(Array.isArray(k.terrain))C.terrain=k.terrain.filter(o=>o&&TERRAIN[o.t]).map(o=>({x:o.x|0,y:o.y|0,t:o.t}));
+  if(k.used&&nowCur){nowCur.used={...(nowCur.used||{}),...k.used};if(k.used.reaction!==undefined)nowCur.reaction=!!k.used.reaction;}
+  moves.forEach(([e,x,y,f])=>{if(P.includes(e))cbMove(C,e,x,y,{forced:f,cur,nowCur});});
+  cbEnsure(C);cbTouched=true;
   if(k.round)C.round=k.round;
   if(k.log)C.log.push(k.log);
 }
@@ -3653,6 +3642,162 @@ async function testApi(){
     if(r.ok)toast('✓ З\'єднання працює! Не забудьте зберегти налаштування.','success');
     else toast(`❌ Помилка ${r.status}: ${(await r.text()).slice(0,160)}`,'error');
   }catch(e){toast(P.local?'❌ Сервер недоступний або запит заблоковано (CORS). Див. підказку під полем.':'❌ Помилка з\'єднання. Перевірте endpoint та інтернет.','error');}
+}
+
+/* ==================== ВІЗУАЛІЗАЦІЯ БОЮ (СІТКА) ==================== */
+const TERRAIN={wall:['⬛','Стіна'],water:['🌊','Вода'],cover:['🪵','Укриття'],difficult:['🌿','Складна місцевість'],hazard:['🔥','Небезпека'],door:['🚪','Двері'],obstacle:['🪨','Перешкода']};
+const CB_L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const CB_ICONS=[[/гоблін|goblin/i,'👺'],[/вовк|wolf/i,'🐺'],[/скелет|skelet|зомбі|zombie/i,'☠️'],[/дракон|dragon|кобольд/i,'🐉'],[/орк|огр|ogre|троль|troll/i,'👹'],[/павук|spider/i,'🕷️'],[/щур|rat/i,'🐀'],[/бандит|розбійник|bandit|культист/i,'🗡️'],[/маг|чаклун|wizard|mage/i,'🧙'],[/лучник|archer/i,'🏹'],[/ведмід|bear/i,'🐻'],[/змій|змія|snake/i,'🐍'],[/привид|ghost|тінь/i,'👻'],[/кажан|bat/i,'🦇'],[/демон|devil|імп/i,'😈']];
+let cbSel=null;
+const cbCoord=(x,y)=>CB_L[x]+(y+1);
+const cbPct=p=>Math.max(0,Math.min(100,Math.round(100*(p.hpCurrent||0)/(p.hpMax||1))));
+const cbCol=pc=>pc>60?'#5cb85c':pc>30?'#d4a857':'#d9534f';
+function cbEnsure(c){
+  c.grid=c.grid||{w:12,h:8};c.terrain=c.terrain||[];const{w,h}=c.grid;
+  const occ=new Set(c.participants.filter(p=>p.x!=null).map(p=>p.x+','+p.y));
+  const rows=[];for(let n=0;n<h;n++)rows.push(Math.floor(h/2)+(n%2?-Math.ceil(n/2):Math.ceil(n/2)));
+  const ok=r=>r>=0&&r<h;
+  ['ally','enemy'].forEach(side=>{
+    const cols=side==='ally'?[1,2,0,3,4]:[w-2,w-3,w-1,w-4,w-5];
+    c.participants.filter(p=>p.side===side&&(p.x==null||p.y==null)).forEach(p=>{
+      outer:for(const cx of cols)for(const r of rows){const k=cx+','+r;
+        if(cx>=0&&cx<w&&ok(r)&&!occ.has(k)&&!c.terrain.some(o=>o.x===cx&&o.y===r&&o.t==='wall')){p.x=cx;p.y=r;occ.add(k);break outer;}}
+    });
+  });
+}
+const CB_RES=[['action','🗡️ Дія'],['bonus','⚡ Бонусна дія'],['move','👣 Рух'],['reaction','🛡️ Реакція']];
+function cbRemaining(p){const u=p.used||{};return CB_RES.filter(([k])=>!(k==='reaction'?(u.reaction||p.reaction):u[k])).map(([,l])=>l.replace(/^\S+\s/,'')).join(', ');}
+function cbToggle(k){const p=db.combat.participants[db.combat.currentTurn];if(!p)return;p.used=p.used||{};p.used[k]=!p.used[k];if(k==='reaction')p.reaction=p.used[k];saveDB();renderCombat();}
+function combatCardHTML(s){
+  const cur=s.participants[s.currentTurn];
+  return `<div class="cb-card"><h5>⚔️ Раунд ${s.round}${cur?' · хід: '+csE(cur.name):''}</h5><div class="cb-wrap">${cbMapHTML(s,28,false)}</div>${cbLegendHTML(s)}${cbTrackerHTML(s,false)}${cbResHTML(s,false)}</div>`;
+}
+let cbTouched=false;
+function takeCombatSnap(){if(!cbTouched||!db.combat.active)return undefined;cbTouched=false;const c=db.combat;return structuredClone({round:c.round,currentTurn:c.currentTurn,participants:c.participants,grid:c.grid,terrain:c.terrain});}
+function formatCombatStatusMini(){
+  const c=db.combat;cbEnsure(c);
+  return `<div class="info-card"><div class="stat-row"><span class="label">Раунд</span><span class="value highlight">${c.round}</span></div><div class="stat-row"><span class="label">Хід</span><span class="value">${csE(c.participants[c.currentTurn]?.name||'—')}</span></div></div><div class="cb-wrap">${cbMapHTML(c,22,false)}</div>${cbTrackerHTML(c,false)}${cbResHTML(c,false)}`;
+}
+
+/* ---- Контроль сітки ДМом, правила руху, мертві вороги ---- */
+const CB_NOMOVE=/схоплен|утримуван|знерухом|паралі|приголомш|непритом|без свідом|скам|grappled|restrained|paralyz|stunned|unconscious|incapacitated|petrified/i;
+const CB_PRONE=/збит|повален|prone/i;
+let cbNotes=[];
+function flushCbNotes(){cbNotes.splice(0).forEach(n=>db.chatHistory.push({role:'system',name:'Система',content:n,time:Date.now()}));}
+const cbSpeed=p=>((p.speed!=null?+p.speed:(db.characters.find(c=>c.name===p.name)?.speed??30))||0);
+const cbDead=p=>!!p.dead;
+function cbBlocked(C,x,y){const t=C.terrain.find(o=>o.x===x&&o.y===y);return x<0||y<0||x>=C.grid.w||y>=C.grid.h||!!(t&&(t.t==='wall'||t.t==='obstacle'));}
+function cbMove(C,e,x,y,o={}){
+  const hasOld=e.x!=null&&e.y!=null,occ=(cx,cy)=>C.participants.some(q=>q!==e&&!q.dead&&q.x===cx&&q.y===cy);
+  if(!hasOld||o.forced){if(!cbBlocked(C,x,y)&&!occ(x,y)){e.x=x;e.y=y;}return;}
+  if(x===e.x&&y===e.y)return;
+  const prone=CB_PRONE.test(e.conditions||''),u=e.used=e.used||{},note=t=>cbNotes.push(t);
+  const actor=o.cur===e.name||(o.nowCur&&o.nowCur.name===e.name);
+  const speed=cbSpeed(e)*(u.dash?2:1),spent=actor?(u.moveFt||0):0,budget=speed-spent,from=cbCoord(e.x,e.y);
+  if(CB_NOMOVE.test(e.conditions||'')){note(`⚠️ ${e.name} не може рухатися (стан: ${e.conditions}). Переміщення скасовано.`);return;}
+  if(budget<=0){note(`⚠️ ${e.name}: рух цього ходу вичерпано (${speed} фт). Переміщення ${from} → ${cbCoord(x,y)} скасовано.`);return;}
+  const hostile=q=>q!==e&&!q.dead&&q.side!==e.side&&q.x!=null;
+  const host=new Set(C.participants.filter(hostile).map(q=>q.x+','+q.y)),occS=new Set(C.participants.filter(q=>q!==e&&!q.dead&&q.x!=null).map(q=>q.x+','+q.y));
+  const dist=new Map([[e.x+','+e.y,0]]),Q=[[0,e.x,e.y]];
+  while(Q.length){Q.sort((a,b)=>a[0]-b[0]);const[d,cx,cy]=Q.shift();if(d>dist.get(cx+','+cy))continue;
+    for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;const nx=cx+dx,ny=cy+dy,k=nx+','+ny;
+      if(cbBlocked(C,nx,ny)||host.has(k))continue;
+      const t=C.terrain.find(r=>r.x===nx&&r.y===ny),nd=d+5*((t&&(t.t==='water'||t.t==='difficult'))?2:1)*(prone?2:1);
+      if(nd>budget)continue;if(!dist.has(k)||nd<dist.get(k)){dist.set(k,nd);Q.push([nd,nx,ny]);}}}
+  const tk=x+','+y;let best=null;
+  if(dist.has(tk)&&!occS.has(tk))best=[x,y];
+  else{let bd=1e9,bc=1e9;dist.forEach((c,k)=>{if(occS.has(k))return;const[cx,cy]=k.split(',').map(Number),dd=Math.max(Math.abs(cx-x),Math.abs(cy-y));if(dd<bd||(dd===bd&&c<bc)){bd=dd;bc=c;best=[cx,cy];}});}
+  if(!best||(best[0]===e.x&&best[1]===e.y)){note(`⚠️ ${e.name} не може дістатися ${cbCoord(x,y)}: ${hasOld&&host.size?'шлях перекрито ворогами/перешкодами':'недостатньо руху або шлях перекрито'} (швидкість ${speed} фт${spent?`, вже витрачено ${spent}`:''}). Залишається на ${from}.`);return;}
+  const cost=dist.get(best[0]+','+best[1]);
+  const adj=(a,b)=>Math.max(Math.abs(a.x-b[0]),Math.abs(a.y-b[1]))<=1;
+  if(!u.disengage)C.participants.filter(hostile).forEach(q=>{if(adj(q,[e.x,e.y])&&!adj(q,best)&&!CB_NOMOVE.test(q.conditions||'')&&!(q.used?.reaction||q.reaction))note(`⚔️ ${e.name} залишає зону досяжності ${q.name}: ${q.name} може атакувати можливості (реакція).`);});
+  e.x=best[0];e.y=best[1];
+  if(actor){u.moveFt=spent+cost;if(u.moveFt>=speed)u.move=true;}
+  if(best[0]!==x||best[1]!==y)note(`⚠️ ${e.name}: шлях до ${cbCoord(x,y)} неможливий (швидкість ${speed} фт${spent?`, вже витрачено ${spent}`:''}, місцевість/перешкоди). Дійшов до ${cbCoord(...best)} (${cost} фт).`);
+  else C.log.push(`${e.name}: ${from} → ${cbCoord(...best)} (${cost} фт)`);
+}
+function cbIcon(p){
+  if(p.dead)return '💀';if(p.hpCurrent<=0)return p.side==='ally'?'😵':'💀';if(p.icon)return p.icon;
+  if(p.side==='ally'){const c=db.characters.find(x=>x.name===p.name);return c?.portrait||'🛡️';}
+  const m=CB_ICONS.find(([r])=>r.test(p.name));return m?m[1]:'👾';
+}
+function cbMapHTML(c,cs=34,inter=false){
+  cbEnsure(c);const{w,h}=c.grid,cur=c.participants[c.currentTurn];
+  let g=`<div class="cb-map" style="--cs:${cs}px;grid-template-columns:18px repeat(${w},var(--cs))"><div></div>`+[...Array(w)].map((_,x)=>`<div class="cb-lbl">${CB_L[x]}</div>`).join('');
+  for(let y=0;y<h;y++){
+    g+=`<div class="cb-lbl">${y+1}</div>`;
+    for(let x=0;x<w;x++){
+      const t=c.terrain.find(o=>o.x===x&&o.y===y),here=c.participants.filter(q=>q.x===x&&q.y===y),p=here.find(q=>!q.dead)||here[0];
+      const idx=p?c.participants.indexOf(p):-1,dead=p&&(p.dead||p.hpCurrent<=0);
+      g+=`<div class="cb-cell${(x+y)%2?' alt':''}${t?' t-'+t.t:''}" ${inter?`onclick="cbCellClick(${x},${y})" style="cursor:pointer"`:''} title="${cbCoord(x,y)}${t?' · '+TERRAIN[t.t][1]:''}">${t&&t.t!=='wall'?`<span class="cb-ter">${TERRAIN[t.t][0]}</span>`:''}${p?`<span class="cb-tok ${p.side}${p===cur&&!p.dead?' cur':''}${dead?' dead':''}${inter&&cbSel===idx?' sel':''}" title="${csE(p.name)} · ${cbCoord(x,y)} · ${p.dead?'переможений':`HP ${p.hpCurrent}/${p.hpMax} · КЗ ${p.ac}`}">${cbIcon(p)}${dead?'':`<i class="cb-hp"><b style="width:${cbPct(p)}%;background:${cbCol(cbPct(p))}"></b></i>`}</span>`:''}</div>`;
+    }
+  }
+  return g+'</div>';
+}
+function cbLegendHTML(c){
+  const used=[...new Set(c.terrain.map(o=>o.t))].filter(t=>TERRAIN[t]),live=c.participants.filter(p=>!p.dead),dead=c.participants.filter(p=>p.dead);
+  return `<div class="cb-legend">${live.map(p=>`<div>${cbIcon(p)} <b style="color:${p.side==='ally'?'var(--green)':'var(--red)'}">${csE(p.name)}</b> <span style="color:var(--text-dim)">${p.x!=null?cbCoord(p.x,p.y):''}</span></div>`).join('')}
+  <div>🟢 зелена рамка: союзники</div><div>🔴 червона рамка: вороги</div><div>✨ золоте сяйво: чий хід</div><div>💀 переможений ворог (тіло не заважає руху)</div><div>😵 союзник без свідомості (0 HP)</div><div>▬ смужка під токеном: HP</div><div>Клітинка = 5 фт</div>${used.map(t=>`<div>${TERRAIN[t][0]} ${TERRAIN[t][1]}</div>`).join('')}</div>${dead.length?`<div style="font-size:12px;color:var(--text-dim)">💀 Переможені: ${dead.map(p=>csE(p.name)+(p.x!=null?' ('+cbCoord(p.x,p.y)+')':'')).join(', ')}</div>`:''}`;
+}
+function cbTrackerHTML(c,inter){
+  return `<div class="cb-chips">${c.participants.map((p,i)=>{if(p.dead)return '';const pc=cbPct(p),cur=i===c.currentTurn;
+    return `<div class="cb-chip ${p.side}${cur?' cur':''}"><div><span style="font-size:18px">${cbIcon(p)}</span> <b>${csE(p.name)}</b>${cur?' ◄':''}</div><div class="cb-bar"><b style="width:${pc}%;background:${cbCol(pc)}"></b></div><div>❤️ ${p.hpCurrent}/${p.hpMax} · 🛡️ ${p.ac} · ⚡${p.initiative} · 👣${cbSpeed(p)}</div>${p.conditions?`<div style="color:var(--gold)">⚠️ ${csE(p.conditions)}</div>`:''}${inter?`<div style="margin-top:4px;display:flex;gap:4px"><button class="btn" style="padding:2px 8px;font-size:11px" onclick="editCombatant(${i})">✏️</button><button class="btn danger" style="padding:2px 8px;font-size:11px" onclick="removeCombatant(${i})">✕</button></div>`:''}</div>`;}).join('')}</div>`;
+}
+function cbResHTML(c,inter){
+  const p=c.participants[c.currentTurn];if(!p||p.dead)return '';const u=p.used||{},left=Math.max(0,cbSpeed(p)*(u.dash?2:1)-(u.moveFt||0));
+  return `<div class="cb-res"><b style="font-size:12px">Хід: ${csE(p.name)}</b>${CB_RES.map(([k,l])=>{const d=k==='reaction'?(u.reaction||p.reaction):u[k],lab=l+(k==='move'?` (${left} фт)`:'');return inter?`<button class="${d?'used':''}" onclick="cbToggle('${k}')">${d?'✖':'●'} ${lab}</button>`:`<span class="r ${d?'used':''}">${d?'✖':'●'} ${lab}</span>`;}).join('')}${u.dash?'<span class="r">🏃 Ривок</span>':''}${u.disengage?'<span class="r">↩️ Відступ</span>':''}</div>`;
+}
+function cbCellClick(x,y){
+  if(!db.settings.manualCombat)return;
+  const c=db.combat,i=c.participants.findIndex(p=>p.x===x&&p.y===y&&!p.dead);
+  if(cbSel===null){if(i>=0){cbSel=i;renderCombat();}return;}
+  if(i>=0){cbSel=i===cbSel?null:i;renderCombat();return;}
+  const p=c.participants[cbSel],cp=c.participants[c.currentTurn];
+  cbMove(c,p,x,y,{cur:cp?.name,nowCur:cp});cbNotes.splice(0).forEach(n=>toast(n,'info'));cbSel=null;saveDB();renderCombat();
+}
+function cbClearDead(){const P=db.combat.participants;for(let i=P.length-1;i>=0;i--)if(P[i].dead&&P[i].side==='enemy')P.splice(i,1);if(db.combat.currentTurn>=P.length)db.combat.currentTurn=0;saveDB();renderCombat();toast('🧹 Тіла прибрано','info');}
+function combatNote(){
+  let t=`\n\n## Візуалізація й ходи в бою\n- Застосунок сам малює карту-сітку, ініціативу й HP після кожної твоєї відповіді в бою. НЕ виводь текстову таблицю бою (блок «⚔ РАУНД…» з інструкції не потрібен): пиши лише короткий наратив і запит про дії.\n- Бій ЗАВЖДИ починай блоком <dm_state> з combat.active:true і повним списком ворогів (name, side, hpMax, hpCurrent, ac, speed). Ініціативу за ВСІХ, включно з персонажем гравця, кидає програма автоматично: НЕ проси гравця кидати ініціативу, а після початку бою спирайся на порядок ходів, який програма повідомить у системному повідомленні.\n- СІТКОЮ КЕРУЄШ ТИ, не гравець. Гравець описує намір («підходжу до гобліна»), а ти обираєш клітинки й передаєш x, y у <dm_state>.combat.participants. Для карти: grid {"w":12,"h":8} (клітинка = 5 фт), terrain [{"x":3,"y":2,"t":"wall"}] (t: wall, water, cover, difficult, hazard, door, obstacle; передавай повний список, коли місцевість створюється чи змінюється), у учасників x, y (з 0; x — колонка A=0, y — рядок 1=0), icon (emoji), speed (фт; для ворогів з бестіарію).\n- ПРАВИЛА РУХУ (програма їх перевіряє й обрізає неможливі переміщення, повідомляючи тебе системним повідомленням; враховуй їх): клітинка = 5 фт, діагональ теж 5 фт; складна місцевість і вода коштують подвійно; повалений — рух удвічі дорожчий; не можна проходити крізь живих ворогів, стіни й перешкоди; не можна закінчувати рух у зайнятій клітинці; схоплений, паралізований, непритомний тощо мають швидкість 0. Ривок: used.dash:true подвоює рух. Відступ: used.disengage:true знімає атаки можливості; без нього вихід із зони досяжності ворога провокує атаку можливості (програма попередить, рішення за тобою). Примусове переміщення (поштовх, телепорт): "forced":true у учасника.\n- Облік ресурсів ходу: у combat.used передавай {"action":true,"bonus":false,"reaction":false,"dash":false,"disengage":false} для учасника, чий зараз хід (true = використано); витрати руху програма рахує сама.\n- МЕРТВІ: ворог із HP ≤ 0 помирає; програма позначає його 💀 на карті й пропускає в черзі, а тіло не блокує рух. Союзників і персонажів гравців на 0 HP НЕ вбивай автоматично: став conditions «без свідомості», веди рятівні кидки від смерті; "dead":true лише при справжній смерті. "clearDead":true прибирає тіла ворогів з поля. Коли всіх ворогів переможено, заверши бій ({"combat":{"active":false}}), нарахуй XP і трофеї.\n- ОБОВ'ЯЗКОВО: після кожної дії гравця в його хід, якщо в нього лишилася невикористана дія, бонусна дія чи рух (або доречна реакція), завершуй відповідь питанням: «Бажаєте ще щось зробити цього ходу? Залишилось: …». Не передавай хід наступному, доки гравець не скаже, що завершив хід або ресурси вичерпано. Ходи ворогів і НПС веди без таких питань.\n`;
+  const c=db.combat;
+  if(c.active&&c.participants.length){cbEnsure(c);const p=c.participants[c.currentTurn],u=p?.used||{};
+    t+=`\n### Зараз триває бій\nПоле ${c.grid.w}×${c.grid.h}. Учасники: ${c.participants.map(q=>`${q.name} ${q.x!=null?cbCoord(q.x,q.y):'?'} HP ${q.hpCurrent}/${q.hpMax} швидк. ${cbSpeed(q)}${q.dead?' (МЕРТВИЙ)':''}`).join('; ')}. Місцевість: ${c.terrain.length?c.terrain.map(o=>cbCoord(o.x,o.y)+' '+o.t).join(', '):'відкрита'}.\n`+(p?`Хід: ${p.name}. Ще не використано: ${cbRemaining(p)||'нічого'}. Руху лишилось: ${Math.max(0,cbSpeed(p)*(u.dash?2:1)-(u.moveFt||0))} фт.\n`:'');
+    const en=c.participants.filter(q=>q.side==='enemy');if(en.length&&en.every(q=>q.dead))t+='Усіх ворогів переможено: заверши бій (active:false), нарахуй XP/трофеї.\n';}
+  return t;
+}
+function renderCombat(){
+  const body=document.getElementById('combat-view-body');
+  if(!db.combat.active){
+    body.innerHTML=`<div class="empty-state"><div class="icon">⚔️</div><div class="title">Немає активного бою</div><p>ШІ-ДМ сам визначить початок бою за ходом гри. За потреби можна запустити вручну.</p><button class="btn primary" onclick="startCombat()" style="margin-top:12px;">▶️ Почати новий бій</button></div>`;return;
+  }
+  const c=db.combat,man=!!db.settings.manualCombat;cbEnsure(c);
+  body.innerHTML=`
+    <div class="info-card"><h4>⚔️ Раунд ${c.round} · хід: ${csE(c.participants[c.currentTurn]?.name||'—')}</h4>${cbResHTML(c,man)}
+      <div class="cb-wrap">${cbMapHTML(c,38,man)}</div>
+      <div style="font-size:11px;color:var(--text-dim);margin-top:4px">${man?'Ручний режим: клік по токену, потім по порожній клітинці. Рух перевіряється за правилами.':'Сіткою керує ШІ-ДМ: він розставляє й рухає токени за правилами.'}</div>
+      ${cbLegendHTML(c)}</div>
+    <div class="info-card"><h4>📋 Ініціатива</h4>${cbTrackerHTML(c,man)}
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${man?'<button class="btn" onclick="nextRound()">⏭️ Наступний хід</button><button class="btn" onclick="addCombatant()">+ Учасник</button><button class="btn" onclick="rollInitiative()">🎲 Ініціатива</button>':''}<button class="btn" onclick="cbClearDead()">🧹 Прибрати тіла</button></div>
+      <label style="display:block;margin-top:10px;font-size:12px;color:var(--text-dim)"><input type="checkbox" ${man?'checked':''} onchange="db.settings.manualCombat=this.checked;saveDB();renderCombat()"> 🔧 Ручне керування (я сам Майстер)</label></div>
+    ${c.log.length?`<div class="info-card"><h4>📜 Журнал бою</h4><div style="font-size:12px;max-height:200px;overflow-y:auto;">${c.log.slice().reverse().map(l=>`<div style="padding:4px 0;border-bottom:1px solid var(--border);">${csE(l)}</div>`).join('')}</div></div>`:''}`;
+}
+
+/* ---- Страховка: автоматичне витягування стану з відповіді ДМа + авто-ініціатива ---- */
+const EXTRACT_RE=/ініціатив|раунд|\bбій|бою|атак|шкод|хіт|\bHP\b|влуч|промах|заклинан|нагород|\bXP\b|досвід|квест|знайш|отрима|пошкод|гоблін|скелет|вовк|ворог/i;
+async function processReply(raw){
+  const had=/<dm_state>|```dm_state/i.test(raw);
+  const clean=applyDMState(raw);
+  if(!had&&(db.combat.active||EXTRACT_RE.test(clean))){
+    try{const st=await extractState(clean);if(st){applyState(st);toast('⚙️ Стан гри оновлено автоматично','info');}}catch(e){console.warn('extract',e);}
+  }
+  return clean;
+}
+async function extractState(reply){
+  const last=[...db.chatHistory].reverse().find(m=>m.role==='user')?.content||'';
+  const sys=`Ти — службовий аналізатор гри D&D. Із репліки Майстера витягни ЗМІНИ СТАНУ гри й поверни ЛИШЕ один валідний JSON (без пояснень і markdown) такого формату: {"combat":{"active":true,"round":1,"turn":"Ім'я","participants":[{"name":"Гоблін","side":"enemy","hpMax":7,"hpCurrent":7,"ac":15,"speed":30,"icon":"👺","x":9,"y":3}],"grid":{"w":12,"h":8},"terrain":[{"x":3,"y":2,"t":"wall"}],"remove":[],"log":"коротко"},"characters":[{"name":"","hpCurrent":0,"conditions":"","xp":0}],"inventory":[{"owner":"","name":"","quantity":1,"op":"add"}],"quests":[],"npcs":[]}. Правила: вказуй лише те, що ЯВНО сталося або задано в репліці; якщо змін немає, поверни {}. Якщо в репліці починається бій: combat.active=true, додай усіх ворогів зі статблоку (name, side:"enemy", hpMax, hpCurrent, ac, speed, icon), розстав токени x,y на полі grid (союзники ліворуч, вороги праворуч; персонажів гравців додасть програма) і за потреби terrain (t: wall, water, cover, difficult, hazard, door, obstacle; якщо місцевість не описана, terrain не вказуй). Ініціативу НЕ вигадуй: її кидає програма. Якщо бій закінчився: {"combat":{"active":false}}.`;
+  const ctx=`Поточний стан:\n${JSON.stringify({combat:db.combat,characters:db.characters.map(c=>({name:c.name,hpCurrent:c.hpCurrent,hpMax:c.hpMax}))})}\n\nПовідомлення гравця: ${last}\n\nРепліка Майстера:\n${reply}`;
+  const raw=await aiRaw([{role:'system',content:sys},{role:'user',content:ctx}],1500);
+  const a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a<0||b<a)return null;
+  const j=JSON.parse(raw.slice(a,b+1));return Object.keys(j).length?j:null;
 }
 
 init();
