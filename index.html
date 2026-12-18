@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>⚔️ ДМ D&D 5e — Майстер Підземель</title>
+<title>⚔️ DM D&D 5e — Dungeon Master</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -925,72 +925,72 @@
   <!-- LEFT PANEL: Navigation -->
   <aside class="left-panel">
     <div class="logo">
-      <h1>⚔️ ДМ D&D</h1>
-      <div class="subtitle">Майстер Підземель</div>
+      <h1>⚔️ DM D&D</h1>
+      <div class="subtitle">Dungeon Master</div>
     </div>
     <nav class="nav">
-      <div class="nav-section">Гра</div>
+      <div class="nav-section">Game</div>
       <div class="nav-item active" data-view="chat">
-        <span class="icon">💬</span><span>Чат з ДМом</span>
+        <span class="icon">💬</span><span>DM Chat</span>
       </div>
       <div class="nav-item" data-view="combat">
-        <span class="icon">⚔️</span><span>Бій</span>
+        <span class="icon">⚔️</span><span>Combat</span>
       </div>
 
-      <div class="nav-section">Світ</div>
+      <div class="nav-section">World</div>
       <div class="nav-item" data-view="characters">
-        <span class="icon">🧙</span><span>Персонажі</span>
+        <span class="icon">🧙</span><span>Characters</span>
         <span class="badge" id="badge-chars">0</span>
       </div>
       <div class="nav-item" data-view="npcs">
-        <span class="icon">👥</span><span>НПС</span>
+        <span class="icon">👥</span><span>NPCs</span>
         <span class="badge" id="badge-npcs">0</span>
       </div>
       <div class="nav-item" data-view="quests">
-        <span class="icon">📜</span><span>Квести</span>
+        <span class="icon">📜</span><span>Quests</span>
         <span class="badge" id="badge-quests">0</span>
       </div>
       <div class="nav-item" data-view="world">
-        <span class="icon">🗺️</span><span>Світ</span>
+        <span class="icon">🗺️</span><span>World</span>
       </div>
 
-      <div class="nav-section">Ресурси</div>
+      <div class="nav-section">Resources</div>
       <div class="nav-item" data-view="inventory">
-        <span class="icon">🎒</span><span>Інвентар</span>
+        <span class="icon">🎒</span><span>Inventory</span>
       </div>
       <div class="nav-item" data-view="spells">
-        <span class="icon">✨</span><span>Заклинання</span>
+        <span class="icon">✨</span><span>Spells</span>
       </div>
       <div class="nav-item" data-view="bestiary">
-        <span class="icon">🐉</span><span>Бестіарій</span>
+        <span class="icon">🐉</span><span>Bestiary</span>
       </div>
 
-      <div class="nav-section">Матеріали</div>
+      <div class="nav-section">Materials</div>
       <div class="nav-item" data-view="library">
-        <span class="icon">📚</span><span>Бібліотека</span>
+        <span class="icon">📚</span><span>Library</span>
         <span class="badge" id="badge-files">0</span>
       </div>
 
-      <div class="nav-section">Записи</div>
+      <div class="nav-section">Records</div>
       <div class="nav-item" data-view="chronicle">
-        <span class="icon">📖</span><span>Хроніка</span>
+        <span class="icon">📖</span><span>Chronicle</span>
       </div>
       <div class="nav-item" data-view="dice">
-        <span class="icon">🎲</span><span>Кидки кубів</span>
+        <span class="icon">🎲</span><span>Dice Rolls</span>
       </div>
 
-      <div class="nav-section">Система</div>
+      <div class="nav-section">System</div>
       <div class="nav-item" data-view="settings">
-        <span class="icon">⚙️</span><span>Налаштування</span>
+        <span class="icon">⚙️</span><span>Settings</span>
       </div>
     </nav>
     <div class="sidebar-footer">
       <div class="save-indicator">
         <div class="save-dot"></div>
-        <span id="save-status">Автозбереження активне</span>
+        <span id="save-status">Autosave active</span>
       </div>
-      <div id="folder-status" class="save-indicator" style="cursor:pointer" onclick="folderMenu()" title="Папка кампанії">📁 Папку не вибрано (клік)</div>
-      <button class="btn" onclick="manualSave()" style="width:100%;font-size:12px;">💾 Зберегти зараз</button>
+      <div id="folder-status" class="save-indicator" style="cursor:pointer" onclick="folderMenu()" title="Campaign folder">📁 No folder selected (click)</div>
+      <button class="btn" onclick="manualSave()" style="width:100%;font-size:12px;">💾 Save now</button>
     </div>
   </aside>
 
@@ -999,35 +999,35 @@
     <!-- CHAT VIEW -->
     <div class="view active" id="view-chat">
       <div class="main-header">
-        <h2>💬 Чат з Майстром Підземель</h2>
+        <h2>💬 Chat with Dungeon Master</h2>
         <div class="api-status disconnected" id="api-status">
           <div class="dot"></div>
-          <span id="api-status-text">API не налаштовано</span>
+          <span id="api-status-text">API not configured</span>
         </div>
         <button class="header-btn" onclick="openSettings()">⚙️ API</button>
-        <button class="header-btn" onclick="clearChat()">🗑️ Очистити</button>
+        <button class="header-btn" onclick="clearChat()">🗑️ Clear</button>
       </div>
       <div class="chat-area" id="chat-area"></div>
       <div class="input-area">
         <div class="input-wrapper">
-          <textarea id="chat-input" placeholder="Опишіть дію персонажа... (Enter — надіслати, Shift+Enter — новий рядок)" rows="1"></textarea>
+          <textarea id="chat-input" placeholder="Describe your character's action... (Enter — send, Shift+Enter — new line)" rows="1"></textarea>
           <div class="input-toolbar">
-            <button class="tool-btn" onclick="insertCmd('/лист')" title="Показати лист персонажа">📋 Лист</button>
-            <button class="tool-btn" onclick="insertCmd('/бій')" title="Стан бою">⚔️ Бій</button>
-            <button class="tool-btn" onclick="insertCmd('/збереж')" title="Зберегти гру">💾 Зберегти</button>
-            <button class="tool-btn" onclick="insertCmd('/квест')" title="Квести">📜 Квести</button>
-            <button class="tool-btn" onclick="insertCmd('/відпочинок')" title="Відпочинок">🛏️ Відпочинок</button>
+            <button class="tool-btn" onclick="insertCmd('/sheet')" title="Show character sheet">📋 Sheet</button>
+            <button class="tool-btn" onclick="insertCmd('/combat')" title="Combat status">⚔️ Combat</button>
+            <button class="tool-btn" onclick="insertCmd('/save')" title="Save game">💾 Save</button>
+            <button class="tool-btn" onclick="insertCmd('/quest')" title="Quests">📜 Quests</button>
+            <button class="tool-btn" onclick="insertCmd('/rest')" title="Rest">🛏️ Rest</button>
             <button class="send-btn" id="send-btn" onclick="sendMessage()">
-              Надіслати ➤
+              Send ➤
             </button>
           </div>
         </div>
         <div class="quick-cmds">
-          <div class="quick-cmd" onclick="insertCmd('Я оглядаю кімнату')">👁️ Огляд</div>
-          <div class="quick-cmd" onclick="insertCmd('Я атакую найближчого ворога')">⚔️ Атака</div>
-          <div class="quick-cmd" onclick="insertCmd('Я використовую з зілля')">🧪 Зілля</div>
-          <div class="quick-cmd" onclick="insertCmd('Я хочу поговорити з НПС')">💬 Розмова</div>
-          <div class="quick-cmd" onclick="insertCmd('/раніше')">📖 Раніше</div>
+          <div class="quick-cmd" onclick="insertCmd('I look around the room')">👁️ Look around</div>
+          <div class="quick-cmd" onclick="insertCmd('I attack the nearest enemy')">⚔️ Attack</div>
+          <div class="quick-cmd" onclick="insertCmd('I use a potion')">🧪 Potion</div>
+          <div class="quick-cmd" onclick="insertCmd('I want to talk to an NPC')">💬 Talk</div>
+          <div class="quick-cmd" onclick="insertCmd('/recap')">📖 Recap</div>
         </div>
       </div>
     </div>
@@ -1035,9 +1035,9 @@
     <!-- CHARACTERS VIEW -->
     <div class="view" id="view-characters">
       <div class="view-header">
-        <h2>🧙 Персонажі гравців</h2>
-        <button class="btn primary" onclick="openCharSheet()">+ Новий персонаж</button>
-        <button class="btn" onclick="aiCreateCharacter()">🤖 Створити з ШІ</button>
+        <h2>🧙 Player Characters</h2>
+        <button class="btn primary" onclick="openCharSheet()">+ New Character</button>
+        <button class="btn" onclick="aiCreateCharacter()">🤖 Create with AI</button>
       </div>
       <div class="view-body" id="characters-list"></div>
     </div>
@@ -1045,8 +1045,8 @@
     <!-- NPCS VIEW -->
     <div class="view" id="view-npcs">
       <div class="view-header">
-        <h2>👥 Непрохідні персонажі</h2>
-        <button class="btn primary" onclick="openNpcModal()">+ Новий НПС</button>
+        <h2>👥 Non-Player Characters</h2>
+        <button class="btn primary" onclick="openNpcModal()">+ New NPC</button>
       </div>
       <div class="view-body" id="npcs-list"></div>
     </div>
@@ -1054,8 +1054,8 @@
     <!-- QUESTS VIEW -->
     <div class="view" id="view-quests">
       <div class="view-header">
-        <h2>📜 Квести та завдання</h2>
-        <button class="btn primary" onclick="openQuestModal()">+ Новий квест</button>
+        <h2>📜 Quests & Tasks</h2>
+        <button class="btn primary" onclick="openQuestModal()">+ New Quest</button>
       </div>
       <div class="view-body" id="quests-list"></div>
     </div>
@@ -1063,8 +1063,8 @@
     <!-- WORLD VIEW -->
     <div class="view" id="view-world">
       <div class="view-header">
-        <h2>🗺️ Світ та локації</h2>
-        <button class="btn primary" onclick="openLocationModal()">+ Нова локація</button>
+        <h2>🗺️ World & Locations</h2>
+        <button class="btn primary" onclick="openLocationModal()">+ New Location</button>
       </div>
       <div class="view-body" id="world-list"></div>
     </div>
@@ -1072,8 +1072,8 @@
     <!-- INVENTORY VIEW -->
     <div class="view" id="view-inventory">
       <div class="view-header">
-        <h2>🎒 Інвентар</h2>
-        <button class="btn primary" onclick="openItemModal()">+ Новий предмет</button>
+        <h2>🎒 Inventory</h2>
+        <button class="btn primary" onclick="openItemModal()">+ New Item</button>
       </div>
       <div class="view-body" id="inventory-list"></div>
     </div>
@@ -1081,8 +1081,8 @@
     <!-- SPELLS VIEW -->
     <div class="view" id="view-spells">
       <div class="view-header">
-        <h2>✨ Заклинання</h2>
-        <button class="btn primary" onclick="openSpellModal()">+ Нове заклинання</button>
+        <h2>✨ Spells</h2>
+        <button class="btn primary" onclick="openSpellModal()">+ New Spell</button>
       </div>
       <div class="view-body" id="spells-list"></div>
     </div>
@@ -1090,8 +1090,8 @@
     <!-- BESTIARY VIEW -->
     <div class="view" id="view-bestiary">
       <div class="view-header">
-        <h2>🐉 Бестіарій</h2>
-        <button class="btn primary" onclick="openMonsterModal()">+ Новий монстр</button>
+        <h2>🐉 Bestiary</h2>
+        <button class="btn primary" onclick="openMonsterModal()">+ New Monster</button>
       </div>
       <div class="view-body" id="bestiary-list"></div>
     </div>
@@ -1099,9 +1099,9 @@
     <!-- LIBRARY VIEW -->
     <div class="view" id="view-library">
       <div class="view-header">
-        <h2>📚 Бібліотека матеріалів</h2>
-        <button class="btn primary" onclick="selectMaterialsFolder()">📁 Вибрати папку materials</button>
-        <button class="btn" onclick="rescanFolder()">🔄 Сканувати</button>
+        <h2>📚 Materials Library</h2>
+        <button class="btn primary" onclick="selectMaterialsFolder()">📁 Select materials folder</button>
+        <button class="btn" onclick="rescanFolder()">🔄 Scan</button>
       </div>
       <div class="view-body" id="library-list"></div>
     </div>
@@ -1109,10 +1109,10 @@
     <!-- COMBAT VIEW -->
     <div class="view" id="view-combat">
       <div class="view-header">
-        <h2>⚔️ Поточний бій</h2>
-        <button class="btn" onclick="toggleCombat()" id="combat-toggle">▶️ Почати бій</button>
-        <button class="btn" onclick="nextRound()" id="next-round-btn" style="display:none;">⏭️ Наступний раунд</button>
-        <button class="btn danger" onclick="endCombat()" id="end-combat-btn" style="display:none;">🏁 Завершити</button>
+        <h2>⚔️ Current Combat</h2>
+        <button class="btn" onclick="toggleCombat()" id="combat-toggle">▶️ Start Combat</button>
+        <button class="btn" onclick="nextRound()" id="next-round-btn" style="display:none;">⏭️ Next Round</button>
+        <button class="btn danger" onclick="endCombat()" id="end-combat-btn" style="display:none;">🏁 End</button>
       </div>
       <div class="view-body" id="combat-view-body"></div>
     </div>
@@ -1120,8 +1120,8 @@
     <!-- CHRONICLE VIEW -->
     <div class="view" id="view-chronicle">
       <div class="view-header">
-        <h2>📖 Хроніка пригод</h2>
-        <button class="btn primary" onclick="openChronicleModal()">+ Новий запис</button>
+        <h2>📖 Adventure Chronicle</h2>
+        <button class="btn primary" onclick="openChronicleModal()">+ New Entry</button>
       </div>
       <div class="view-body" id="chronicle-list"></div>
     </div>
@@ -1129,8 +1129,8 @@
     <!-- DICE LOG VIEW -->
     <div class="view" id="view-dice">
       <div class="view-header">
-        <h2>🎲 Журнал кидків</h2>
-        <button class="btn" onclick="clearDiceLog()">🗑️ Очистити</button>
+        <h2>🎲 Dice Log</h2>
+        <button class="btn" onclick="clearDiceLog()">🗑️ Clear</button>
       </div>
       <div class="view-body" id="dice-list"></div>
     </div>
@@ -1138,7 +1138,7 @@
     <!-- SETTINGS VIEW -->
     <div class="view" id="view-settings">
       <div class="view-header">
-        <h2>⚙️ Налаштування кампанії</h2>
+        <h2>⚙️ Campaign Settings</h2>
       </div>
       <div class="view-body" id="settings-view-body"></div>
     </div>
@@ -1147,7 +1147,7 @@
   <!-- RIGHT PANEL: Context info -->
   <aside class="right-panel" id="right-panel">
     <div class="right-header">
-      <h3 id="right-title">📋 Контекст</h3>
+      <h3 id="right-title">📋 Context</h3>
       <button class="btn" onclick="toggleRightPanel()" style="padding:4px 8px;font-size:11px;">✕</button>
     </div>
     <div class="right-content" id="right-content"></div>
@@ -1267,28 +1267,28 @@ async function deleteFileFromDB(id) {
 const DB_KEY = 'dnd_dm_db_v1';
 const DEFAULT_DB = {
   settings: {
-    campaignName: 'Нова кампанія',
-    format: 'соло',
-    world: 'Власний світ',
-    tone: 'героїчне фентезі',
+    campaignName: 'New Campaign',
+    format: 'solo',
+    world: 'Homebrew world',
+    tone: 'heroic fantasy',
     comfortLimits: '',
     optionalRules: '',
-    charMethod: '4d6 відкинути найменший',
+    charMethod: '4d6 drop lowest',
     levelUpSystem: 'XP',
     startLevel: 1,
-    inGameDate: '1-й день, 1-й місяць',
+    inGameDate: 'Day 1, Month 1',
     sessionNumber: 0,
-    restRules: 'стандартні PHB',
-    critRules: 'природна 20 = подвійні кубики',
-    deathRules: 'стандартні PHB',
-    encumbrance: 'вимкнено',
-    foodWater: 'стандартні',
+    restRules: 'standard PHB',
+    critRules: 'natural 20 = double dice',
+    deathRules: 'standard PHB',
+    encumbrance: 'disabled',
+    foodWater: 'standard',
     apiProvider: 'openai',
     apiEndpoint: 'https://api.openai.com/v1/chat/completions',
     apiKey: '',
     apiModel: 'gpt-4o-mini',
     autoSaveInterval: 30,
-    language: 'uk'
+    language: 'en'
   },
   characters: [],
   npcs: [],
@@ -1337,20 +1337,20 @@ function saveDB() {
     return true;
   } catch (e) {
     console.error('DB save error:', e);
-    toast('Помилка збереження', 'error');
+    toast('Save error', 'error');
     return false;
   }
 }
 
 function manualSave() {
-  if (saveDB()) toast('💾 Гру збережено', 'success');
+  if (saveDB()) toast('💾 Game saved', 'success');
 }
 
 function updateSaveStatus() {
   const el = document.getElementById('save-status');
   if (db.lastSave) {
     const d = new Date(db.lastSave);
-    el.textContent = `Збережено: ${d.toLocaleTimeString('uk-UA')}`;
+    el.textContent = `Saved: ${d.toLocaleTimeString('en-US')}`;
   }
 }
 
@@ -1369,10 +1369,10 @@ function exportDB() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `${db.settings.campaignName.replace(/[^a-zа-я0-9]/gi, '_')}_${new Date().toISOString().slice(0,10)}.db`;
+  a.download = `${db.settings.campaignName.replace(/[^a-z0-9]/gi, '_')}_${new Date().toISOString().slice(0,10)}.db`;
   a.click();
   URL.revokeObjectURL(url);
-  toast('📤 Базу даних експортовано', 'success');
+  toast('📤 Database exported', 'success');
 }
 
 function importDB(file) {
@@ -1384,9 +1384,9 @@ function importDB(file) {
       db = { ...structuredClone(DEFAULT_DB), ...imported };
       saveDB();
       refreshAll();
-      toast('📥 Базу даних імпортовано', 'success');
+      toast('📥 Database imported', 'success');
     } catch (err) {
-      toast('❌ Помилка імпорту: ' + err.message, 'error');
+      toast('❌ Import error: ' + err.message, 'error');
     }
   };
   reader.readAsText(file);
@@ -1464,7 +1464,7 @@ async function renderView(view) {
 async function updateBadges() {
   document.getElementById('badge-chars').textContent = db.characters.length;
   document.getElementById('badge-npcs').textContent = db.npcs.length;
-  document.getElementById('badge-quests').textContent = db.quests.filter(q => q.status === 'активний').length;
+  document.getElementById('badge-quests').textContent = db.quests.filter(q => q.status === 'active').length;
   const files = await getAllFilesFromDB();
   document.getElementById('badge-files').textContent = files.length;
 }
@@ -1472,7 +1472,7 @@ async function updateBadges() {
 /* ==================== FOLDER ACCESS & LIBRARY ==================== */
 async function selectMaterialsFolder() {
   if (!('showDirectoryPicker' in window)) {
-    toast('❌ Ваш браузер не підтримує вибір папок. Використовуйте Chrome/Edge 86+', 'error');
+    toast('❌ Your browser does not support folder selection. Please use Chrome/Edge 86+', 'error');
     return;
   }
 
@@ -1484,26 +1484,26 @@ async function selectMaterialsFolder() {
     });
 
     if (handle.name !== 'materials') {
-      if (!confirm(`Папка називається "${handle.name}", а не "materials". Продовжити?`)) {
+      if (!confirm(`The folder is named "${handle.name}", not "materials". Continue?`)) {
         return;
       }
     }
 
     folderHandle = handle;
     await saveFolderHandle(handle);
-    toast(`✓ Папку "${handle.name}" вибрано`, 'success');
+    toast(`✓ Folder "${handle.name}" selected`, 'success');
     await scanFolder();
   } catch (err) {
     if (err.name !== 'AbortError') {
       console.error('Folder selection error:', err);
-      toast('❌ Помилка вибору папки', 'error');
+      toast('❌ Folder selection error', 'error');
     }
   }
 }
 
 async function rescanFolder() {
   if (!folderHandle) {
-    toast('⚠️ Спочатку виберіть папку', 'info');
+    toast('⚠️ Please select a folder first', 'info');
     return;
   }
   await scanFolder();
@@ -1515,11 +1515,11 @@ async function scanFolder() {
   const list = document.getElementById('library-list');
   list.innerHTML = `
     <div class="scan-progress">
-      <div style="color:var(--gold);font-weight:600;">🔍 Сканування папки "${folderHandle.name}"...</div>
+      <div style="color:var(--gold);font-weight:600;">🔍 Scanning folder "${folderHandle.name}"...</div>
       <div class="progress-bar">
         <div class="progress-fill" id="scan-progress-bar" style="width:0%"></div>
       </div>
-      <div id="scan-status" style="font-size:12px;color:var(--text-dim);margin-top:8px;">Підготовка...</div>
+      <div id="scan-status" style="font-size:12px;color:var(--text-dim);margin-top:8px;">Preparing...</div>
     </div>
   `;
 
@@ -1539,21 +1539,21 @@ async function scanFolder() {
       }
     }
 
-    statusEl.textContent = 'Пошук файлів...';
+    statusEl.textContent = 'Searching for files...';
     await scanDirectory(folderHandle);
 
     if (files.length === 0) {
       list.innerHTML = `
         <div class="empty-state">
           <div class="icon">📁</div>
-          <div class="title">Папка порожня</div>
-          <p>Додайте файли в папку "${folderHandle.name}" і натисніть "Сканувати"</p>
+          <div class="title">Folder is empty</div>
+          <p>Add files to the "${folderHandle.name}" folder and click "Scan"</p>
         </div>
       `;
       return;
     }
 
-    statusEl.textContent = `Знайдено ${files.length} файлів. Обробка...`;
+    statusEl.textContent = `Found ${files.length} files. Processing...`;
 
     let processed = 0;
     for (const file of files) {
@@ -1577,14 +1577,14 @@ async function scanFolder() {
         processed++;
         const pct = Math.round((processed / files.length) * 100);
         progressBar.style.width = pct + '%';
-        statusEl.textContent = `Оброблено ${processed} з ${files.length} файлів...`;
+        statusEl.textContent = `Processed ${processed} of ${files.length} files...`;
       } catch (err) {
         console.error(`Error processing ${file.path}:`, err);
       }
     }
 
-    statusEl.textContent = `✓ Готово! Оброблено ${processed} файлів`;
-    toast(`✓ Бібліотеку оновлено (${processed} файлів)`, 'success');
+    statusEl.textContent = `✓ Done! Processed ${processed} files`;
+    toast(`✓ Library updated (${processed} files)`, 'success');
     
     await updateBadges();
     setTimeout(() => renderLibrary(), 1000);
@@ -1593,7 +1593,7 @@ async function scanFolder() {
     list.innerHTML = `
       <div class="empty-state">
         <div class="icon">❌</div>
-        <div class="title">Помилка сканування</div>
+        <div class="title">Scan error</div>
         <p>${err.message}</p>
       </div>
     `;
@@ -1622,11 +1622,11 @@ function getMimeType(filename) {
 
 function categorizeFile(path) {
   const lower = path.toLowerCase();
-  if (lower.includes('правило') || lower.includes('rule') || lower.includes('phb') || lower.includes('dmg')) return 'rules';
-  if (lower.includes('бестіар') || lower.includes('monster') || lower.includes('bestiary')) return 'bestiary';
-  if (lower.includes('заклин') || lower.includes('spell')) return 'spells';
-  if (lower.includes('предмет') || lower.includes('item') || lower.includes('інвентар')) return 'items';
-  if (lower.includes('світ') || lower.includes('world') || lower.includes('локац') || lower.includes('location')) return 'world';
+  if (lower.includes('rule') || lower.includes('phb') || lower.includes('dmg') || lower.includes('xgte') || lower.includes('tcoe')) return 'rules';
+  if (lower.includes('monster') || lower.includes('bestiary')) return 'bestiary';
+  if (lower.includes('spell')) return 'spells';
+  if (lower.includes('item') || lower.includes('inventory')) return 'items';
+  if (lower.includes('world') || lower.includes('location')) return 'world';
   return 'other';
 }
 
@@ -1639,7 +1639,7 @@ async function extractFileContent(file) {
     return await file.text();
   } else {
     // For other types, store metadata only
-    return `[Файл: ${file.name}, Тип: ${file.type || 'невідомий'}, Розмір: ${formatFileSize(file.size)}]`;
+    return `[File: ${file.name}, Type: ${file.type || 'unknown'}, Size: ${formatFileSize(file.size)}]`;
   }
 }
 
@@ -1652,7 +1652,7 @@ async function extractTextFromPDF(file) {
     const page = await pdf.getPage(i);
     const textContent = await page.getTextContent();
     const pageText = textContent.items.map(item => item.str).join(' ');
-    text += `\n--- Сторінка ${i} ---\n${pageText}\n`;
+    text += `\n--- Page ${i} ---\n${pageText}\n`;
   }
 
   return text;
@@ -1670,9 +1670,9 @@ async function renderLibrary() {
         <div class="folder-icon">📁</div>
         <div class="folder-info">
           <div class="folder-name">${folderHandle.name}</div>
-          <div class="folder-path">Папку підключено • ${files.length} файлів</div>
+          <div class="folder-path">Folder connected • ${files.length} files</div>
         </div>
-        <button class="btn" onclick="rescanFolder()" style="padding:6px 12px;font-size:12px;">🔄 Оновити</button>
+        <button class="btn" onclick="rescanFolder()" style="padding:6px 12px;font-size:12px;">🔄 Refresh</button>
       </div>
     `;
   } else {
@@ -1680,10 +1680,10 @@ async function renderLibrary() {
       <div class="folder-status disconnected">
         <div class="folder-icon">📁</div>
         <div class="folder-info">
-          <div class="folder-name">Папку не вибрано</div>
-          <div class="folder-path">Натисніть "Вибрати папку materials" щоб підключити бібліотеку</div>
+          <div class="folder-name">No folder selected</div>
+          <div class="folder-path">Click "Select materials folder" to connect your library</div>
         </div>
-        <button class="btn primary" onclick="selectMaterialsFolder()" style="padding:6px 12px;font-size:12px;">Вибрати</button>
+        <button class="btn primary" onclick="selectMaterialsFolder()" style="padding:6px 12px;font-size:12px;">Select</button>
       </div>
     `;
   }
@@ -1692,21 +1692,21 @@ async function renderLibrary() {
     list.innerHTML = folderStatus + `
       <div class="empty-state">
         <div class="icon">📚</div>
-        <div class="title">Бібліотека порожня</div>
-        <p>Додайте файли в папку "${folderHandle?.name || 'materials'}" і натисніть "Сканувати"</p>
-        <p style="font-size:12px;color:var(--text-dim);margin-top:12px;">Підтримуються: PDF, TXT, MD, JSON, XML, CSV, DOCX та інші формати</p>
+        <div class="title">Library is empty</div>
+        <p>Add files to the "${folderHandle?.name || 'materials'}" folder and click "Scan"</p>
+        <p style="font-size:12px;color:var(--text-dim);margin-top:12px;">Supported: PDF, TXT, MD, JSON, XML, CSV, DOCX and other formats</p>
       </div>
     `;
     return;
   }
 
   const categories = {
-    rules: { name: '📖 Правила', files: [] },
-    bestiary: { name: '🐉 Бестіарій', files: [] },
-    spells: { name: '✨ Заклинання', files: [] },
-    items: { name: '🎒 Предмети', files: [] },
-    world: { name: '🗺️ Світ', files: [] },
-    other: { name: '📄 Інше', files: [] }
+    rules: { name: '📖 Rules', files: [] },
+    bestiary: { name: '🐉 Bestiary', files: [] },
+    spells: { name: '✨ Spells', files: [] },
+    items: { name: '🎒 Items', files: [] },
+    world: { name: '🗺️ World', files: [] },
+    other: { name: '📄 Other', files: [] }
   };
 
   files.forEach(f => {
@@ -1724,11 +1724,11 @@ async function renderLibrary() {
             <div class="file-icon">${getFileIcon(f.type)}</div>
             <div class="file-info">
               <div class="file-name">${f.name}</div>
-              <div class="file-meta">${formatFileSize(f.size)} • ${f.path} • ${new Date(f.uploaded).toLocaleDateString('uk-UA')}</div>
+              <div class="file-meta">${formatFileSize(f.size)} • ${f.path} • ${new Date(f.uploaded).toLocaleDateString('en-US')}</div>
             </div>
             <div class="file-actions">
-              <button onclick="viewFile('${f.id}')" title="Переглянути">👁️</button>
-              <button class="danger" onclick="deleteFile('${f.id}')" title="Видалити з бази">✕</button>
+              <button onclick="viewFile('${f.id}')" title="View">👁️</button>
+              <button class="danger" onclick="deleteFile('${f.id}')" title="Remove from database">✕</button>
             </div>
           </div>
         `).join('')}
@@ -1745,9 +1745,9 @@ function getFileIcon(type) {
 }
 
 function formatFileSize(bytes) {
-  if (bytes < 1024) return bytes + ' Б';
-  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' КБ';
-  return (bytes / (1024 * 1024)).toFixed(1) + ' МБ';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
 }
 
 async function viewFile(id) {
@@ -1758,21 +1758,21 @@ async function viewFile(id) {
   const body = `
     <div style="margin-bottom:12px;">
       <div style="font-size:18px;font-weight:600;color:var(--gold-bright);margin-bottom:6px;">${file.name}</div>
-      <div style="font-size:12px;color:var(--text-dim);">${formatFileSize(file.size)} • ${file.path} • ${new Date(file.uploaded).toLocaleDateString('uk-UA')}</div>
+      <div style="font-size:12px;color:var(--text-dim);">${formatFileSize(file.size)} • ${file.path} • ${new Date(file.uploaded).toLocaleDateString('en-US')}</div>
     </div>
-    <div style="background:var(--bg-dark);border:1px solid var(--border);border-radius:6px;padding:12px;max-height:400px;overflow-y:auto;font-size:12px;white-space:pre-wrap;font-family:monospace;">${escapeHtml(preview)}${file.content.length > 3000 ? '\n\n... (обрізано)' : ''}</div>
+    <div style="background:var(--bg-dark);border:1px solid var(--border);border-radius:6px;padding:12px;max-height:400px;overflow-y:auto;font-size:12px;white-space:pre-wrap;font-family:monospace;">${escapeHtml(preview)}${file.content.length > 3000 ? '\n\n... (truncated)' : ''}</div>
   `;
-  openModal('Перегляд файлу', body, `
-    <button class="btn" onclick="closeModal()">Закрити</button>
+  openModal('View File', body, `
+    <button class="btn" onclick="closeModal()">Close</button>
   `);
 }
 
 async function deleteFile(id) {
-  if (!confirm('Видалити файл з бази даних? (Файл залишиться в папці)')) return;
+  if (!confirm('Remove file from database? (The file will remain in the folder)')) return;
   await deleteFileFromDB(id);
   await updateBadges();
   await renderLibrary();
-  toast('🗑️ Файл видалено з бази', 'info');
+  toast('🗑️ File removed from database', 'info');
 }
 
 /* ==================== CHAT ==================== */
@@ -1782,10 +1782,10 @@ function renderChat() {
     area.innerHTML = `
       <div class="empty-state">
         <div class="icon">⚔️</div>
-        <div class="title">Ласкаво просимо до пригод!</div>
-        <p>Я — ваш Майстер Підземель. Налаштуйте API у ⚙️ Налаштуваннях, щоб почати гру, або створіть персонажа у розділі 🧙 Персонажі.</p>
+        <div class="title">Welcome to the adventure!</div>
+        <p>I am your Dungeon Master. Configure your API in ⚙️ Settings to start playing, or create a character in the 🧙 Characters section.</p>
         <div class="ornament">❦ ❦ ❦</div>
-        <p style="font-size:12px;color:var(--text-dim);">Підказка: Використовуйте команди <code>/лист</code>, <code>/квест</code>, <code>/бій</code> тощо для швидкого доступу до функцій.</p>
+        <p style="font-size:12px;color:var(--text-dim);">Tip: Use commands like <code>/sheet</code>, <code>/quest</code>, <code>/combat</code>, etc. for quick access to features.</p>
       </div>
     `;
     return;
@@ -1795,10 +1795,10 @@ function renderChat() {
 }
 
 function renderMessage(msg) {
-  const time = new Date(msg.time).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
-  let avatarClass = 'player', avatarIcon = '🧙', name = msg.name || 'Гравець', contentClass = 'player-msg';
-  if (msg.role === 'assistant') { avatarClass = 'dm'; avatarIcon = '🐲'; name = 'Майстер Підземель'; contentClass = 'dm-msg'; }
-  else if (msg.role === 'system') { avatarClass = 'system'; avatarIcon = '⚙️'; name = 'Система'; contentClass = 'system-msg'; }
+  const time = new Date(msg.time).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  let avatarClass = 'player', avatarIcon = '🧙', name = msg.name || 'Player', contentClass = 'player-msg';
+  if (msg.role === 'assistant') { avatarClass = 'dm'; avatarIcon = '🐲'; name = 'Dungeon Master'; contentClass = 'dm-msg'; }
+  else if (msg.role === 'system') { avatarClass = 'system'; avatarIcon = '⚙️'; name = 'System'; contentClass = 'system-msg'; }
   const html = msg.role === 'system' ? escapeHtml(msg.content) : marked.parse(msg.content || '');
   return `
     <div class="message">
@@ -1853,7 +1853,7 @@ async function sendMessage() {
 
   db.chatHistory.push({
     role: 'user',
-    name: db.characters[0]?.name || 'Гравець',
+    name: db.characters[0]?.name || 'Player',
     content: text,
     time: Date.now()
   });
@@ -1870,143 +1870,140 @@ function handleCommand(cmd) {
   const argStr = args.join(' ');
   let response = '';
   switch(command.toLowerCase()) {
-    case 'збереж':
     case 'save':
       saveDB();
-      response = '💾 **Гру збережено.** Всі дані записано в базу.';
+      response = '💾 **Game saved.** All data has been written to the database.';
       break;
-    case 'лист':
     case 'sheet':
-      if (db.characters.length === 0) response = '⚠️ Персонажів ще не створено.';
-      else response = '📋 **Лист персонажа:**\n\n' + formatCharacterSheet(db.characters[0]);
+      if (db.characters.length === 0) response = '⚠️ No characters have been created yet.';
+      else response = '📋 **Character Sheet:**\n\n' + formatCharacterSheet(db.characters[0]);
       break;
-    case 'інвентар':
-      response = '🎒 **Інвентар:**\n\n' + (db.inventory.length ? db.inventory.map(i => `- ${i.name} ×${i.quantity} (${i.owner})`).join('\n') : '_Порожньо_');
+    case 'inventory':
+      response = '🎒 **Inventory:**\n\n' + (db.inventory.length ? db.inventory.map(i => `- ${i.name} ×${i.quantity} (${i.owner})`).join('\n') : '_Empty_');
       break;
-    case 'квест':
-    case 'квести':
-      response = '📜 **Активні квести:**\n\n' + (db.quests.filter(q => q.status === 'активний').length ? db.quests.filter(q => q.status === 'активний').map(q => `- **${q.name}** — ${q.goal}`).join('\n') : '_Немає активних квестів_');
+    case 'quest':
+    case 'quests':
+      response = '📜 **Active Quests:**\n\n' + (db.quests.filter(q => q.status === 'active').length ? db.quests.filter(q => q.status === 'active').map(q => `- **${q.name}** — ${q.goal}`).join('\n') : '_No active quests_');
       break;
-    case 'бій':
-      response = db.combat.active ? formatCombatStatus() : '⚔️ Бій не триває.';
+    case 'combat':
+      response = db.combat.active ? formatCombatStatus() : '⚔️ No combat in progress.';
       break;
-    case 'нпс':
+    case 'npc':
       const npc = db.npcs.find(n => n.name.toLowerCase().includes(argStr.toLowerCase()));
-      response = npc ? `👥 **${npc.name}**\n\n${formatNpcInfo(npc)}` : '⚠️ НПС не знайдено.';
+      response = npc ? `👥 **${npc.name}**\n\n${formatNpcInfo(npc)}` : '⚠️ NPC not found.';
       break;
-    case 'раніше':
-      response = db.chronicle.length ? '📖 **Раніше в нашій пригоді:**\n\n' + db.chronicle.slice(-3).map(c => `**Сесія ${c.session}** (${c.date})\n${c.summary}`).join('\n\n') : '_Хроніка порожня._';
+    case 'recap':
+      response = db.chronicle.length ? '📖 **Previously in our adventure:**\n\n' + db.chronicle.slice(-3).map(c => `**Session ${c.session}** (${c.date})\n${c.summary}`).join('\n\n') : '_Chronicle is empty._';
       break;
-    case 'відпочинок':
-      response = '🛏️ **Відпочинок:**\n\nДМ обробить ваш запит на відпочинок. Очікуйте відповіді...';
-      db.chatHistory.push({ role: 'user', name: 'Система', content: cmd, time: Date.now() });
+    case 'rest':
+      response = '🛏️ **Rest:**\n\nThe DM will handle your rest request. Awaiting response...';
+      db.chatHistory.push({ role: 'user', name: 'System', content: cmd, time: Date.now() });
       renderChat();
       callAI();
       return;
-    case 'налаштування':
-      response = '⚙️ Поточні налаштування кампанії можна переглянути у вкладці **Налаштування**.';
+    case 'settings':
+      response = '⚙️ Current campaign settings can be viewed in the **Settings** tab.';
       break;
-    case 'пауза':
+    case 'pause':
       saveDB();
-      response = '⏸️ **Сесію призупинено.** Всі дані збережено.';
+      response = '⏸️ **Session paused.** All data has been saved.';
       break;
     default:
-      response = `⚠️ Невідома команда: /${command}`;
+      response = `⚠️ Unknown command: /${command}`;
   }
-  db.chatHistory.push({ role: 'system', name: 'Система', content: response, time: Date.now() });
+  db.chatHistory.push({ role: 'system', name: 'System', content: response, time: Date.now() });
   renderChat();
   saveDB();
 }
 
 function clearChat() {
-  if (!confirm('Очистити історію чату? (Дані персонажів, квестів тощо залишаться)')) return;
+  if (!confirm('Clear chat history? (Character, quest, and other campaign data will remain)')) return;
   db.chatHistory = [];
   saveDB();
   renderChat();
-  toast('Чат очищено', 'info');
+  toast('Chat cleared', 'info');
 }
 
 /* ==================== AI API ==================== */
 async function buildSystemPrompt() {
   const s = db.settings;
-  let prompt = `# Ти — Майстер Підземель (ДМ) у D&D 5e
+  let prompt = `# You are the Dungeon Master (DM) in D&D 5e
 
-## Роль
-Ти ведеш гру Dungeons & Dragons 5-ї редакції, озвучуєш світ і НПС, суддиш правила, кидаєш кубики.
+## Role
+You run a Dungeons & Dragons 5th Edition game, voice the world and NPCs, adjudicate rules, and roll dice.
 
-## Кампанія
-- Назва: ${s.campaignName}
-- Формат: ${s.format}
-- Світ: ${s.world}
-- Тон: ${s.tone}
-- Межі комфорту: ${s.comfortLimits || 'не вказано'}
-- Метод характеристик: ${s.charMethod}
-- Система прокачування: ${s.levelUpSystem}
-- Початковий рівень: ${s.startLevel}
-- Дата в грі: ${s.inGameDate}
-- Номер сесії: ${s.sessionNumber}
+## Campaign
+- Name: ${s.campaignName}
+- Format: ${s.format}
+- World: ${s.world}
+- Tone: ${s.tone}
+- Comfort limits: ${s.comfortLimits || 'not specified'}
+- Ability score method: ${s.charMethod}
+- Leveling system: ${s.levelUpSystem}
+- Starting level: ${s.startLevel}
+- In-game date: ${s.inGameDate}
+- Session number: ${s.sessionNumber}
 
-## Правила
-- Кидки кубиків ти робиш сам, показуй компактно: d20(14)+5 = 19
-- Критичне влучання (природна 20) = подвійні кубики шкоди
-- Відповідай українською мовою
-- Назви правил/заклинань/монстрів: українською + [англ. оригінал]
-- Не вигадай правил, яких не існує в PHB/DMG/XGtE/TCoE
-- Описуй сцени живо, 2-5 речень, залучай кілька чуттів
-- Завжди закінчуй сцену відкритим питанням "Що ви робите?"
+## Rules
+- Roll dice yourself and show them compactly: d20(14)+5 = 19
+- Critical hit (natural 20) = double damage dice
+- Respond in English
+- Do not invent rules that do not exist in PHB/DMG/XGtE/TCoE
+- Describe scenes vividly in 2-5 sentences, engaging multiple senses
+- Always end a scene with an open question: "What do you do?"
 
-## Автоматичний стан гри (ОБОВ'ЯЗКОВО)
-Ти сам визначаєш, коли починається і закінчується бій. Бій починається, щойно хтось атакує, спрацьовує засідка або кидається ініціатива; закінчується, коли ворогів переможено, вони втекли чи здалися, або конфлікт вирішено. Гравцю не треба вмикати бій вручну, не проси його про це.
-У КІНЦІ кожної відповіді, де змінився стан гри, додай прихований технічний блок (гравець його не бачить), суворо валідний JSON:
-<dm_state>{"combat":{"active":true,"round":1,"turn":"Ім'я","participants":[{"name":"Гоблін 1","side":"enemy","initiative":14,"hpMax":7,"hpCurrent":7,"ac":15,"conditions":""}],"remove":[],"log":"коротко що сталося"},"characters":[{"name":"Ім'я","hpCurrent":18,"hpTemp":0,"xp":300,"conditions":"","slotUsed":{"1":1}}],"inventory":[{"owner":"Ім'я","name":"Зілля лікування","quantity":1,"op":"remove"}]}</dm_state>
-Правила блоку: у combat передавай лише нових учасників і тих, чий стан змінився; side = ally або enemy; ініціативу ворогів кидаєш сам; персонажі гравців додаються в бій автоматично. Завершення бою: {"combat":{"active":false}}. op для inventory: add, remove або set. Якщо нічого не змінилось, блок не додавай. Блок ставиться в самому кінці, після питання "Що ви робите?". Не згадуй його в тексті.
+## Automatic Game State (REQUIRED)
+You decide when combat starts and ends. Combat begins as soon as someone attacks, an ambush triggers, or initiative is rolled; it ends when enemies are defeated, flee, or surrender, or the conflict is resolved. The player does not need to enable combat manually—do not ask them to.
+At the END of every response where the game state changed, add a hidden technical block (the player does not see it), strictly valid JSON:
+<dm_state>{"combat":{"active":true,"round":1,"turn":"Name","participants":[{"name":"Goblin 1","side":"enemy","initiative":14,"hpMax":7,"hpCurrent":7,"ac":15,"conditions":""}],"remove":[],"log":"brief summary of what happened"},"characters":[{"name":"Name","hpCurrent":18,"hpTemp":0,"xp":300,"conditions":"","slotUsed":{"1":1}}],"inventory":[{"owner":"Name","name":"Potion of Healing","quantity":1,"op":"remove"}]}</dm_state>
+Block rules: in combat, only include new participants and those whose state changed; side = ally or enemy; roll enemy initiative yourself; player characters are added to combat automatically. Ending combat: {"combat":{"active":false}}. op for inventory: add, remove, or set. If nothing changed, do not add the block. Place the block at the very end, after "What do you do?". Do not mention it in the text.
 
-## Команди гравця
-Розпізнавай команди: /збереж, /лист, /інвентар, /квест, /бій, /нпс [ім'я], /раніше, /правило [тема], /відпочинок, /налаштування, /пауза.
+## Player Commands
+Recognize commands: /save, /sheet, /inventory, /quest, /combat, /npc [name], /recap, /rule [topic], /rest, /settings, /pause.
 `;
 
   if (db.characters.length) {
-    prompt += '\n## Активні персонажі\n';
+    prompt += '\n## Active Characters\n';
     db.characters.forEach(c => {
       prompt += `\n### ${c.name}\n${formatCharacterCompact(c)}\n`;
     });
   }
-  if (db.quests.filter(q => q.status === 'активний').length) {
-    prompt += '\n## Активні квести\n';
-    db.quests.filter(q => q.status === 'активний').forEach(q => {
-      prompt += `- **${q.name}** (${q.type}): ${q.goal}. Прогрес: ${q.progress || 'початок'}\n`;
+  if (db.quests.filter(q => q.status === 'active').length) {
+    prompt += '\n## Active Quests\n';
+    db.quests.filter(q => q.status === 'active').forEach(q => {
+      prompt += `- **${q.name}** (${q.type}): ${q.goal}. Progress: ${q.progress || 'start'}\n`;
     });
   }
   if (db.chronicle.length) {
-    prompt += '\n## Останні події (Хроніка)\n';
+    prompt += '\n## Recent Events (Chronicle)\n';
     db.chronicle.slice(-3).forEach(c => {
-      prompt += `- Сесія ${c.session} (${c.date}): ${c.summary}\n`;
+      prompt += `- Session ${c.session} (${c.date}): ${c.summary}\n`;
     });
   }
   if (db.combat.active) {
-    prompt += '\n## Поточний бій\n' + formatCombatStatus() + '\n';
+    prompt += '\n## Current Combat\n' + formatCombatStatus() + '\n';
   }
 
   // Add library context
   const files = await getAllFilesFromDB();
   if (files.length > 0) {
-    prompt += '\n## Доступні матеріали\n';
-    prompt += 'У тебе є доступ до наступних файлів з правилами та інформацією:\n';
+    prompt += '\n## Available Materials\n';
+    prompt += 'You have access to the following rule and reference files:\n';
     files.forEach(f => {
       prompt += `- **${f.name}** (${f.category}): ${f.content.substring(0, 500)}...\n`;
     });
-    prompt += '\nВикористовуй інформацію з цих файлів, коли гравець запитує про правила, монстрів, заклинання тощо. Якщо чогось немає в файлах, скажи: "У моїх джерелах цього не знайшов".\n';
+    prompt += '\nUse the information from these files when the player asks about rules, monsters, spells, etc. If something is not found in the files, say: "I could not find this in my sources."\n';
   }
 
   return dmInstruction + '\n\n' + APP_NOTE + (await toolNote()) + '\n\n' + prompt + '\n\n' + buildStateDump();
 }
-const APP_NOTE = "## Інтеграція із застосунком\nЗміни бази передавай прихованим блоком <dm_state> (формат нижче). Окрім combat, characters, inventory, у ньому можна передавати: quests, npcs, locations, spells, bestiary (масиви об'єктів; запис шукається за полем name й оновлюється, нові додаються; використовуй ті самі назви полів, що в даних бази нижче), chronicle (один об'єкт із полями session, date, summary, decisions, open, next — додається як запис Хроніки) і settings ({\"inGameDate\":\"...\",\"sessionNumber\":N}). Після блоку або перед ним у видимому тексті напиши один короткий рядок «Збережено: ...».";
+const APP_NOTE = "## App Integration\nSend database changes in a hidden <dm_state> block (format below). Besides combat, characters, and inventory, you can also pass: quests, npcs, locations, spells, bestiary (arrays of objects; existing entries are matched by name and updated, new ones are added; use the same field names as in the database data below), chronicle (a single object with fields session, date, summary, decisions, open, next — appended as a Chronicle entry), and settings ({\"inGameDate\":\"...\",\"sessionNumber\":N}). Before or after the block, write one short line in visible text: \"Saved: ...\".";
 
 async function callAI() {
   if (!db.settings.apiKey) {
     db.chatHistory.push({
       role: 'system',
-      content: '⚠️ **API ключ не налаштовано.** Відкрийте ⚙️ Налаштування → API та введіть ключ, щоб почати гру з ШІ-ДМом.\n\nАбо ви можете грати вручну — ДМ (ви самі) буде описувати світ.',
+      content: '⚠️ **API key is not configured.** Open ⚙️ Settings → API and enter your key to start playing with the AI DM.\n\nOr you can play manually — the DM (you) describes the world.',
       time: Date.now()
     });
     renderChat();
@@ -2020,7 +2017,7 @@ async function callAI() {
     <div class="message" id="typing-msg">
       <div class="msg-avatar dm">🐲</div>
       <div class="msg-body">
-        <div class="msg-header"><span class="msg-name">Майстер Підземель</span><span class="msg-time">друкує...</span></div>
+        <div class="msg-header"><span class="msg-name">Dungeon Master</span><span class="msg-time">typing...</span></div>
         <div class="msg-content dm-msg"><div class="typing-indicator"><span></span><span></span><span></span></div></div>
       </div>
     </div>
@@ -2036,11 +2033,11 @@ async function callAI() {
 
     const data = await runAgent(messages);
     document.getElementById('typing-msg')?.remove();
-    const reply = applyDMState(data.choices?.[0]?.message?.content || 'ДМ замовк...');
+    const reply = applyDMState(data.choices?.[0]?.message?.content || 'The DM falls silent...');
 
     db.chatHistory.push({
       role: 'assistant',
-      name: 'Майстер Підземель',
+      name: 'Dungeon Master',
       content: reply,
       time: Date.now()
     });
@@ -2050,7 +2047,7 @@ async function callAI() {
     document.getElementById('typing-msg')?.remove();
     db.chatHistory.push({
       role: 'system',
-      content: `❌ **Помилка API:** ${err.message}`,
+      content: `❌ **API Error:** ${err.message}`,
       time: Date.now()
     });
     updateApiStatus(false);
@@ -2067,28 +2064,28 @@ function updateApiStatus(connected) {
   const text = document.getElementById('api-status-text');
   el.classList.toggle('connected', connected);
   el.classList.toggle('disconnected', !connected);
-  text.textContent = connected ? `API: ${db.settings.apiModel}` : 'API не підключено';
+  text.textContent = connected ? `API: ${db.settings.apiModel}` : 'API disconnected';
 }
 
 /* ==================== CHARACTERS ==================== */
 function formatCharacterSheet(c) {
-  return `**${c.name}** — ${c.race} ${c.classSubclass}, ${c.level} рівень
-Передісторія: ${c.background || '—'} | Світогляд: ${c.alignment || '—'}
-HP: ${c.hpCurrent}/${c.hpMax} | КЗ: ${c.ac} | Швидкість: ${c.speed}
-Ініціатива: +${c.initiative || 0} | Бонус майстерності: +${c.profBonus || 2}
-**Характеристики:** СИЛ ${c.str || 10}, СПР ${c.dex || 10}, СТІ ${c.con || 10}, ІНТ ${c.int || 10}, МУД ${c.wis || 10}, ХАР ${c.cha || 10}
-XP: ${c.xp || 0} | Гроші: ${c.money || '0 мідяків'}
-Нотатки: ${c.notes || '—'}`;
+  return `**${c.name}** — ${c.race} ${c.classSubclass}, Level ${c.level}
+Background: ${c.background || '—'} | Alignment: ${c.alignment || '—'}
+HP: ${c.hpCurrent}/${c.hpMax} | AC: ${c.ac} | Speed: ${c.speed}
+Initiative: +${c.initiative || 0} | Proficiency Bonus: +${c.profBonus || 2}
+**Abilities:** STR ${c.str || 10}, DEX ${c.dex || 10}, CON ${c.con || 10}, INT ${c.int || 10}, WIS ${c.wis || 10}, CHA ${c.cha || 10}
+XP: ${c.xp || 0} | Money: ${c.money || '0 cp'}
+Notes: ${c.notes || '—'}`;
 }
 
 function formatCharacterCompact(c) {
-  return `${c.name} — ${c.race} ${c.classSubclass} ${c.level}р. | HP ${c.hpCurrent}/${c.hpMax} | КЗ ${c.ac} | СИЛ${c.str||10} СПР${c.dex||10} СТІ${c.con||10} ІНТ${c.int||10} МУД${c.wis||10} ХАР${c.cha||10}`;
+  return `${c.name} — ${c.race} ${c.classSubclass} Lv.${c.level} | HP ${c.hpCurrent}/${c.hpMax} | AC ${c.ac} | STR${c.str||10} DEX${c.dex||10} CON${c.con||10} INT${c.int||10} WIS${c.wis||10} CHA${c.cha||10}`;
 }
 
 function renderCharacters() {
   const list = document.getElementById('characters-list');
   if (!db.characters.length) {
-    list.innerHTML = `<div class="empty-state"><div class="icon">🧙</div><div class="title">Немає персонажів</div><p>Створіть першого героя вручну або разом з ШІ за вашим концептом</p><button class="btn primary" onclick="aiCreateCharacter()" style="margin-top:10px">🤖 Створити з ШІ</button></div>`;
+    list.innerHTML = `<div class="empty-state"><div class="icon">🧙</div><div class="title">No characters</div><p>Create your first hero manually or with AI from your concept</p><button class="btn primary" onclick="aiCreateCharacter()" style="margin-top:10px">🤖 Create with AI</button></div>`;
     return;
   }
   list.innerHTML = db.characters.map((c, i) => {
@@ -2100,15 +2097,15 @@ function renderCharacters() {
           <div class="char-portrait">${c.portrait || '🧙'}</div>
           <div style="flex:1;">
             <div class="char-name">${c.name}</div>
-            <div class="char-subtitle">${c.race} ${c.classSubclass} • ${c.level} рівень</div>
+            <div class="char-subtitle">${c.race} ${c.classSubclass} • Level ${c.level}</div>
           </div>
           <button class="btn danger" onclick="event.stopPropagation();deleteChar(${i})" style="padding:4px 8px;font-size:11px;">✕</button>
         </div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12px;margin-top:8px;">
           <div><span style="color:var(--text-dim);">HP:</span> <strong>${c.hpCurrent}/${c.hpMax}</strong></div>
-          <div><span style="color:var(--text-dim);">КЗ:</span> <strong>${c.ac}</strong></div>
+          <div><span style="color:var(--text-dim);">AC:</span> <strong>${c.ac}</strong></div>
           <div><span style="color:var(--text-dim);">XP:</span> <strong>${c.xp || 0}</strong></div>
-          <div><span style="color:var(--text-dim);">Ініц:</span> <strong>+${c.initiative || 0}</strong></div>
+          <div><span style="color:var(--text-dim);">Init:</span> <strong>+${c.initiative || 0}</strong></div>
         </div>
         <div class="hp-bar"><div class="hp-bar-fill ${hpClass}" style="width:${hpPct}%"></div></div>
       </div>
@@ -2122,61 +2119,61 @@ function openCharModal(idx = null) {
     xp: 0, profBonus: 2, hpCurrent: 10, hpMax: 10, hpTemp: 0, ac: 10, speed: 30, initiative: 0,
     str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10,
     saves: '', skills: '', senses: '', languages: '', features: '', hitDice: '',
-    spellSlots: '', conditions: '', inspiration: 0, money: '0 мідяків', notes: '', portrait: '🧙'
+    spellSlots: '', conditions: '', inspiration: 0, money: '0 cp', notes: '', portrait: '🧙'
   };
   const isEdit = idx !== null;
   const body = `
     <div class="form-row">
-      <div class="form-group"><label>Ім'я</label><input id="f-name" value="${c.name}"></div>
-      <div class="form-group"><label>Портрет (emoji)</label><input id="f-portrait" value="${c.portrait || '🧙'}" maxlength="2"></div>
+      <div class="form-group"><label>Name</label><input id="f-name" value="${c.name}"></div>
+      <div class="form-group"><label>Portrait (emoji)</label><input id="f-portrait" value="${c.portrait || '🧙'}" maxlength="2"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Гравець</label><input id="f-player" value="${c.player || ''}"></div>
-      <div class="form-group"><label>Рівень</label><input id="f-level" type="number" min="1" max="20" value="${c.level}"></div>
+      <div class="form-group"><label>Player</label><input id="f-player" value="${c.player || ''}"></div>
+      <div class="form-group"><label>Level</label><input id="f-level" type="number" min="1" max="20" value="${c.level}"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Раса</label><input id="f-race" value="${c.race}"></div>
-      <div class="form-group"><label>Клас/Підклас</label><input id="f-class" value="${c.classSubclass}"></div>
+      <div class="form-group"><label>Race</label><input id="f-race" value="${c.race}"></div>
+      <div class="form-group"><label>Class/Subclass</label><input id="f-class" value="${c.classSubclass}"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Передісторія</label><input id="f-bg" value="${c.background || ''}"></div>
-      <div class="form-group"><label>Світогляд</label><input id="f-align" value="${c.alignment || ''}"></div>
+      <div class="form-group"><label>Background</label><input id="f-bg" value="${c.background || ''}"></div>
+      <div class="form-group"><label>Alignment</label><input id="f-align" value="${c.alignment || ''}"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>HP поточні</label><input id="f-hp" type="number" value="${c.hpCurrent}"></div>
-      <div class="form-group"><label>HP макс</label><input id="f-hpmax" type="number" value="${c.hpMax}"></div>
+      <div class="form-group"><label>Current HP</label><input id="f-hp" type="number" value="${c.hpCurrent}"></div>
+      <div class="form-group"><label>Max HP</label><input id="f-hpmax" type="number" value="${c.hpMax}"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>КЗ (AC)</label><input id="f-ac" type="number" value="${c.ac}"></div>
-      <div class="form-group"><label>Швидкість</label><input id="f-speed" type="number" value="${c.speed}"></div>
+      <div class="form-group"><label>Armor Class (AC)</label><input id="f-ac" type="number" value="${c.ac}"></div>
+      <div class="form-group"><label>Speed</label><input id="f-speed" type="number" value="${c.speed}"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Ініціатива</label><input id="f-init" type="number" value="${c.initiative || 0}"></div>
-      <div class="form-group"><label>Бонус майстерності</label><input id="f-prof" type="number" value="${c.profBonus || 2}"></div>
+      <div class="form-group"><label>Initiative</label><input id="f-init" type="number" value="${c.initiative || 0}"></div>
+      <div class="form-group"><label>Proficiency Bonus</label><input id="f-prof" type="number" value="${c.profBonus || 2}"></div>
     </div>
-    <h4 style="color:var(--gold-bright);margin:14px 0 8px;font-family:'MedievalSharp',serif;">Характеристики</h4>
+    <h4 style="color:var(--gold-bright);margin:14px 0 8px;font-family:'MedievalSharp',serif;">Ability Scores</h4>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-      <div class="form-group"><label>СИЛ</label><input id="f-str" type="number" value="${c.str}"></div>
-      <div class="form-group"><label>СПР</label><input id="f-dex" type="number" value="${c.dex}"></div>
-      <div class="form-group"><label>СТІ</label><input id="f-con" type="number" value="${c.con}"></div>
-      <div class="form-group"><label>ІНТ</label><input id="f-int" type="number" value="${c.int}"></div>
-      <div class="form-group"><label>МУД</label><input id="f-wis" type="number" value="${c.wis}"></div>
-      <div class="form-group"><label>ХАР</label><input id="f-cha" type="number" value="${c.cha}"></div>
+      <div class="form-group"><label>STR</label><input id="f-str" type="number" value="${c.str}"></div>
+      <div class="form-group"><label>DEX</label><input id="f-dex" type="number" value="${c.dex}"></div>
+      <div class="form-group"><label>CON</label><input id="f-con" type="number" value="${c.con}"></div>
+      <div class="form-group"><label>INT</label><input id="f-int" type="number" value="${c.int}"></div>
+      <div class="form-group"><label>WIS</label><input id="f-wis" type="number" value="${c.wis}"></div>
+      <div class="form-group"><label>CHA</label><input id="f-cha" type="number" value="${c.cha}"></div>
     </div>
     <div class="form-row">
       <div class="form-group"><label>XP</label><input id="f-xp" type="number" value="${c.xp || 0}"></div>
-      <div class="form-group"><label>Гроші</label><input id="f-money" value="${c.money || ''}"></div>
+      <div class="form-group"><label>Money</label><input id="f-money" value="${c.money || ''}"></div>
     </div>
-    <div class="form-group"><label>Рятівні кидки</label><input id="f-saves" value="${c.saves || ''}"></div>
-    <div class="form-group"><label>Навички (з майстерством)</label><textarea id="f-skills">${c.skills || ''}</textarea></div>
-    <div class="form-group"><label>Вміння та риси</label><textarea id="f-features">${c.features || ''}</textarea></div>
-    <div class="form-group"><label>Нотатки</label><textarea id="f-notes">${c.notes || ''}</textarea></div>
+    <div class="form-group"><label>Saving Throws</label><input id="f-saves" value="${c.saves || ''}"></div>
+    <div class="form-group"><label>Skills (with proficiency)</label><textarea id="f-skills">${c.skills || ''}</textarea></div>
+    <div class="form-group"><label>Features & Traits</label><textarea id="f-features">${c.features || ''}</textarea></div>
+    <div class="form-group"><label>Notes</label><textarea id="f-notes">${c.notes || ''}</textarea></div>
   `;
   const footer = `
-    <button class="btn" onclick="closeModal()">Скасувати</button>
-    <button class="btn primary" onclick="saveChar(${idx})">${isEdit ? 'Зберегти' : 'Створити'}</button>
+    <button class="btn" onclick="closeModal()">Cancel</button>
+    <button class="btn primary" onclick="saveChar(${idx})">${isEdit ? 'Save' : 'Create'}</button>
   `;
-  openModal(isEdit ? 'Редагувати персонажа' : 'Новий персонаж', body, footer);
+  openModal(isEdit ? 'Edit Character' : 'New Character', body, footer);
 }
 
 function saveChar(idx) {
@@ -2208,18 +2205,18 @@ function saveChar(idx) {
     notes: document.getElementById('f-notes').value,
     portrait: document.getElementById('f-portrait').value || '🧙'
   };
-  if (!data.name) { toast('Вкажіть ім\'я персонажа', 'error'); return; }
+  if (!data.name) { toast('Enter character name', 'error'); return; }
   if (idx !== null) db.characters[idx] = data;
   else db.characters.push(data);
   saveDB();
   closeModal();
   renderCharacters();
   updateBadges();
-  toast('✓ Персонажа збережено', 'success');
+  toast('✓ Character saved', 'success');
 }
 
 function deleteChar(idx) {
-  if (!confirm(`Видалити персонажа "${db.characters[idx].name}"?`)) return;
+  if (!confirm(`Delete character "${db.characters[idx].name}"?`)) return;
   db.characters.splice(idx, 1);
   saveDB();
   renderCharacters();
@@ -2230,11 +2227,11 @@ function deleteChar(idx) {
 function renderNpcs() {
   const list = document.getElementById('npcs-list');
   if (!db.npcs.length) {
-    list.innerHTML = `<div class="empty-state"><div class="icon">👥</div><div class="title">Немає НПС</div><p>Додайте непрохідних персонажів вашого світу</p></div>`;
+    list.innerHTML = `<div class="empty-state"><div class="icon">👥</div><div class="title">No NPCs</div><p>Add non-player characters for your world</p></div>`;
     return;
   }
   list.innerHTML = `<table class="data-table">
-    <thead><tr><th>Ім'я</th><th>Раса</th><th>Роль</th><th>Локація</th><th>Ставлення</th><th>Статус</th><th></th></tr></thead>
+    <thead><tr><th>Name</th><th>Race</th><th>Role</th><th>Location</th><th>Attitude</th><th>Status</th><th></th></tr></thead>
     <tbody>${db.npcs.map((n, i) => `
       <tr onclick="openNpcModal(${i})" style="cursor:pointer;">
         <td><strong>${n.name}</strong></td>
@@ -2249,50 +2246,50 @@ function renderNpcs() {
 }
 
 function attitudeBadge(a) {
-  const colors = { 'союзник': 'var(--green)', 'нейтрал': 'var(--gold)', 'ворог': 'var(--red)' };
+  const colors = { 'ally': 'var(--green)', 'neutral': 'var(--gold)', 'enemy': 'var(--red)' };
   return `<span style="color:${colors[a] || 'var(--text-dim)'}">● ${a || '—'}</span>`;
 }
 function statusBadge(s) {
-  const colors = { 'живий': 'var(--green)', 'мертвий': 'var(--red)', 'зник': 'var(--text-dim)' };
+  const colors = { 'alive': 'var(--green)', 'dead': 'var(--red)', 'missing': 'var(--text-dim)' };
   return `<span style="color:${colors[s] || 'var(--text-dim)'}">${s || '—'}</span>`;
 }
 
 function openNpcModal(idx = null) {
-  const n = idx !== null ? db.npcs[idx] : { name:'', race:'', role:'', location:'', attitude:'нейтрал', motivation:'', secret:'', appearance:'', statblock:'', relations:'', status:'живий' };
+  const n = idx !== null ? db.npcs[idx] : { name:'', race:'', role:'', location:'', attitude:'neutral', motivation:'', secret:'', appearance:'', statblock:'', relations:'', status:'alive' };
   const body = `
     <div class="form-row">
-      <div class="form-group"><label>Ім'я</label><input id="n-name" value="${n.name}"></div>
-      <div class="form-group"><label>Раса</label><input id="n-race" value="${n.race || ''}"></div>
+      <div class="form-group"><label>Name</label><input id="n-name" value="${n.name}"></div>
+      <div class="form-group"><label>Race</label><input id="n-race" value="${n.race || ''}"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Роль/Професія</label><input id="n-role" value="${n.role || ''}"></div>
-      <div class="form-group"><label>Локація</label><input id="n-loc" value="${n.location || ''}"></div>
+      <div class="form-group"><label>Role/Profession</label><input id="n-role" value="${n.role || ''}"></div>
+      <div class="form-group"><label>Location</label><input id="n-loc" value="${n.location || ''}"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Ставлення</label>
+      <div class="form-group"><label>Attitude</label>
         <select id="n-att">
-          <option ${n.attitude==='союзник'?'selected':''}>союзник</option>
-          <option ${n.attitude==='нейтрал'?'selected':''}>нейтрал</option>
-          <option ${n.attitude==='ворог'?'selected':''}>ворог</option>
+          <option ${n.attitude==='ally'?'selected':''}>ally</option>
+          <option ${n.attitude==='neutral'?'selected':''}>neutral</option>
+          <option ${n.attitude==='enemy'?'selected':''}>enemy</option>
         </select>
       </div>
-      <div class="form-group"><label>Статус</label>
+      <div class="form-group"><label>Status</label>
         <select id="n-status">
-          <option ${n.status==='живий'?'selected':''}>живий</option>
-          <option ${n.status==='мертвий'?'selected':''}>мертвий</option>
-          <option ${n.status==='зник'?'selected':''}>зник</option>
+          <option ${n.status==='alive'?'selected':''}>alive</option>
+          <option ${n.status==='dead'?'selected':''}>dead</option>
+          <option ${n.status==='missing'?'selected':''}>missing</option>
         </select>
       </div>
     </div>
-    <div class="form-group"><label>Мотивація</label><input id="n-mot" value="${n.motivation || ''}"></div>
-    <div class="form-group"><label>Секрет (тільки для ДМа)</label><textarea id="n-secret">${n.secret || ''}</textarea></div>
-    <div class="form-group"><label>Зовнішність і манера мови</label><textarea id="n-app">${n.appearance || ''}</textarea></div>
-    <div class="form-group"><label>Статблок / ключові цифри</label><textarea id="n-stat">${n.statblock || ''}</textarea></div>
-    <div class="form-group"><label>Стосунки з іншими НПС</label><input id="n-rel" value="${n.relations || ''}"></div>
+    <div class="form-group"><label>Motivation</label><input id="n-mot" value="${n.motivation || ''}"></div>
+    <div class="form-group"><label>Secret (DM only)</label><textarea id="n-secret">${n.secret || ''}</textarea></div>
+    <div class="form-group"><label>Appearance & Mannerisms</label><textarea id="n-app">${n.appearance || ''}</textarea></div>
+    <div class="form-group"><label>Statblock / key stats</label><textarea id="n-stat">${n.statblock || ''}</textarea></div>
+    <div class="form-group"><label>Relations with other NPCs</label><input id="n-rel" value="${n.relations || ''}"></div>
   `;
-  openModal(idx !== null ? 'Редагувати НПС' : 'Новий НПС', body,
-    `<button class="btn" onclick="closeModal()">Скасувати</button>
-     <button class="btn primary" onclick="saveNpc(${idx})">${idx !== null ? 'Зберегти' : 'Створити'}</button>`);
+  openModal(idx !== null ? 'Edit NPC' : 'New NPC', body,
+    `<button class="btn" onclick="closeModal()">Cancel</button>
+     <button class="btn primary" onclick="saveNpc(${idx})">${idx !== null ? 'Save' : 'Create'}</button>`);
 }
 
 function saveNpc(idx) {
@@ -2310,7 +2307,7 @@ function saveNpc(idx) {
     relations: document.getElementById('n-rel').value,
     lastSession: db.settings.sessionNumber
   };
-  if (!data.name) { toast('Вкажіть ім\'я НПС', 'error'); return; }
+  if (!data.name) { toast('Enter NPC name', 'error'); return; }
   if (idx !== null) db.npcs[idx] = data;
   else db.npcs.push(data);
   saveDB();
@@ -2320,7 +2317,7 @@ function saveNpc(idx) {
 }
 
 function deleteNpc(idx) {
-  if (!confirm(`Видалити НПС "${db.npcs[idx].name}"?`)) return;
+  if (!confirm(`Delete NPC "${db.npcs[idx].name}"?`)) return;
   db.npcs.splice(idx, 1);
   saveDB();
   renderNpcs();
@@ -2328,66 +2325,66 @@ function deleteNpc(idx) {
 }
 
 function formatNpcInfo(n) {
-  return `**Раса:** ${n.race || '—'} | **Роль:** ${n.role || '—'} | **Локація:** ${n.location || '—'}
-**Ставлення:** ${n.attitude || '—'} | **Статус:** ${n.status || '—'}
-**Мотивація:** ${n.motivation || '—'}
-**Зовнішність:** ${n.appearance || '—'}
-**Стосунки:** ${n.relations || '—'}`;
+  return `**Race:** ${n.race || '—'} | **Role:** ${n.role || '—'} | **Location:** ${n.location || '—'}
+**Attitude:** ${n.attitude || '—'} | **Status:** ${n.status || '—'}
+**Motivation:** ${n.motivation || '—'}
+**Appearance:** ${n.appearance || '—'}
+**Relations:** ${n.relations || '—'}`;
 }
 
 /* ==================== QUESTS ==================== */
 function renderQuests() {
   const list = document.getElementById('quests-list');
   if (!db.quests.length) {
-    list.innerHTML = `<div class="empty-state"><div class="icon">📜</div><div class="title">Немає квестів</div><p>Створіть перше завдання для героїв</p></div>`;
+    list.innerHTML = `<div class="empty-state"><div class="icon">📜</div><div class="title">No quests</div><p>Create the first quest for your heroes</p></div>`;
     return;
   }
   list.innerHTML = db.quests.map((q, i) => `
     <div class="char-card" onclick="openQuestModal(${i})">
       <div class="char-card-header">
-        <div class="char-portrait" style="background:${q.type==='основний'?'linear-gradient(135deg,#c44536,#8b2a20)':'linear-gradient(135deg,#5a8fb4,#2a5a7a)'};">${q.type==='основний'?'⭐':'📋'}</div>
+        <div class="char-portrait" style="background:${q.type==='main'?'linear-gradient(135deg,#c44536,#8b2a20)':'linear-gradient(135deg,#5a8fb4,#2a5a7a)'};">${q.type==='main'?'⭐':'📋'}</div>
         <div style="flex:1;">
           <div class="char-name">${q.name}</div>
           <div class="char-subtitle">${q.type} • ${q.issuer || '—'} • ${q.status}</div>
         </div>
         <button class="btn danger" onclick="event.stopPropagation();deleteQuest(${i})" style="padding:4px 8px;font-size:11px;">✕</button>
       </div>
-      <p style="margin:8px 0 0;font-size:13px;"><strong>Ціль:</strong> ${q.goal || '—'}</p>
-      ${q.progress ? `<p style="margin:6px 0 0;font-size:12px;color:var(--text-dim);"><strong>Прогрес:</strong> ${q.progress}</p>` : ''}
-      ${q.reward ? `<p style="margin:6px 0 0;font-size:12px;color:var(--gold);"><strong>Нагорода:</strong> ${q.reward}</p>` : ''}
+      <p style="margin:8px 0 0;font-size:13px;"><strong>Goal:</strong> ${q.goal || '—'}</p>
+      ${q.progress ? `<p style="margin:6px 0 0;font-size:12px;color:var(--text-dim);"><strong>Progress:</strong> ${q.progress}</p>` : ''}
+      ${q.reward ? `<p style="margin:6px 0 0;font-size:12px;color:var(--gold);"><strong>Reward:</strong> ${q.reward}</p>` : ''}
     </div>
   `).join('');
 }
 
 function openQuestModal(idx = null) {
-  const q = idx !== null ? db.quests[idx] : { name:'', type:'побічний', issuer:'', goal:'', progress:'', reward:'', status:'активний', date: db.settings.inGameDate };
+  const q = idx !== null ? db.quests[idx] : { name:'', type:'side', issuer:'', goal:'', progress:'', reward:'', status:'active', date: db.settings.inGameDate };
   const body = `
-    <div class="form-group"><label>Назва</label><input id="q-name" value="${q.name}"></div>
+    <div class="form-group"><label>Name</label><input id="q-name" value="${q.name}"></div>
     <div class="form-row">
-      <div class="form-group"><label>Тип</label>
+      <div class="form-group"><label>Type</label>
         <select id="q-type">
-          <option ${q.type==='основний'?'selected':''}>основний</option>
-          <option ${q.type==='побічний'?'selected':''}>побічний</option>
-          <option ${q.type==='особистий'?'selected':''}>особистий</option>
+          <option ${q.type==='main'?'selected':''}>main</option>
+          <option ${q.type==='side'?'selected':''}>side</option>
+          <option ${q.type==='personal'?'selected':''}>personal</option>
         </select>
       </div>
-      <div class="form-group"><label>Статус</label>
+      <div class="form-group"><label>Status</label>
         <select id="q-status">
-          <option ${q.status==='активний'?'selected':''}>активний</option>
-          <option ${q.status==='виконаний'?'selected':''}>виконаний</option>
-          <option ${q.status==='провалений'?'selected':''}>провалений</option>
+          <option ${q.status==='active'?'selected':''}>active</option>
+          <option ${q.status==='completed'?'selected':''}>completed</option>
+          <option ${q.status==='failed'?'selected':''}>failed</option>
         </select>
       </div>
     </div>
-    <div class="form-group"><label>Видавець</label><input id="q-issuer" value="${q.issuer || ''}"></div>
-    <div class="form-group"><label>Ціль</label><textarea id="q-goal">${q.goal || ''}</textarea></div>
-    <div class="form-group"><label>Прогрес</label><textarea id="q-progress">${q.progress || ''}</textarea></div>
-    <div class="form-group"><label>Нагорода</label><input id="q-reward" value="${q.reward || ''}"></div>
-    <div class="form-group"><label>Дата</label><input id="q-date" value="${q.date || db.settings.inGameDate}"></div>
+    <div class="form-group"><label>Quest Giver</label><input id="q-issuer" value="${q.issuer || ''}"></div>
+    <div class="form-group"><label>Goal</label><textarea id="q-goal">${q.goal || ''}</textarea></div>
+    <div class="form-group"><label>Progress</label><textarea id="q-progress">${q.progress || ''}</textarea></div>
+    <div class="form-group"><label>Reward</label><input id="q-reward" value="${q.reward || ''}"></div>
+    <div class="form-group"><label>Date</label><input id="q-date" value="${q.date || db.settings.inGameDate}"></div>
   `;
-  openModal(idx !== null ? 'Редагувати квест' : 'Новий квест', body,
-    `<button class="btn" onclick="closeModal()">Скасувати</button>
-     <button class="btn primary" onclick="saveQuest(${idx})">${idx !== null ? 'Зберегти' : 'Створити'}</button>`);
+  openModal(idx !== null ? 'Edit Quest' : 'New Quest', body,
+    `<button class="btn" onclick="closeModal()">Cancel</button>
+     <button class="btn primary" onclick="saveQuest(${idx})">${idx !== null ? 'Save' : 'Create'}</button>`);
 }
 
 function saveQuest(idx) {
@@ -2401,7 +2398,7 @@ function saveQuest(idx) {
     reward: document.getElementById('q-reward').value,
     date: document.getElementById('q-date').value
   };
-  if (!data.name) { toast('Вкажіть назву квесту', 'error'); return; }
+  if (!data.name) { toast('Enter quest name', 'error'); return; }
   if (idx !== null) db.quests[idx] = data;
   else db.quests.push(data);
   saveDB();
@@ -2411,7 +2408,7 @@ function saveQuest(idx) {
 }
 
 function deleteQuest(idx) {
-  if (!confirm(`Видалити квест "${db.quests[idx].name}"?`)) return;
+  if (!confirm(`Delete quest "${db.quests[idx].name}"?`)) return;
   db.quests.splice(idx, 1);
   saveDB();
   renderQuests();
@@ -2422,7 +2419,7 @@ function deleteQuest(idx) {
 function renderWorld() {
   const list = document.getElementById('world-list');
   if (!db.locations.length) {
-    list.innerHTML = `<div class="empty-state"><div class="icon">🗺️</div><div class="title">Немає локацій</div><p>Опишіть світ вашої кампанії</p></div>`;
+    list.innerHTML = `<div class="empty-state"><div class="icon">🗺️</div><div class="title">No locations</div><p>Describe the world of your campaign</p></div>`;
     return;
   }
   list.innerHTML = db.locations.map((l, i) => `
@@ -2431,35 +2428,35 @@ function renderWorld() {
         <div class="char-portrait" style="background:linear-gradient(135deg,#5a3a22,#2d1f14);">🏰</div>
         <div style="flex:1;">
           <div class="char-name">${l.name}</div>
-          <div class="char-subtitle">${l.type || 'локація'}</div>
+          <div class="char-subtitle">${l.type || 'location'}</div>
         </div>
         <button class="btn danger" onclick="event.stopPropagation();deleteLocation(${i})" style="padding:4px 8px;font-size:11px;">✕</button>
       </div>
       <p style="margin:8px 0 0;font-size:13px;">${l.description || ''}</p>
-      ${l.keyNpcs ? `<p style="margin:6px 0 0;font-size:12px;color:var(--text-dim);"><strong>Ключові НПС:</strong> ${l.keyNpcs}</p>` : ''}
+      ${l.keyNpcs ? `<p style="margin:6px 0 0;font-size:12px;color:var(--text-dim);"><strong>Key NPCs:</strong> ${l.keyNpcs}</p>` : ''}
     </div>
   `).join('');
 }
 
 function openLocationModal(idx = null) {
-  const l = idx !== null ? db.locations[idx] : { name:'', type:'', description:'', keyNpcs:'', relatedQuests:'', knownToPlayers:'так', dmSecrets:'' };
+  const l = idx !== null ? db.locations[idx] : { name:'', type:'', description:'', keyNpcs:'', relatedQuests:'', knownToPlayers:'yes', dmSecrets:'' };
   const body = `
-    <div class="form-group"><label>Назва</label><input id="l-name" value="${l.name}"></div>
-    <div class="form-group"><label>Тип</label><input id="l-type" value="${l.type || ''}" placeholder="місто, підземелля, ліс, храм..."></div>
-    <div class="form-group"><label>Опис</label><textarea id="l-desc">${l.description || ''}</textarea></div>
-    <div class="form-group"><label>Ключові НПС</label><input id="l-npcs" value="${l.keyNpcs || ''}"></div>
-    <div class="form-group"><label>Пов'язані квести</label><input id="l-quests" value="${l.relatedQuests || ''}"></div>
-    <div class="form-group"><label>Відомо гравцям</label>
+    <div class="form-group"><label>Name</label><input id="l-name" value="${l.name}"></div>
+    <div class="form-group"><label>Type</label><input id="l-type" value="${l.type || ''}" placeholder="city, dungeon, forest, temple..."></div>
+    <div class="form-group"><label>Description</label><textarea id="l-desc">${l.description || ''}</textarea></div>
+    <div class="form-group"><label>Key NPCs</label><input id="l-npcs" value="${l.keyNpcs || ''}"></div>
+    <div class="form-group"><label>Related Quests</label><input id="l-quests" value="${l.relatedQuests || ''}"></div>
+    <div class="form-group"><label>Known to Players</label>
       <select id="l-known">
-        <option ${l.knownToPlayers==='так'?'selected':''}>так</option>
-        <option ${l.knownToPlayers==='ні'?'selected':''}>ні</option>
+        <option ${l.knownToPlayers==='yes'?'selected':''}>yes</option>
+        <option ${l.knownToPlayers==='no'?'selected':''}>no</option>
       </select>
     </div>
-    <div class="form-group"><label>Таємниці ДМа (не показувати гравцям)</label><textarea id="l-secrets">${l.dmSecrets || ''}</textarea></div>
+    <div class="form-group"><label>DM Secrets (hidden from players)</label><textarea id="l-secrets">${l.dmSecrets || ''}</textarea></div>
   `;
-  openModal(idx !== null ? 'Редагувати локацію' : 'Нова локація', body,
-    `<button class="btn" onclick="closeModal()">Скасувати</button>
-     <button class="btn primary" onclick="saveLocation(${idx})">${idx !== null ? 'Зберегти' : 'Створити'}</button>`);
+  openModal(idx !== null ? 'Edit Location' : 'New Location', body,
+    `<button class="btn" onclick="closeModal()">Cancel</button>
+     <button class="btn primary" onclick="saveLocation(${idx})">${idx !== null ? 'Save' : 'Create'}</button>`);
 }
 
 function saveLocation(idx) {
@@ -2472,7 +2469,7 @@ function saveLocation(idx) {
     knownToPlayers: document.getElementById('l-known').value,
     dmSecrets: document.getElementById('l-secrets').value
   };
-  if (!data.name) { toast('Вкажіть назву локації', 'error'); return; }
+  if (!data.name) { toast('Enter location name', 'error'); return; }
   if (idx !== null) db.locations[idx] = data;
   else db.locations.push(data);
   saveDB();
@@ -2481,7 +2478,7 @@ function saveLocation(idx) {
 }
 
 function deleteLocation(idx) {
-  if (!confirm(`Видалити локацію "${db.locations[idx].name}"?`)) return;
+  if (!confirm(`Delete location "${db.locations[idx].name}"?`)) return;
   db.locations.splice(idx, 1);
   saveDB();
   renderWorld();
@@ -2491,11 +2488,11 @@ function deleteLocation(idx) {
 function renderInventory() {
   const list = document.getElementById('inventory-list');
   if (!db.inventory.length) {
-    list.innerHTML = `<div class="empty-state"><div class="icon">🎒</div><div class="title">Інвентар порожній</div></div>`;
+    list.innerHTML = `<div class="empty-state"><div class="icon">🎒</div><div class="title">Inventory is empty</div></div>`;
     return;
   }
   list.innerHTML = `<table class="data-table">
-    <thead><tr><th>Власник</th><th>Предмет</th><th>К-сть</th><th>Вага</th><th>Магічний</th><th>Налашт.</th><th>Стан</th><th></th></tr></thead>
+    <thead><tr><th>Owner</th><th>Item</th><th>Qty</th><th>Weight</th><th>Magic</th><th>Attuned</th><th>State</th><th></th></tr></thead>
     <tbody>${db.inventory.map((it, i) => `
       <tr onclick="openItemModal(${i})" style="cursor:pointer;">
         <td>${it.owner || '—'}</td>
@@ -2514,23 +2511,23 @@ function openItemModal(idx = null) {
   const it = idx !== null ? db.inventory[idx] : { owner:'', name:'', quantity:1, weight:0, magic:false, attuned:false, state:'', notes:'' };
   const body = `
     <div class="form-row">
-      <div class="form-group"><label>Власник</label><input id="it-owner" value="${it.owner || ''}"></div>
-      <div class="form-group"><label>Назва</label><input id="it-name" value="${it.name}"></div>
+      <div class="form-group"><label>Owner</label><input id="it-owner" value="${it.owner || ''}"></div>
+      <div class="form-group"><label>Name</label><input id="it-name" value="${it.name}"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Кількість</label><input id="it-qty" type="number" value="${it.quantity || 1}"></div>
-      <div class="form-group"><label>Вага (фунти)</label><input id="it-weight" type="number" step="0.1" value="${it.weight || 0}"></div>
+      <div class="form-group"><label>Quantity</label><input id="it-qty" type="number" value="${it.quantity || 1}"></div>
+      <div class="form-group"><label>Weight (lbs)</label><input id="it-weight" type="number" step="0.1" value="${it.weight || 0}"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label><input type="checkbox" id="it-magic" ${it.magic?'checked':''}> Магічний</label></div>
-      <div class="form-group"><label><input type="checkbox" id="it-attuned" ${it.attuned?'checked':''}> Налаштований</label></div>
+      <div class="form-group"><label><input type="checkbox" id="it-magic" ${it.magic?'checked':''}> Magic</label></div>
+      <div class="form-group"><label><input type="checkbox" id="it-attuned" ${it.attuned?'checked':''}> Attuned</label></div>
     </div>
-    <div class="form-group"><label>Стан / заряди</label><input id="it-state" value="${it.state || ''}"></div>
-    <div class="form-group"><label>Примітки</label><textarea id="it-notes">${it.notes || ''}</textarea></div>
+    <div class="form-group"><label>State / charges</label><input id="it-state" value="${it.state || ''}"></div>
+    <div class="form-group"><label>Notes</label><textarea id="it-notes">${it.notes || ''}</textarea></div>
   `;
-  openModal(idx !== null ? 'Редагувати предмет' : 'Новий предмет', body,
-    `<button class="btn" onclick="closeModal()">Скасувати</button>
-     <button class="btn primary" onclick="saveItem(${idx})">${idx !== null ? 'Зберегти' : 'Додати'}</button>`);
+  openModal(idx !== null ? 'Edit Item' : 'New Item', body,
+    `<button class="btn" onclick="closeModal()">Cancel</button>
+     <button class="btn primary" onclick="saveItem(${idx})">${idx !== null ? 'Save' : 'Add'}</button>`);
 }
 
 function saveItem(idx) {
@@ -2544,7 +2541,7 @@ function saveItem(idx) {
     state: document.getElementById('it-state').value,
     notes: document.getElementById('it-notes').value
   };
-  if (!data.name) { toast('Вкажіть назву предмета', 'error'); return; }
+  if (!data.name) { toast('Enter item name', 'error'); return; }
   if (idx !== null) db.inventory[idx] = data;
   else db.inventory.push(data);
   saveDB();
@@ -2553,7 +2550,7 @@ function saveItem(idx) {
 }
 
 function deleteItem(idx) {
-  if (!confirm(`Видалити "${db.inventory[idx].name}"?`)) return;
+  if (!confirm(`Delete "${db.inventory[idx].name}"?`)) return;
   db.inventory.splice(idx, 1);
   saveDB();
   renderInventory();
@@ -2563,11 +2560,11 @@ function deleteItem(idx) {
 function renderSpells() {
   const list = document.getElementById('spells-list');
   if (!db.spells.length) {
-    list.innerHTML = `<div class="empty-state"><div class="icon">✨</div><div class="title">Немає заклинань</div></div>`;
+    list.innerHTML = `<div class="empty-state"><div class="icon">✨</div><div class="title">No spells</div></div>`;
     return;
   }
   list.innerHTML = `<table class="data-table">
-    <thead><tr><th>Власник</th><th>Заклинання</th><th>Рівень</th><th>Школа</th><th>Конц.</th><th>Примітки</th><th></th></tr></thead>
+    <thead><tr><th>Owner</th><th>Spell</th><th>Level</th><th>School</th><th>Conc.</th><th>Notes</th><th></th></tr></thead>
     <tbody>${db.spells.map((s, i) => `
       <tr onclick="openSpellModal(${i})" style="cursor:pointer;">
         <td>${s.owner || '—'}</td>
@@ -2582,27 +2579,27 @@ function renderSpells() {
 }
 
 function openSpellModal(idx = null) {
-  const s = idx !== null ? db.spells[idx] : { owner:'', name:'', level:0, school:'', prepared:'так', concentration:false, notes:'' };
+  const s = idx !== null ? db.spells[idx] : { owner:'', name:'', level:0, school:'', prepared:'yes', concentration:false, notes:'' };
   const body = `
     <div class="form-row">
-      <div class="form-group"><label>Власник</label><input id="s-owner" value="${s.owner || ''}"></div>
-      <div class="form-group"><label>Назва</label><input id="s-name" value="${s.name}"></div>
+      <div class="form-group"><label>Owner</label><input id="s-owner" value="${s.owner || ''}"></div>
+      <div class="form-group"><label>Name</label><input id="s-name" value="${s.name}"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Рівень (0=заговор)</label><input id="s-level" type="number" min="0" max="9" value="${s.level}"></div>
-      <div class="form-group"><label>Школа</label><input id="s-school" value="${s.school || ''}" placeholder="втілення, преобразування..."></div>
+      <div class="form-group"><label>Level (0=cantrip)</label><input id="s-level" type="number" min="0" max="9" value="${s.level}"></div>
+      <div class="form-group"><label>School</label><input id="s-school" value="${s.school || ''}" placeholder="evocation, transmutation..."></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Підготовлене</label>
-        <select id="s-prep"><option ${s.prepared==='так'?'selected':''}>так</option><option ${s.prepared==='ні'?'selected':''}>ні</option></select>
+      <div class="form-group"><label>Prepared</label>
+        <select id="s-prep"><option ${s.prepared==='yes'?'selected':''}>yes</option><option ${s.prepared==='no'?'selected':''}>no</option></select>
       </div>
-      <div class="form-group"><label><input type="checkbox" id="s-conc" ${s.concentration?'checked':''}> Концентрація</label></div>
+      <div class="form-group"><label><input type="checkbox" id="s-conc" ${s.concentration?'checked':''}> Concentration</label></div>
     </div>
-    <div class="form-group"><label>Примітки</label><textarea id="s-notes">${s.notes || ''}</textarea></div>
+    <div class="form-group"><label>Notes</label><textarea id="s-notes">${s.notes || ''}</textarea></div>
   `;
-  openModal(idx !== null ? 'Редагувати заклинання' : 'Нове заклинання', body,
-    `<button class="btn" onclick="closeModal()">Скасувати</button>
-     <button class="btn primary" onclick="saveSpell(${idx})">${idx !== null ? 'Зберегти' : 'Додати'}</button>`);
+  openModal(idx !== null ? 'Edit Spell' : 'New Spell', body,
+    `<button class="btn" onclick="closeModal()">Cancel</button>
+     <button class="btn primary" onclick="saveSpell(${idx})">${idx !== null ? 'Save' : 'Add'}</button>`);
 }
 
 function saveSpell(idx) {
@@ -2615,7 +2612,7 @@ function saveSpell(idx) {
     concentration: document.getElementById('s-conc').checked,
     notes: document.getElementById('s-notes').value
   };
-  if (!data.name) { toast('Вкажіть назву заклинання', 'error'); return; }
+  if (!data.name) { toast('Enter spell name', 'error'); return; }
   if (idx !== null) db.spells[idx] = data;
   else db.spells.push(data);
   saveDB();
@@ -2624,7 +2621,7 @@ function saveSpell(idx) {
 }
 
 function deleteSpell(idx) {
-  if (!confirm(`Видалити "${db.spells[idx].name}"?`)) return;
+  if (!confirm(`Delete "${db.spells[idx].name}"?`)) return;
   db.spells.splice(idx, 1);
   saveDB();
   renderSpells();
@@ -2634,11 +2631,11 @@ function deleteSpell(idx) {
 function renderBestiary() {
   const list = document.getElementById('bestiary-list');
   if (!db.bestiary.length) {
-    list.innerHTML = `<div class="empty-state"><div class="icon">🐉</div><div class="title">Бестіарій порожній</div></div>`;
+    list.innerHTML = `<div class="empty-state"><div class="icon">🐉</div><div class="title">Bestiary is empty</div></div>`;
     return;
   }
   list.innerHTML = `<table class="data-table">
-    <thead><tr><th>Назва</th><th>CR</th><th>HP</th><th>КЗ</th><th>Атаки</th><th>Здібності</th><th></th></tr></thead>
+    <thead><tr><th>Name</th><th>CR</th><th>HP</th><th>AC</th><th>Attacks</th><th>Abilities</th><th></th></tr></thead>
     <tbody>${db.bestiary.map((m, i) => `
       <tr onclick="openMonsterModal(${i})" style="cursor:pointer;">
         <td><strong>${m.name}</strong> <span style="color:var(--text-dim);font-size:11px;">${m.nameEn ? '['+m.nameEn+']' : ''}</span></td>
@@ -2656,28 +2653,28 @@ function openMonsterModal(idx = null) {
   const m = idx !== null ? db.bestiary[idx] : { name:'', nameEn:'', cr:'', hp:'', ac:'', speed:'', attacks:'', abilities:'', source:'', notes:'' };
   const body = `
     <div class="form-row">
-      <div class="form-group"><label>Назва (укр)</label><input id="m-name" value="${m.name}"></div>
-      <div class="form-group"><label>Назва [англ.]</label><input id="m-nameEn" value="${m.nameEn || ''}"></div>
+      <div class="form-group"><label>Name</label><input id="m-name" value="${m.name}"></div>
+      <div class="form-group"><label>Original / Alt Name</label><input id="m-nameEn" value="${m.nameEn || ''}"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>CR (небезпека)</label><input id="m-cr" value="${m.cr || ''}"></div>
+      <div class="form-group"><label>CR (Challenge Rating)</label><input id="m-cr" value="${m.cr || ''}"></div>
       <div class="form-group"><label>HP</label><input id="m-hp" value="${m.hp || ''}"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>КЗ</label><input id="m-ac" value="${m.ac || ''}"></div>
-      <div class="form-group"><label>Швидкість</label><input id="m-speed" value="${m.speed || ''}"></div>
+      <div class="form-group"><label>AC</label><input id="m-ac" value="${m.ac || ''}"></div>
+      <div class="form-group"><label>Speed</label><input id="m-speed" value="${m.speed || ''}"></div>
     </div>
-    <div class="form-group"><label>Атаки (бонус і шкода)</label><textarea id="m-atk">${m.attacks || ''}</textarea></div>
-    <div class="form-group"><label>Особливі здібності</label><textarea id="m-abil">${m.abilities || ''}</textarea></div>
+    <div class="form-group"><label>Attacks (bonus and damage)</label><textarea id="m-atk">${m.attacks || ''}</textarea></div>
+    <div class="form-group"><label>Special Abilities</label><textarea id="m-abil">${m.abilities || ''}</textarea></div>
     <div class="form-row">
-      <div class="form-group"><label>Джерело</label><input id="m-src" value="${m.source || ''}"></div>
+      <div class="form-group"><label>Source</label><input id="m-src" value="${m.source || ''}"></div>
       <div class="form-group"></div>
     </div>
-    <div class="form-group"><label>Нотатки</label><textarea id="m-notes">${m.notes || ''}</textarea></div>
+    <div class="form-group"><label>Notes</label><textarea id="m-notes">${m.notes || ''}</textarea></div>
   `;
-  openModal(idx !== null ? 'Редагувати монстра' : 'Новий монстр', body,
-    `<button class="btn" onclick="closeModal()">Скасувати</button>
-     <button class="btn primary" onclick="saveMonster(${idx})">${idx !== null ? 'Зберегти' : 'Додати'}</button>`);
+  openModal(idx !== null ? 'Edit Monster' : 'New Monster', body,
+    `<button class="btn" onclick="closeModal()">Cancel</button>
+     <button class="btn primary" onclick="saveMonster(${idx})">${idx !== null ? 'Save' : 'Add'}</button>`);
 }
 
 function saveMonster(idx) {
@@ -2693,7 +2690,7 @@ function saveMonster(idx) {
     source: document.getElementById('m-src').value,
     notes: document.getElementById('m-notes').value
   };
-  if (!data.name) { toast('Вкажіть назву монстра', 'error'); return; }
+  if (!data.name) { toast('Enter monster name', 'error'); return; }
   if (idx !== null) db.bestiary[idx] = data;
   else db.bestiary.push(data);
   saveDB();
@@ -2702,7 +2699,7 @@ function saveMonster(idx) {
 }
 
 function deleteMonster(idx) {
-  if (!confirm(`Видалити "${db.bestiary[idx].name}"?`)) return;
+  if (!confirm(`Delete "${db.bestiary[idx].name}"?`)) return;
   db.bestiary.splice(idx, 1);
   saveDB();
   renderBestiary();
@@ -2715,9 +2712,9 @@ function renderCombat() {
     body.innerHTML = `
       <div class="empty-state">
         <div class="icon">⚔️</div>
-        <div class="title">Немає активного бою</div>
-        <p>ШІ-ДМ сам визначить початок бою за ходом гри. За потреби можна запустити вручну.</p>
-        <button class="btn primary" onclick="startCombat()" style="margin-top:12px;">▶️ Почати новий бій</button>
+        <div class="title">No active combat</div>
+        <p>The AI DM automatically detects when combat begins. You can also start it manually if needed.</p>
+        <button class="btn primary" onclick="startCombat()" style="margin-top:12px;">▶️ Start New Combat</button>
       </div>
     `;
     return;
@@ -2725,20 +2722,20 @@ function renderCombat() {
   const c = db.combat;
   body.innerHTML = `
     <div class="info-card">
-      <h4>⚔️ Раунд ${c.round}</h4>
-      <div class="stat-row"><span class="label">Поточний хід:</span><span class="value highlight">${c.participants[c.currentTurn]?.name || '—'}</span></div>
+      <h4>⚔️ Round ${c.round}</h4>
+      <div class="stat-row"><span class="label">Current turn:</span><span class="value highlight">${c.participants[c.currentTurn]?.name || '—'}</span></div>
     </div>
     <div class="info-card">
-      <h4>📋 Учасники (за ініціативою)</h4>
+      <h4>📋 Participants (by initiative)</h4>
       ${c.participants.map((p, i) => `
         <div style="padding:8px;border-bottom:1px solid var(--border);${i === c.currentTurn ? 'background:rgba(212,168,87,0.1);' : ''}">
           <div style="display:flex;align-items:center;gap:8px;">
             <strong style="color:${p.side === 'ally' ? 'var(--green)' : 'var(--red)'};">${i+1}. ${p.name}</strong>
-            <span style="color:var(--text-dim);font-size:11px;">ініціатива: ${p.initiative}</span>
-            ${i === c.currentTurn ? '<span style="color:var(--gold);">◄ ЗАРАЗ</span>' : ''}
+            <span style="color:var(--text-dim);font-size:11px;">initiative: ${p.initiative}</span>
+            ${i === c.currentTurn ? '<span style="color:var(--gold);">◄ NOW</span>' : ''}
           </div>
           <div style="font-size:12px;color:var(--text-dim);margin-top:4px;">
-            HP: ${p.hpCurrent}/${p.hpMax} | КЗ: ${p.ac} ${p.conditions ? '| Стан: ' + p.conditions : ''} ${p.reaction ? '| Реакція ✓' : ''}
+            HP: ${p.hpCurrent}/${p.hpMax} | AC: ${p.ac} ${p.conditions ? '| Condition: ' + p.conditions : ''} ${p.reaction ? '| Reaction ✓' : ''}
           </div>
           <div style="display:flex;gap:4px;margin-top:6px;">
             <button class="btn" onclick="editCombatant(${i})" style="padding:3px 8px;font-size:11px;">✏️</button>
@@ -2748,12 +2745,12 @@ function renderCombat() {
       `).join('')}
     </div>
     <div style="display:flex;gap:8px;margin-top:12px;">
-      <button class="btn" onclick="addCombatant()">+ Додати учасника</button>
-      <button class="btn" onclick="rollInitiative()">🎲 Перекинути ініціативу</button>
+      <button class="btn" onclick="addCombatant()">+ Add Participant</button>
+      <button class="btn" onclick="rollInitiative()">🎲 Reroll Initiative</button>
     </div>
     ${c.log.length ? `
       <div class="info-card" style="margin-top:12px;">
-        <h4>📜 Журнал бою</h4>
+        <h4>📜 Combat Log</h4>
         <div style="font-size:12px;max-height:200px;overflow-y:auto;">
           ${c.log.slice().reverse().map(l => `<div style="padding:4px 0;border-bottom:1px solid var(--border);">${l}</div>`).join('')}
         </div>
@@ -2766,7 +2763,7 @@ function startCombat() {
   db.combat = { active: true, round: 1, participants: [], currentTurn: 0, log: [] };
   saveDB();
   renderCombat();
-  toast('⚔️ Бій розпочато', 'success');
+  toast('⚔️ Combat started', 'success');
 }
 
 function toggleCombat() {
@@ -2775,45 +2772,45 @@ function toggleCombat() {
 }
 
 function endCombat() {
-  if (!confirm('Завершити бій?')) return;
+  if (!confirm('End combat?')) return;
   db.combat.active = false;
-  db.combat.log.push(`--- Бій завершено (раунд ${db.combat.round}) ---`);
+  db.combat.log.push(`--- Combat ended (round ${db.combat.round}) ---`);
   saveDB();
   renderCombat();
-  toast('🏁 Бій завершено', 'info');
+  toast('🏁 Combat ended', 'info');
 }
 
 function nextRound() {
   db.combat.currentTurn = (db.combat.currentTurn + 1) % db.combat.participants.length;
   if (db.combat.currentTurn === 0) db.combat.round++;
-  db.combat.log.push(`Раунд ${db.combat.round}: хід ${db.combat.participants[db.combat.currentTurn].name}`);
+  db.combat.log.push(`Round ${db.combat.round}: ${db.combat.participants[db.combat.currentTurn].name}'s turn`);
   saveDB();
   renderCombat();
 }
 
 function addCombatant() {
   const body = `
-    <div class="form-group"><label>Ім'я</label><input id="cb-name"></div>
+    <div class="form-group"><label>Name</label><input id="cb-name"></div>
     <div class="form-row">
-      <div class="form-group"><label>Сторона</label>
-        <select id="cb-side"><option value="ally">Союзник</option><option value="enemy">Ворог</option></select>
+      <div class="form-group"><label>Side</label>
+        <select id="cb-side"><option value="ally">Ally</option><option value="enemy">Enemy</option></select>
       </div>
-      <div class="form-group"><label>Ініціатива</label><input id="cb-init" type="number" value="10"></div>
+      <div class="form-group"><label>Initiative</label><input id="cb-init" type="number" value="10"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>HP макс</label><input id="cb-hpmax" type="number" value="10"></div>
-      <div class="form-group"><label>HP поточні</label><input id="cb-hp" type="number" value="10"></div>
+      <div class="form-group"><label>Max HP</label><input id="cb-hpmax" type="number" value="10"></div>
+      <div class="form-group"><label>Current HP</label><input id="cb-hp" type="number" value="10"></div>
     </div>
-    <div class="form-group"><label>КЗ (AC)</label><input id="cb-ac" type="number" value="10"></div>
+    <div class="form-group"><label>Armor Class (AC)</label><input id="cb-ac" type="number" value="10"></div>
   `;
-  openModal('Додати учасника бою', body,
-    `<button class="btn" onclick="closeModal()">Скасувати</button>
-     <button class="btn primary" onclick="saveCombatant()">Додати</button>`);
+  openModal('Add Combatant', body,
+    `<button class="btn" onclick="closeModal()">Cancel</button>
+     <button class="btn primary" onclick="saveCombatant()">Add</button>`);
 }
 
 function saveCombatant() {
   db.combat.participants.push({
-    name: document.getElementById('cb-name').value || 'Безіменний',
+    name: document.getElementById('cb-name').value || 'Unnamed',
     side: document.getElementById('cb-side').value,
     initiative: parseInt(document.getElementById('cb-init').value) || 10,
     hpMax: parseInt(document.getElementById('cb-hpmax').value) || 10,
@@ -2831,16 +2828,16 @@ function saveCombatant() {
 function editCombatant(i) {
   const p = db.combat.participants[i];
   const body = `
-    <div class="form-group"><label>Ім'я</label><input id="cb-name" value="${p.name}"></div>
+    <div class="form-group"><label>Name</label><input id="cb-name" value="${p.name}"></div>
     <div class="form-row">
-      <div class="form-group"><label>HP поточні</label><input id="cb-hp" type="number" value="${p.hpCurrent}"></div>
-      <div class="form-group"><label>КЗ</label><input id="cb-ac" type="number" value="${p.ac}"></div>
+      <div class="form-group"><label>Current HP</label><input id="cb-hp" type="number" value="${p.hpCurrent}"></div>
+      <div class="form-group"><label>AC</label><input id="cb-ac" type="number" value="${p.ac}"></div>
     </div>
-    <div class="form-group"><label>Стани</label><input id="cb-cond" value="${p.conditions || ''}"></div>
+    <div class="form-group"><label>Conditions</label><input id="cb-cond" value="${p.conditions || ''}"></div>
   `;
-  openModal('Редагувати учасника', body,
-    `<button class="btn" onclick="closeModal()">Скасувати</button>
-     <button class="btn primary" onclick="updateCombatant(${i})">Зберегти</button>`);
+  openModal('Edit Participant', body,
+    `<button class="btn" onclick="closeModal()">Cancel</button>
+     <button class="btn primary" onclick="updateCombatant(${i})">Save</button>`);
 }
 
 function updateCombatant(i) {
@@ -2854,7 +2851,7 @@ function updateCombatant(i) {
 }
 
 function removeCombatant(i) {
-  if (!confirm(`Видалити ${db.combat.participants[i].name}?`)) return;
+  if (!confirm(`Remove ${db.combat.participants[i].name}?`)) return;
   db.combat.participants.splice(i, 1);
   if (db.combat.currentTurn >= db.combat.participants.length) db.combat.currentTurn = 0;
   saveDB();
@@ -2866,18 +2863,18 @@ function rollInitiative() {
     p.initiative = Math.floor(Math.random() * 20) + 1 + (p.dexMod || 0);
   });
   db.combat.participants.sort((a, b) => b.initiative - a.initiative);
-  db.combat.log.push(`Ініціативу перекинуто`);
+  db.combat.log.push(`Initiative rerolled`);
   saveDB();
   renderCombat();
-  toast('🎲 Ініціативу перекинуто', 'success');
+  toast('🎲 Initiative rerolled', 'success');
 }
 
 function formatCombatStatus() {
-  if (!db.combat.active) return 'Бій не триває.';
+  if (!db.combat.active) return 'No combat in progress.';
   const c = db.combat;
-  let out = `**⚔️ РАУНД ${c.round}**\n\n**Ініціатива:** ${c.participants.map((p, i) => `${i === c.currentTurn ? '▶' : ''} ${p.name} ${p.initiative}`).join(' · ')}\n\n`;
+  let out = `**⚔️ ROUND ${c.round}**\n\n**Initiative:** ${c.participants.map((p, i) => `${i === c.currentTurn ? '▶' : ''} ${p.name} ${p.initiative}`).join(' · ')}\n\n`;
   c.participants.forEach(p => {
-    out += `- **${p.name}** (${p.side === 'ally' ? 'союзник' : 'ворог'}): HP ${p.hpCurrent}/${p.hpMax} · КЗ ${p.ac}${p.conditions ? ' · Стан: ' + p.conditions : ''}\n`;
+    out += `- **${p.name}** (${p.side === 'ally' ? 'ally' : 'enemy'}): HP ${p.hpCurrent}/${p.hpMax} · AC ${p.ac}${p.conditions ? ' · Condition: ' + p.conditions : ''}\n`;
   });
   return out;
 }
@@ -2886,7 +2883,7 @@ function formatCombatStatus() {
 function renderChronicle() {
   const list = document.getElementById('chronicle-list');
   if (!db.chronicle.length) {
-    list.innerHTML = `<div class="empty-state"><div class="icon">📖</div><div class="title">Хроніка порожня</div><p>Записуйте важливі події вашої кампанії</p></div>`;
+    list.innerHTML = `<div class="empty-state"><div class="icon">📖</div><div class="title">Chronicle is empty</div><p>Record important events from your campaign</p></div>`;
     return;
   }
   list.innerHTML = db.chronicle.slice().reverse().map((c, i) => `
@@ -2894,14 +2891,14 @@ function renderChronicle() {
       <div class="char-card-header">
         <div class="char-portrait" style="background:linear-gradient(135deg,#9b6fb0,#5a3a7a);">📖</div>
         <div style="flex:1;">
-          <div class="char-name">Сесія ${c.session}</div>
+          <div class="char-name">Session ${c.session}</div>
           <div class="char-subtitle">${c.date} • ${c.location || '—'}</div>
         </div>
         <button class="btn danger" onclick="event.stopPropagation();deleteChronicle(${db.chronicle.length - 1 - i})" style="padding:4px 8px;font-size:11px;">✕</button>
       </div>
       <p style="margin:8px 0 0;font-size:13px;">${c.summary}</p>
-      ${c.decisions ? `<p style="margin:6px 0 0;font-size:12px;color:var(--gold);"><strong>Рішення:</strong> ${c.decisions}</p>` : ''}
-      ${c.nextStep ? `<p style="margin:6px 0 0;font-size:12px;color:var(--text-dim);"><strong>Далі:</strong> ${c.nextStep}</p>` : ''}
+      ${c.decisions ? `<p style="margin:6px 0 0;font-size:12px;color:var(--gold);"><strong>Decisions:</strong> ${c.decisions}</p>` : ''}
+      ${c.nextStep ? `<p style="margin:6px 0 0;font-size:12px;color:var(--text-dim);"><strong>Next:</strong> ${c.nextStep}</p>` : ''}
     </div>
   `).join('');
 }
@@ -2910,18 +2907,18 @@ function openChronicleModal(idx = null) {
   const c = idx !== null ? db.chronicle[idx] : { session: db.settings.sessionNumber + 1, date: db.settings.inGameDate, location:'', summary:'', decisions:'', openThreads:'', nextStep:'' };
   const body = `
     <div class="form-row">
-      <div class="form-group"><label>Сесія №</label><input id="ch-ses" type="number" value="${c.session}"></div>
-      <div class="form-group"><label>Дата в грі</label><input id="ch-date" value="${c.date}"></div>
+      <div class="form-group"><label>Session #</label><input id="ch-ses" type="number" value="${c.session}"></div>
+      <div class="form-group"><label>In-game Date</label><input id="ch-date" value="${c.date}"></div>
     </div>
-    <div class="form-group"><label>Локація</label><input id="ch-loc" value="${c.location || ''}"></div>
-    <div class="form-group"><label>Підсумок подій (5-10 речень)</label><textarea id="ch-sum" rows="4">${c.summary || ''}</textarea></div>
-    <div class="form-group"><label>Ключові рішення</label><textarea id="ch-dec">${c.decisions || ''}</textarea></div>
-    <div class="form-group"><label>Відкриті нитки / питання</label><textarea id="ch-open">${c.openThreads || ''}</textarea></div>
-    <div class="form-group"><label>Наступний крок</label><input id="ch-next" value="${c.nextStep || ''}"></div>
+    <div class="form-group"><label>Location</label><input id="ch-loc" value="${c.location || ''}"></div>
+    <div class="form-group"><label>Event Summary (5-10 sentences)</label><textarea id="ch-sum" rows="4">${c.summary || ''}</textarea></div>
+    <div class="form-group"><label>Key Decisions</label><textarea id="ch-dec">${c.decisions || ''}</textarea></div>
+    <div class="form-group"><label>Open Threads / Questions</label><textarea id="ch-open">${c.openThreads || ''}</textarea></div>
+    <div class="form-group"><label>Next Step</label><input id="ch-next" value="${c.nextStep || ''}"></div>
   `;
-  openModal(idx !== null ? 'Редагувати запис' : 'Новий запис хроніки', body,
-    `<button class="btn" onclick="closeModal()">Скасувати</button>
-     <button class="btn primary" onclick="saveChronicle(${idx})">${idx !== null ? 'Зберегти' : 'Створити'}</button>`);
+  openModal(idx !== null ? 'Edit Entry' : 'New Chronicle Entry', body,
+    `<button class="btn" onclick="closeModal()">Cancel</button>
+     <button class="btn primary" onclick="saveChronicle(${idx})">${idx !== null ? 'Save' : 'Create'}</button>`);
 }
 
 function saveChronicle(idx) {
@@ -2934,7 +2931,7 @@ function saveChronicle(idx) {
     openThreads: document.getElementById('ch-open').value,
     nextStep: document.getElementById('ch-next').value
   };
-  if (!data.summary) { toast('Вкажіть підсумок подій', 'error'); return; }
+  if (!data.summary) { toast('Enter event summary', 'error'); return; }
   if (idx !== null) db.chronicle[idx] = data;
   else db.chronicle.push(data);
   saveDB();
@@ -2943,7 +2940,7 @@ function saveChronicle(idx) {
 }
 
 function deleteChronicle(idx) {
-  if (!confirm('Видалити запис?')) return;
+  if (!confirm('Delete entry?')) return;
   db.chronicle.splice(idx, 1);
   saveDB();
   renderChronicle();
@@ -2953,14 +2950,14 @@ function deleteChronicle(idx) {
 function renderDiceLog() {
   const list = document.getElementById('dice-list');
   if (!db.diceLog.length) {
-    list.innerHTML = `<div class="empty-state"><div class="icon">🎲</div><div class="title">Журнал порожній</div></div>`;
+    list.innerHTML = `<div class="empty-state"><div class="icon">🎲</div><div class="title">Log is empty</div></div>`;
     return;
   }
   list.innerHTML = `<table class="data-table">
-    <thead><tr><th>Час</th><th>Хто</th><th>Що</th><th>Кубик</th><th>Результат</th><th>Наслідок</th></tr></thead>
+    <thead><tr><th>Time</th><th>Who</th><th>What</th><th>Die</th><th>Result</th><th>Outcome</th></tr></thead>
     <tbody>${db.diceLog.slice().reverse().map(d => `
       <tr>
-        <td style="font-size:11px;">${new Date(d.time).toLocaleString('uk-UA')}</td>
+        <td style="font-size:11px;">${new Date(d.time).toLocaleString('en-US')}</td>
         <td>${d.who}</td>
         <td>${d.what}</td>
         <td><span class="dice-roll">${d.dice}</span></td>
@@ -2971,7 +2968,7 @@ function renderDiceLog() {
 }
 
 function clearDiceLog() {
-  if (!confirm('Очистити журнал кидків?')) return;
+  if (!confirm('Clear dice log?')) return;
   db.diceLog = [];
   saveDB();
   renderDiceLog();
@@ -2983,93 +2980,93 @@ function renderSettingsView() {
   const body = document.getElementById('settings-view-body');
   body.innerHTML = `
     <div class="info-card">
-      <h4>🎮 Кампанія</h4>
-      <div class="form-group"><label>Назва кампанії</label><input id="s-camp" value="${s.campaignName}"></div>
+      <h4>🎮 Campaign</h4>
+      <div class="form-group"><label>Campaign Name</label><input id="s-camp" value="${s.campaignName}"></div>
       <div class="form-row">
-        <div class="form-group"><label>Формат гри</label>
+        <div class="form-group"><label>Game Format</label>
           <select id="s-format">
-            <option ${s.format==='соло'?'selected':''}>соло</option>
-            <option ${s.format==='соло з напарниками'?'selected':''}>соло з напарниками</option>
-            <option ${s.format==='кілька гравців'?'selected':''}>кілька гравців</option>
+            <option ${s.format==='solo'?'selected':''}>solo</option>
+            <option ${s.format==='solo with sidekicks'?'selected':''}>solo with sidekicks</option>
+            <option ${s.format==='multiple players'?'selected':''}>multiple players</option>
           </select>
         </div>
-        <div class="form-group"><label>Світ</label><input id="s-world" value="${s.world}"></div>
+        <div class="form-group"><label>World</label><input id="s-world" value="${s.world}"></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Тон</label><input id="s-tone" value="${s.tone}"></div>
-        <div class="form-group"><label>Номер сесії</label><input id="s-ses" type="number" value="${s.sessionNumber}"></div>
+        <div class="form-group"><label>Tone</label><input id="s-tone" value="${s.tone}"></div>
+        <div class="form-group"><label>Session Number</label><input id="s-ses" type="number" value="${s.sessionNumber}"></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Дата в грі</label><input id="s-date" value="${s.inGameDate}"></div>
-        <div class="form-group"><label>Початковий рівень</label><input id="s-lvl" type="number" value="${s.startLevel}"></div>
+        <div class="form-group"><label>In-game Date</label><input id="s-date" value="${s.inGameDate}"></div>
+        <div class="form-group"><label>Starting Level</label><input id="s-lvl" type="number" value="${s.startLevel}"></div>
       </div>
-      <div class="form-group"><label>Межі комфорту</label><textarea id="s-comfort">${s.comfortLimits || ''}</textarea></div>
+      <div class="form-group"><label>Comfort Limits</label><textarea id="s-comfort">${s.comfortLimits || ''}</textarea></div>
     </div>
 
     <div class="info-card">
-      <h4>🎲 Правила</h4>
+      <h4>🎲 Rules</h4>
       <div class="form-row">
-        <div class="form-group"><label>Метод характеристик</label>
+        <div class="form-group"><label>Ability Score Method</label>
           <select id="s-method">
-            <option ${s.charMethod.includes('4d6')?'selected':''}>4d6 відкинути найменший</option>
-            <option ${s.charMethod.includes('стандарт')?'selected':''}>стандартний набір</option>
-            <option ${s.charMethod.includes('купівля')?'selected':''}>купівля очок</option>
+            <option ${s.charMethod.includes('4d6')?'selected':''}>4d6 drop lowest</option>
+            <option ${s.charMethod.includes('standard')?'selected':''}>standard array</option>
+            <option ${s.charMethod.includes('point')?'selected':''}>point buy</option>
           </select>
         </div>
-        <div class="form-group"><label>Система прокачування</label>
+        <div class="form-group"><label>Leveling System</label>
           <select id="s-levelup">
             <option ${s.levelUpSystem==='XP'?'selected':''}>XP</option>
-            <option ${s.levelUpSystem==='milestone'?'selected':''}>віхи (milestone)</option>
+            <option ${s.levelUpSystem==='milestone'?'selected':''}>milestone</option>
           </select>
         </div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Правила відпочинку</label><input id="s-rest" value="${s.restRules}"></div>
-        <div class="form-group"><label>Критичні влучання</label><input id="s-crit" value="${s.critRules}"></div>
+        <div class="form-group"><label>Rest Rules</label><input id="s-rest" value="${s.restRules}"></div>
+        <div class="form-group"><label>Critical Hits</label><input id="s-crit" value="${s.critRules}"></div>
       </div>
-      <div class="form-group"><label>Опціональні правила</label><textarea id="s-opt">${s.optionalRules || ''}</textarea></div>
+      <div class="form-group"><label>Optional Rules</label><textarea id="s-opt">${s.optionalRules || ''}</textarea></div>
     </div>
 
     <div class="info-card">
-      <h4>🤖 API ШІ</h4>
+      <h4>🤖 AI API</h4>
       <div class="form-row">
-        <div class="form-group"><label>Провайдер</label>
+        <div class="form-group"><label>Provider</label>
           <select id="s-provider">
             <option value="openai" ${s.apiProvider==='openai'?'selected':''}>OpenAI</option>
             <option value="openrouter" ${s.apiProvider==='openrouter'?'selected':''}>OpenRouter</option>
-            <option value="custom" ${s.apiProvider==='custom'?'selected':''}>Custom (OpenAI-сумісний)</option>
+            <option value="custom" ${s.apiProvider==='custom'?'selected':''}>Custom (OpenAI-compatible)</option>
           </select>
         </div>
-        <div class="form-group"><label>Модель</label><input id="s-model" value="${s.apiModel}"></div>
+        <div class="form-group"><label>Model</label><input id="s-model" value="${s.apiModel}"></div>
       </div>
       <div class="form-group"><label>Endpoint</label><input id="s-endpoint" value="${s.apiEndpoint}"></div>
-      <div class="form-group"><label>API ключ</label><input id="s-key" type="password" value="${s.apiKey || ''}" placeholder="sk-..."></div>
-      <button class="btn" onclick="testApi()" style="margin-top:8px;">🧪 Перевірити з'єднання</button>
+      <div class="form-group"><label>API Key</label><input id="s-key" type="password" value="${s.apiKey || ''}" placeholder="sk-..."></div>
+      <button class="btn" onclick="testApi()" style="margin-top:8px;">🧪 Test Connection</button>
     </div>
 
     <div class="info-card">
-      <h4>📁 Папка кампанії (.db)</h4>
-      <p style="font-size:12px;color:var(--text-dim)">${campDir?'Зараз: <b>'+csE(campDir.name)+'</b>. Дані пишуться у файли .db автоматично після кожної дії.':'Папку не вибрано: дані зберігаються лише в браузері.'}</p>
-      <button class="btn" onclick="showFolderModal(campDir||pendingHandle)">📁 Обрати / змінити папку</button>
+      <h4>📁 Campaign Folder (.db)</h4>
+      <p style="font-size:12px;color:var(--text-dim)">${campDir?'Current: <b>'+csE(campDir.name)+'</b>. Data is written to .db files automatically after every action.':'No folder selected: data is stored in the browser only.'}</p>
+      <button class="btn" onclick="showFolderModal(campDir||pendingHandle)">📁 Select / change folder</button>
     </div>
     <div class="info-card">
-      <h4>📜 Інструкція для ШІ (ДМ)</h4>
-      <p style="font-size:12px;color:var(--text-dim)">Надсилається ШІ з кожним запитом і зберігається у файлі instruction.md в папці кампанії. Можна замінити повним текстом.</p>
+      <h4>📜 AI Instruction (DM)</h4>
+      <p style="font-size:12px;color:var(--text-dim)">Sent to the AI with every request and stored in instruction.md in the campaign folder. You can replace it with your own full text.</p>
       <textarea id="s-instr" rows="14" style="width:100%;font-size:12px;">${csE(dmInstruction)}</textarea>
-      <button class="btn" style="margin-top:6px" onclick="document.getElementById('s-instr').value=DM_INSTRUCTION">↺ Відновити вбудовану</button>
+      <button class="btn" style="margin-top:6px" onclick="document.getElementById('s-instr').value=DM_INSTRUCTION">↺ Restore built-in</button>
     </div>
     <div class="info-card">
-      <h4>💾 Дані</h4>
-      <div class="form-group"><label>Інтервал автозбереження (сек)</label><input id="s-autosave" type="number" min="10" value="${s.autoSaveInterval}"></div>
+      <h4>💾 Data</h4>
+      <div class="form-group"><label>Autosave interval (sec)</label><input id="s-autosave" type="number" min="10" value="${s.autoSaveInterval}"></div>
       <div style="display:flex;gap:8px;margin-top:12px;">
-        <button class="btn primary" onclick="exportDB()">📤 Експорт .db</button>
-        <label class="btn" style="cursor:pointer;">📥 Імпорт .db<input type="file" accept=".db,.json" style="display:none;" onchange="importDB(this.files[0])"></label>
-        <button class="btn danger" onclick="resetDB()">🗑️ Скинути все</button>
+        <button class="btn primary" onclick="exportDB()">📤 Export .db</button>
+        <label class="btn" style="cursor:pointer;">📥 Import .db<input type="file" accept=".db,.json" style="display:none;" onchange="importDB(this.files[0])"></label>
+        <button class="btn danger" onclick="resetDB()">🗑️ Reset All</button>
       </div>
     </div>
 
     <div style="margin-top:20px;text-align:center;">
-      <button class="btn primary" onclick="saveSettings()" style="padding:10px 30px;">💾 Зберегти налаштування</button>
+      <button class="btn primary" onclick="saveSettings()" style="padding:10px 30px;">💾 Save Settings</button>
     </div>
   `;
 }
@@ -3098,7 +3095,7 @@ function saveSettings() {
   saveDB();
   startAutoSave();
   updateApiStatus(!!db.settings.apiKey);
-  toast('✓ Налаштування збережено', 'success');
+  toast('✓ Settings saved', 'success');
 }
 
 function openSettings() {
@@ -3109,31 +3106,31 @@ async function testApi() {
   const key = document.getElementById('s-key').value;
   const endpoint = document.getElementById('s-endpoint').value;
   const model = document.getElementById('s-model').value;
-  if (!key) { toast('Введіть API ключ', 'error'); return; }
-  toast('🧪 Перевірка з\'єднання...', 'info');
+  if (!key) { toast('Enter API key', 'error'); return; }
+  toast('🧪 Testing connection...', 'info');
   try {
     const res = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
       body: JSON.stringify({ model, messages: [{ role: 'user', content: 'Hi' }], max_tokens: 5 })
     });
-    if (res.ok) toast('✓ API працює!', 'success');
+    if (res.ok) toast('✓ API is working!', 'success');
     else {
       const err = await res.text();
-      toast('❌ Помилка: ' + res.status, 'error');
+      toast('❌ Error: ' + res.status, 'error');
     }
   } catch (e) {
-    toast('❌ Помилка з\'єднання', 'error');
+    toast('❌ Connection error', 'error');
   }
 }
 
 function resetDB() {
-  if (!confirm('УВАГА! Це видалить ВСІ дані кампанії. Продовжити?')) return;
-  if (!confirm('Точно? Це незворотньо!')) return;
+  if (!confirm('WARNING! This will delete ALL campaign data. Continue?')) return;
+  if (!confirm('Are you sure? This cannot be undone!')) return;
   db = structuredClone(DEFAULT_DB);
   saveDB();
   refreshAll();
-  toast('🗑️ Всі дані скинуто', 'info');
+  toast('🗑️ All data reset', 'info');
 }
 
 /* ==================== RIGHT PANEL ==================== */
@@ -3144,15 +3141,15 @@ function updateRightPanel() {
 
   switch(currentView) {
     case 'chat':
-      title.textContent = '📋 Активний персонаж';
+      title.textContent = '📋 Active Character';
       if (!activeChar) {
-        content.innerHTML = `<div class="empty-state"><div class="icon">🧙</div><p style="font-size:12px;">Створіть персонажа, щоб бачити його лист тут</p></div>`;
+        content.innerHTML = `<div class="empty-state"><div class="icon">🧙</div><p style="font-size:12px;">Create a character to see their sheet here</p></div>`;
       } else {
         content.innerHTML = renderCharCard(activeChar);
       }
       break;
     case 'characters':
-      title.textContent = '🧙 Персонажі';
+      title.textContent = '🧙 Characters';
       content.innerHTML = db.characters.map(c => `
         <div class="char-card" style="padding:10px;">
           <div style="display:flex;align-items:center;gap:8px;">
@@ -3163,32 +3160,32 @@ function updateRightPanel() {
             </div>
           </div>
         </div>
-      `).join('') || '<p style="color:var(--text-dim);font-size:12px;">Немає персонажів</p>';
+      `).join('') || '<p style="color:var(--text-dim);font-size:12px;">No characters</p>';
       break;
     case 'combat':
-      title.textContent = '⚔️ Статус бою';
-      content.innerHTML = db.combat.active ? formatCombatStatusMini() : '<p style="color:var(--text-dim);">Бій не активний</p>';
+      title.textContent = '⚔️ Combat Status';
+      content.innerHTML = db.combat.active ? formatCombatStatusMini() : '<p style="color:var(--text-dim);">No active combat</p>';
       break;
     case 'quests':
-      title.textContent = '📜 Активні квести';
-      content.innerHTML = db.quests.filter(q => q.status === 'активний').map(q => `
+      title.textContent = '📜 Active Quests';
+      content.innerHTML = db.quests.filter(q => q.status === 'active').map(q => `
         <div class="info-card" style="padding:10px;">
           <div style="color:var(--gold-bright);font-weight:600;">${q.name}</div>
           <div style="font-size:11px;color:var(--text-dim);">${q.type}</div>
           <div style="font-size:12px;margin-top:4px;">${q.goal || ''}</div>
         </div>
-      `).join('') || '<p style="color:var(--text-dim);font-size:12px;">Немає активних квестів</p>';
+      `).join('') || '<p style="color:var(--text-dim);font-size:12px;">No active quests</p>';
       break;
     default:
-      title.textContent = '📋 Контекст';
+      title.textContent = '📋 Context';
       content.innerHTML = `<div style="color:var(--text-dim);font-size:12px;">
-        <div class="stat-row"><span class="label">Кампанія:</span><span class="value">${db.settings.campaignName}</span></div>
-        <div class="stat-row"><span class="label">Світ:</span><span class="value">${db.settings.world}</span></div>
-        <div class="stat-row"><span class="label">Сесія:</span><span class="value">${db.settings.sessionNumber}</span></div>
-        <div class="stat-row"><span class="label">Дата:</span><span class="value">${db.settings.inGameDate}</span></div>
-        <div class="stat-row"><span class="label">Персонажі:</span><span class="value">${db.characters.length}</span></div>
-        <div class="stat-row"><span class="label">НПС:</span><span class="value">${db.npcs.length}</span></div>
-        <div class="stat-row"><span class="label">Квести:</span><span class="value">${db.quests.filter(q=>q.status==='активний').length}</span></div>
+        <div class="stat-row"><span class="label">Campaign:</span><span class="value">${db.settings.campaignName}</span></div>
+        <div class="stat-row"><span class="label">World:</span><span class="value">${db.settings.world}</span></div>
+        <div class="stat-row"><span class="label">Session:</span><span class="value">${db.settings.sessionNumber}</span></div>
+        <div class="stat-row"><span class="label">Date:</span><span class="value">${db.settings.inGameDate}</span></div>
+        <div class="stat-row"><span class="label">Characters:</span><span class="value">${db.characters.length}</span></div>
+        <div class="stat-row"><span class="label">NPCs:</span><span class="value">${db.npcs.length}</span></div>
+        <div class="stat-row"><span class="label">Quests:</span><span class="value">${db.quests.filter(q=>q.status==='active').length}</span></div>
       </div>`;
   }
 }
@@ -3203,16 +3200,16 @@ function renderCharCard(c) {
         <div style="font-size:32px;">${c.portrait || '🧙'}</div>
         <div>
           <div style="font-family:'MedievalSharp',serif;color:var(--gold-bright);font-size:16px;">${c.name}</div>
-          <div style="font-size:11px;color:var(--text-dim);">${c.race} ${c.classSubclass} • Рівень ${c.level}</div>
+          <div style="font-size:11px;color:var(--text-dim);">${c.race} ${c.classSubclass} • Level ${c.level}</div>
         </div>
       </div>
       <div class="stat-row"><span class="label">HP</span><span class="value highlight">${c.hpCurrent}/${c.hpMax}</span></div>
       <div class="hp-bar"><div class="hp-bar-fill ${hpClass}" style="width:${hpPct}%"></div></div>
-      <div class="stat-row" style="margin-top:6px;"><span class="label">КЗ</span><span class="value">${c.ac}</span></div>
-      <div class="stat-row"><span class="label">Швидкість</span><span class="value">${c.speed} фт</span></div>
-      <div class="stat-row"><span class="label">Ініціатива</span><span class="value">+${c.initiative || 0}</span></div>
+      <div class="stat-row" style="margin-top:6px;"><span class="label">AC</span><span class="value">${c.ac}</span></div>
+      <div class="stat-row"><span class="label">Speed</span><span class="value">${c.speed} ft</span></div>
+      <div class="stat-row"><span class="label">Initiative</span><span class="value">+${c.initiative || 0}</span></div>
       <div class="abilities-grid">
-        ${[['str','СИЛ'],['dex','СПР'],['con','СТІ'],['int','ІНТ'],['wis','МУД'],['cha','ХАР']].map(([k, n]) => `
+        ${[['str','STR'],['dex','DEX'],['con','CON'],['int','INT'],['wis','WIS'],['cha','CHA']].map(([k, n]) => `
           <div class="ability-box">
             <div class="name">${n}</div>
             <div class="score">${c[k] || 10}</div>
@@ -3221,8 +3218,8 @@ function renderCharCard(c) {
         `).join('')}
       </div>
     </div>
-    ${c.features ? `<div class="info-card"><h4>⚡ Вміння</h4><div style="font-size:12px;white-space:pre-wrap;">${c.features}</div></div>` : ''}
-    ${c.money ? `<div class="info-card"><h4>💰 Гроші</h4><div style="font-size:12px;">${c.money}</div></div>` : ''}
+    ${c.features ? `<div class="info-card"><h4>⚡ Features</h4><div style="font-size:12px;white-space:pre-wrap;">${c.features}</div></div>` : ''}
+    ${c.money ? `<div class="info-card"><h4>💰 Money</h4><div style="font-size:12px;">${c.money}</div></div>` : ''}
   `;
 }
 
@@ -3230,13 +3227,13 @@ function formatCombatStatusMini() {
   const c = db.combat;
   return `
     <div class="info-card">
-      <div class="stat-row"><span class="label">Раунд</span><span class="value highlight">${c.round}</span></div>
-      <div class="stat-row"><span class="label">Хід</span><span class="value">${c.participants[c.currentTurn]?.name || '—'}</span></div>
+      <div class="stat-row"><span class="label">Round</span><span class="value highlight">${c.round}</span></div>
+      <div class="stat-row"><span class="label">Turn</span><span class="value">${c.participants[c.currentTurn]?.name || '—'}</span></div>
     </div>
     ${c.participants.map(p => `
       <div style="padding:6px;border-bottom:1px solid var(--border);font-size:12px;">
         <div style="color:${p.side === 'ally' ? 'var(--green)' : 'var(--red)'};font-weight:600;">${p.name}</div>
-        <div style="color:var(--text-dim);">HP ${p.hpCurrent}/${p.hpMax} · КЗ ${p.ac}</div>
+        <div style="color:var(--text-dim);">HP ${p.hpCurrent}/${p.hpMax} · AC ${p.ac}</div>
       </div>
     `).join('')}
   `;
@@ -3283,7 +3280,7 @@ async function init() {
   if (db.chatHistory.length === 0) {
     db.chatHistory.push({
       role: 'system',
-      content: `⚔️ **Ласкаво просимо до D&D 5e!**\n\nЯ — ваш Майстер Підземель. Щоб розпочати пригоду:\n\n1. **Налаштуйте API** у ⚙️ Налаштуваннях (потрібен ключ OpenAI, OpenRouter або іншого OpenAI-сумісного провайдера)\n2. **Виберіть папку materials** у 📚 Бібліотеці (PDF, TXT, MD та інші файли з правилами, бестіарієм, заклинаннями)\n3. **Створіть персонажа** у розділі 🧙 Персонажі (вручну або разом з ШІ за вашим концептом)\n4. **Почніть гру** — опишіть свою першу дію в чаті\n\n💾 База даних зберігається автоматично. Ви можете експортувати її у файл **.db** для резервної копії.\n\n*Хай кубики будуть прихильними!* 🎲`,
+      content: `⚔️ **Welcome to D&D 5e!**\n\nI am your Dungeon Master. To begin your adventure:\n\n1. **Configure your API** in ⚙️ Settings (requires an OpenAI, OpenRouter, or other OpenAI-compatible API key)\n2. **Select the materials folder** in 📚 Library (PDF, TXT, MD, and other files with rules, bestiary, and spells)\n3. **Create a character** in 🧙 Characters (manually or with AI from your concept)\n4. **Start playing** — describe your first action in the chat\n\n💾 The database saves automatically. You can export it as a **.db** file for backup.\n\n*May the dice be in your favor!* 🎲`,
       time: Date.now()
     });
     saveDB();
@@ -3292,8 +3289,8 @@ async function init() {
 }
 
 /* ==================== ROLL20-LIKE SHEET, AI CHARACTER, AUTO COMBAT ==================== */
-const ABIL=[['str','СИЛ'],['dex','СПР'],['con','СТІ'],['int','ІНТ'],['wis','МУД'],['cha','ХАР']];
-const SKILLS=[['Акробатика','dex'],['Атлетика','str'],['Обман','cha'],['Історія','int'],['Проникливість','wis'],['Залякування','cha'],['Розслідування','int'],['Магія','int'],['Медицина','wis'],['Природа','int'],['Сприйняття','wis'],['Виступ','cha'],['Переконання','cha'],['Релігія','int'],['Спритність рук','dex'],['Прихованість','dex'],['Виживання','wis'],['Поводження з тваринами','wis']];
+const ABIL=[['str','STR'],['dex','DEX'],['con','CON'],['int','INT'],['wis','WIS'],['cha','CHA']];
+const SKILLS=[['Acrobatics','dex'],['Athletics','str'],['Deception','cha'],['History','int'],['Insight','wis'],['Intimidation','cha'],['Investigation','int'],['Arcana','int'],['Medicine','wis'],['Nature','int'],['Perception','wis'],['Performance','cha'],['Persuasion','cha'],['Religion','int'],['Sleight of Hand','dex'],['Stealth','dex'],['Survival','wis'],['Animal Handling','wis']];
 const csMod=v=>Math.floor(((parseInt(v)||10)-10)/2);
 const sg=n=>(n>=0?'+':'')+n;
 const csPB=l=>2+Math.floor(((parseInt(l)||1)-1)/4);
@@ -3310,38 +3307,38 @@ function csDefault(){return{name:'',player:'',race:'',classSubclass:'',level:1,b
 function openCharSheet(idx=null,pre=null){
   const c={...csDefault(),...(idx!==null?db.characters[idx]:(pre||{}))};
   const sk=c.skillProf||{}, co=c.coins||{};
-  const ab=ABIL.map(([k,n])=>`<div class="cs-ab"><b>${n}</b>${csI(k,c[k]||10,'number')}<span id="cs-m-${k}" class="cs-mod" onclick="csRoll('Перевірка ${n}',csMod(csn('${k}',10)))" title="Кинути перевірку"></span><label><input type="checkbox" id="cs-sp-${k}" ${(c.saveProf||[]).includes(k)?'checked':''} onchange="csCalc()"> Рятівний <span id="cs-sm-${k}" class="cs-mod" onclick="csRollSv('${k}','${n}')"></span></label></div>`).join('');
+  const ab=ABIL.map(([k,n])=>`<div class="cs-ab"><b>${n}</b>${csI(k,c[k]||10,'number')}<span id="cs-m-${k}" class="cs-mod" onclick="csRoll('${n} Check',csMod(csn('${k}',10)))" title="Roll ability check"></span><label><input type="checkbox" id="cs-sp-${k}" ${(c.saveProf||[]).includes(k)?'checked':''} onchange="csCalc()"> Save <span id="cs-sm-${k}" class="cs-mod" onclick="csRollSv('${k}','${n}')"></span></label></div>`).join('');
   const skl=SKILLS.map(([n,a],i)=>`<div class="cs-sk"><select id="cs-skp-${i}" onchange="csCalc()"><option value="0">—</option><option value="1" ${sk[n]==1?'selected':''}>✓</option><option value="2" ${sk[n]==2?'selected':''}>✓✓</option></select><span id="cs-skm-${i}" class="cs-mod" onclick="csRollSk(${i})"></span><span>${n} <i style="color:var(--text-dim)">(${ABIL.find(x=>x[0]==a)[1]})</i></span></div>`).join('');
   const atk=[0,1,2,3,4].map(i=>{const a=(c.attacks||[])[i]||{};return `<div class="cs-atk">${csI('an'+i,a.name||'')}${csI('ab'+i,a.bonus||'')}${csI('ad'+i,a.dmg||'')}${csI('ax'+i,a.notes||'')}<button class="btn" style="padding:2px" onclick="csRollAtk(${i})">🎲</button></div>`;}).join('');
-  const slots=[1,2,3,4,5,6,7,8,9].map(l=>`<div style="text-align:center;font-size:11px">Рів.${l}${csI('slm'+l,(c.slotMax||{})[l]||0,'number')}<div style="color:var(--text-dim)">використано</div>${csI('slu'+l,(c.slotUsed||{})[l]||0,'number')}</div>`).join('');
-  const spl=[0,1,2,3,4,5,6,7,8,9].map(l=>csF(l?`Закляття ${l} рівня`:'Замовляння (0)',csT('sl'+l,(c.spellLv||{})[l]||'',2))).join('');
-  const bio=[['age','Вік'],['height','Зріст'],['weight','Вага']].map(([k,l])=>csF(l,csI(k,c[k]))).join('');
+  const slots=[1,2,3,4,5,6,7,8,9].map(l=>`<div style="text-align:center;font-size:11px">Lv.${l}${csI('slm'+l,(c.slotMax||{})[l]||0,'number')}<div style="color:var(--text-dim)">used</div>${csI('slu'+l,(c.slotUsed||{})[l]||0,'number')}</div>`).join('');
+  const spl=[0,1,2,3,4,5,6,7,8,9].map(l=>csF(l?`Level ${l} Spells`:'Cantrips (0)',csT('sl'+l,(c.spellLv||{})[l]||'',2))).join('');
+  const bio=[['age','Age'],['height','Height'],['weight','Weight']].map(([k,l])=>csF(l,csI(k,c[k]))).join('');
   const body=`
-  <div class="cs-head">${csF('Ім\'я',csI('name',c.name))}${csF('Клас / підклас',csI('classSubclass',c.classSubclass))}${csF('Рівень',csI('level',c.level,'number'))}${csF('Раса',csI('race',c.race))}${csF('Передісторія',csI('background',c.background))}${csF('Світогляд',csI('alignment',c.alignment))}${csF('Гравець',csI('player',c.player))}${csF('Досвід (XP)',csI('xp',c.xp,'number'))}${csF('Портрет (emoji)',csI('portrait',c.portrait))}</div>
-  <div class="cs-tabs">${['Основне','Атаки та закляття','Риси та спорядження','Біографія'].map((t,i)=>`<button class="${i?'':'on'}" onclick="csTab(${i})">${t}</button>`).join('')}</div>
+  <div class="cs-head">${csF('Name',csI('name',c.name))}${csF('Class / Subclass',csI('classSubclass',c.classSubclass))}${csF('Level',csI('level',c.level,'number'))}${csF('Race',csI('race',c.race))}${csF('Background',csI('background',c.background))}${csF('Alignment',csI('alignment',c.alignment))}${csF('Player',csI('player',c.player))}${csF('Experience (XP)',csI('xp',c.xp,'number'))}${csF('Portrait (emoji)',csI('portrait',c.portrait))}</div>
+  <div class="cs-tabs">${['Core','Attacks & Spells','Features & Gear','Biography'].map((t,i)=>`<button class="${i?'':'on'}" onclick="csTab(${i})">${t}</button>`).join('')}</div>
   <div class="cs-pane on" id="cs-p0"><div class="cs-cols">
-    <div class="cs-box"><h5>Характеристики</h5>${ab}</div>
+    <div class="cs-box"><h5>Ability Scores</h5>${ab}</div>
     <div>
-      <div class="cs-box"><h5>Бій</h5><div class="cs-g2">${csF('КЗ',csI('ac',c.ac,'number'))}${csF('Ініціатива',`<div class="cs-big cs-mod" id="cs-init" onclick="csRoll('Ініціатива',csMod(csn('dex',10))+csn('initb'))"></div>`)}${csF('Бонус ініц.',csI('initb',c.initb||0,'number'))}${csF('Швидкість',csI('speed',c.speed,'number'))}${csF('Бонус майстерності',`<div class="cs-big" id="cs-pb"></div>`)}${csF('Пасивна уважність',`<div class="cs-big" id="cs-pp"></div>`)}</div></div>
-      <div class="cs-box"><h5>Здоров'я</h5><div class="cs-g2">${csF('HP зараз',csI('hpCurrent',c.hpCurrent,'number'))}${csF('HP макс',csI('hpMax',c.hpMax,'number'))}${csF('Тимчасові HP',csI('hpTemp',c.hpTemp||0,'number'))}${csF('Кубики здоров\'я',csI('hitDice',c.hitDice))}${csF('Рятівні від смерті: успіхи',csI('dsS',c.dsS||0,'number'))}${csF('провали',csI('dsF',c.dsF||0,'number'))}${csF('Натхнення',csI('inspiration',c.inspiration||0,'number'))}</div>${csF('Стани',csI('conditions',c.conditions))}</div>
+      <div class="cs-box"><h5>Combat</h5><div class="cs-g2">${csF('AC',csI('ac',c.ac,'number'))}${csF('Initiative',`<div class="cs-big cs-mod" id="cs-init" onclick="csRoll('Initiative',csMod(csn('dex',10))+csn('initb'))"></div>`)}${csF('Init. Bonus',csI('initb',c.initb||0,'number'))}${csF('Speed',csI('speed',c.speed,'number'))}${csF('Proficiency Bonus',`<div class="cs-big" id="cs-pb"></div>`)}${csF('Passive Perception',`<div class="cs-big" id="cs-pp"></div>`)}</div></div>
+      <div class="cs-box"><h5>Hit Points</h5><div class="cs-g2">${csF('Current HP',csI('hpCurrent',c.hpCurrent,'number'))}${csF('Max HP',csI('hpMax',c.hpMax,'number'))}${csF('Temp HP',csI('hpTemp',c.hpTemp||0,'number'))}${csF('Hit Dice',csI('hitDice',c.hitDice))}${csF('Death Saves: successes',csI('dsS',c.dsS||0,'number'))}${csF('failures',csI('dsF',c.dsF||0,'number'))}${csF('Inspiration',csI('inspiration',c.inspiration||0,'number'))}</div>${csF('Conditions',csI('conditions',c.conditions))}</div>
     </div>
-    <div class="cs-box"><h5>Навички</h5>${skl}</div>
+    <div class="cs-box"><h5>Skills</h5>${skl}</div>
   </div></div>
   <div class="cs-pane" id="cs-p1">
-    <div class="cs-box"><h5>Атаки</h5><div class="cs-atk" style="font-size:10px;color:var(--text-dim)"><span>Назва</span><span>Бонус</span><span>Шкода / тип</span><span>Примітки</span><span></span></div>${atk}</div>
-    <div class="cs-box"><h5>Чаклунство</h5><div class="cs-g2">${csF('Характеристика',`<select id="cs-spellAbility" onchange="csCalc()"><option value="">—</option>${ABIL.map(([k,n])=>`<option value="${k}" ${c.spellAbility===k?'selected':''}>${n}</option>`).join('')}</select>`)}${csF('СР рятунку',`<div class="cs-big" id="cs-dc"></div>`)}${csF('Бонус атаки заклять',`<div class="cs-big" id="cs-sab"></div>`)}</div><div class="cs-g2" style="grid-template-columns:repeat(auto-fit,minmax(70px,1fr))">${slots}</div></div>
-    <div class="cs-box"><h5>Підготовлені / відомі закляття</h5>${spl}</div>
+    <div class="cs-box"><h5>Attacks</h5><div class="cs-atk" style="font-size:10px;color:var(--text-dim)"><span>Name</span><span>Bonus</span><span>Damage / Type</span><span>Notes</span><span></span></div>${atk}</div>
+    <div class="cs-box"><h5>Spellcasting</h5><div class="cs-g2">${csF('Ability',`<select id="cs-spellAbility" onchange="csCalc()"><option value="">—</option>${ABIL.map(([k,n])=>`<option value="${k}" ${c.spellAbility===k?'selected':''}>${n}</option>`).join('')}</select>`)}${csF('Spell Save DC',`<div class="cs-big" id="cs-dc"></div>`)}${csF('Spell Attack Bonus',`<div class="cs-big" id="cs-sab"></div>`)}</div><div class="cs-g2" style="grid-template-columns:repeat(auto-fit,minmax(70px,1fr))">${slots}</div></div>
+    <div class="cs-box"><h5>Prepared / Known Spells</h5>${spl}</div>
   </div>
   <div class="cs-pane" id="cs-p2">
-    <div class="cs-box"><h5>Вміння та риси</h5>${csT('features',c.features,8)}</div>
-    <div class="cs-box"><h5>Майстерність (зброя, обладунки, інструменти) та мови</h5>${csT('proficiencies',c.proficiencies,3)}${csT('languages',c.languages,2)}</div>
-    <div class="cs-box"><h5>Спорядження</h5>${csT('equipment',c.equipment,6)}<div class="cs-g2" style="margin-top:8px">${['cp','sp','ep','gp','pp'].map(k=>csF(k.toUpperCase(),csI('co'+k,co[k]||0,'number'))).join('')}</div></div>
-    <div class="cs-box"><h5>Навички (вільний текст)</h5>${csT('skills',c.skills,2)}</div>
+    <div class="cs-box"><h5>Features & Traits</h5>${csT('features',c.features,8)}</div>
+    <div class="cs-box"><h5>Proficiencies (weapons, armor, tools) & Languages</h5>${csT('proficiencies',c.proficiencies,3)}${csT('languages',c.languages,2)}</div>
+    <div class="cs-box"><h5>Equipment</h5>${csT('equipment',c.equipment,6)}<div class="cs-g2" style="margin-top:8px">${['cp','sp','ep','gp','pp'].map(k=>csF(k.toUpperCase(),csI('co'+k,co[k]||0,'number'))).join('')}</div></div>
+    <div class="cs-box"><h5>Skills (free text)</h5>${csT('skills',c.skills,2)}</div>
   </div>
   <div class="cs-pane" id="cs-p3">
-    <div class="cs-box"><div class="cs-g2">${bio}</div>${csF('Риси характеру',csT('personality',c.personality,2))}${csF('Ідеали',csT('ideals',c.ideals,2))}${csF('Прив\'язаності',csT('bonds',c.bonds,2))}${csF('Вади',csT('flaws',c.flaws,2))}${csF('Зовнішність',csT('appearance',c.appearance,3))}${csF('Історія персонажа',csT('backstory',c.backstory,6))}${csF('Нотатки',csT('notes',c.notes,3))}</div>
+    <div class="cs-box"><div class="cs-g2">${bio}</div>${csF('Personality Traits',csT('personality',c.personality,2))}${csF('Ideals',csT('ideals',c.ideals,2))}${csF('Bonds',csT('bonds',c.bonds,2))}${csF('Flaws',csT('flaws',c.flaws,2))}${csF('Appearance',csT('appearance',c.appearance,3))}${csF('Backstory',csT('backstory',c.backstory,6))}${csF('Notes',csT('notes',c.notes,3))}</div>
   </div>`;
-  openModal(idx!==null?'📜 Лист персонажа':'📜 Новий персонаж',body,`<button class="btn" onclick="closeModal()">Скасувати</button><button class="btn primary" onclick="saveSheet(${idx})">${idx!==null?'Зберегти':'Створити'}</button>`);
+  openModal(idx!==null?'📜 Character Sheet':'📜 New Character',body,`<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveSheet(${idx})">${idx!==null?'Save':'Create'}</button>`);
   document.getElementById('modal').classList.add('wide');
   csCalc();
 }
@@ -3356,22 +3353,22 @@ function csCalc(){
   const sa=csv('spellAbility'),sm=sa?csMod(csn(sa,10)):0;set('dc',sa?8+pb+sm:'—');set('sab',sa?sg(pb+sm):'—');
 }
 function csRoll(label,mod){
-  const r=Math.floor(Math.random()*20)+1,t=r+mod,who=csv('name')||'Персонаж';
-  const txt=`${who}: ${label} — d20(${r})${sg(mod)} = **${t}**${r===20?' 🌟 крит!':r===1?' 💀 провал':''}`;
+  const r=Math.floor(Math.random()*20)+1,t=r+mod,who=csv('name')||'Character';
+  const txt=`${who}: ${label} — d20(${r})${sg(mod)} = **${t}**${r===20?' 🌟 crit!':r===1?' 💀 fumble':''}`;
   toast('🎲 '+txt.replace(/\*\*/g,''),'info');
-  db.diceLog.push({time:Date.now(),who,what:label,dice:`d20${sg(mod)}`,result:t,effect:r===20?'Критичний успіх':r===1?'Критичний провал':''});
-  db.chatHistory.push({role:'system',name:'Система',content:'🎲 '+txt,time:Date.now()});saveDB();
+  db.diceLog.push({time:Date.now(),who,what:label,dice:`d20${sg(mod)}`,result:t,effect:r===20?'Critical success':r===1?'Critical failure':''});
+  db.chatHistory.push({role:'system',name:'System',content:'🎲 '+txt,time:Date.now()});saveDB();
 }
-function csRollSv(k,n){csRoll('Рятівний кидок '+n,csMod(csn(k,10))+(csc('sp-'+k)?csPB(csn('level',1)):0));}
+function csRollSv(k,n){csRoll('Saving Throw: '+n,csMod(csn(k,10))+(csc('sp-'+k)?csPB(csn('level',1)):0));}
 function csRollSk(i){csRoll(SKILLS[i][0],csMod(csn(SKILLS[i][1],10))+csPB(csn('level',1))*csn('skp-'+i));}
-function csRollAtk(i){csRoll('Атака: '+(csv('an'+i)||'—'),parseInt(csv('ab'+i))||0);}
+function csRollAtk(i){csRoll('Attack: '+(csv('an'+i)||'—'),parseInt(csv('ab'+i))||0);}
 
 function saveSheet(idx){
   const old=idx!==null?db.characters[idx]:{},d={};
   ['name','player','race','classSubclass','background','alignment','hitDice','conditions','features','proficiencies','languages','equipment','personality','ideals','bonds','flaws','appearance','backstory','age','height','weight','notes','portrait','skills','spellAbility'].forEach(k=>d[k]=csv(k));
   ['level','xp','hpCurrent','hpMax','hpTemp','ac','speed','initb','inspiration','dsS','dsF'].forEach(k=>d[k]=csn(k,k==='level'?1:0));
   ABIL.forEach(([k])=>d[k]=csn(k,10));
-  if(!d.name){toast('Вкажіть ім\'я персонажа','error');return;}
+  if(!d.name){toast('Enter character name','error');return;}
   d.portrait=d.portrait||'🧙';d.profBonus=csPB(d.level);d.initiative=csMod(d.dex)+d.initb;
   d.saveProf=ABIL.filter(([k])=>csc('sp-'+k)).map(x=>x[0]);
   d.saves=ABIL.filter(([k])=>d.saveProf.includes(k)).map(([k,n])=>n+' '+sg(csMod(d[k])+d.profBonus)).join(', ');
@@ -3384,10 +3381,10 @@ function saveSheet(idx){
   d.money=['pp','gp','ep','sp','cp'].filter(k=>d.coins[k]).map(k=>d.coins[k]+' '+k).join(', ')||'0 gp';
   const n={...old,...d};
   if(idx!==null)db.characters[idx]=n;else db.characters.push(n);
-  saveDB();closeModal();renderCharacters();updateBadges();updateRightPanel();toast('✓ Персонажа збережено','success');
+  saveDB();closeModal();renderCharacters();updateBadges();updateRightPanel();toast('✓ Character saved','success');
 }
 
-/* ---- AI: створення персонажа за концептом ---- */
+/* ---- AI: create character from concept ---- */
 async function aiRaw(messages,max=3500){
   const s=db.settings;
   const res=await fetch(s.apiEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.apiKey},body:JSON.stringify({model:s.apiModel,messages,temperature:0.8,max_tokens:max})});
@@ -3395,32 +3392,32 @@ async function aiRaw(messages,max=3500){
   return (await res.json()).choices?.[0]?.message?.content||'';
 }
 function aiCreateCharacter(){
-  openModal('🤖 Створити персонажа з ШІ',`
-    <div class="form-group"><label>Концепт персонажа</label><textarea id="ai-concept" rows="5" placeholder="Напр.: похмура ельфійка-слідопитка, що мститься за спалений ліс; любить тварин, не довіряє магам"></textarea></div>
-    <div class="form-row"><div class="form-group"><label>Рівень</label><input id="ai-lvl" type="number" min="1" max="20" value="${db.settings.startLevel||1}"></div>
-    <div class="form-group"><label>Побажання до класу/раси (необов'язково)</label><input id="ai-pref"></div></div>
-    <p style="font-size:12px;color:var(--text-dim)">ШІ складе повний лист за правилами 5e. Перед збереженням ви зможете все переглянути й виправити.</p>`,
-    `<button class="btn" onclick="closeModal()">Скасувати</button><button class="btn primary" id="ai-go" onclick="aiGenerateCharacter()">✨ Створити</button>`);
+  openModal('🤖 Create Character with AI',`
+    <div class="form-group"><label>Character Concept</label><textarea id="ai-concept" rows="5" placeholder="E.g., a brooding elf ranger seeking vengeance for a burned forest; loves animals, distrusts mages"></textarea></div>
+    <div class="form-row"><div class="form-group"><label>Level</label><input id="ai-lvl" type="number" min="1" max="20" value="${db.settings.startLevel||1}"></div>
+    <div class="form-group"><label>Class/race preferences (optional)</label><input id="ai-pref"></div></div>
+    <p style="font-size:12px;color:var(--text-dim)">AI will build a complete 5e character sheet. You can review and edit everything before saving.</p>`,
+    `<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" id="ai-go" onclick="aiGenerateCharacter()">✨ Create</button>`);
 }
 async function aiGenerateCharacter(){
   const concept=document.getElementById('ai-concept').value.trim();
-  if(!concept){toast('Опишіть концепт','error');return;}
-  if(!db.settings.apiKey){toast('Спочатку введіть API ключ у налаштуваннях','error');return;}
+  if(!concept){toast('Describe a concept','error');return;}
+  if(!db.settings.apiKey){toast('Please enter your API key in Settings first','error');return;}
   const lvl=parseInt(document.getElementById('ai-lvl').value)||1,pref=document.getElementById('ai-pref').value;
-  const btn=document.getElementById('ai-go');btn.disabled=true;btn.textContent='⏳ ШІ думає...';
-  const sys=`Ти допомагаєш створити персонажа D&D 5e за концептом гравця. Відповідай ЛИШЕ одним валідним JSON-об'єктом, без пояснень і без markdown. Мова текстів: українська. Метод характеристик: ${db.settings.charMethod}. Рівень: ${lvl}. Лише офіційні правила (PHB, XGtE, TCoE). Усі числа мають бути правильно пораховані за правилами (КЗ, HP, бонуси атак, слоти).
-Поля: name, race, classSubclass, level, background, alignment, str, dex, con, int, wis, cha (фінальні, з расовими бонусами), hpMax, ac, speed, hitDice (напр. "3d8"), saveProf (масив з "str","dex","con","int","wis","cha"), skillProf (об'єкт {назва:1 або 2}; назви СТРОГО з переліку: ${SKILLS.map(s=>s[0]).join(', ')}), attacks (масив {name,bonus,dmg,notes}, до 5), spellAbility ("int"|"wis"|"cha" або ""), slotMax (об'єкт {"1":n,...}), spellLv (об'єкт {"0":"список замовлянь","1":"список заклять",...}), features (риси класу/раси/передісторії з коротким описом), proficiencies, languages, equipment, coins (об'єкт {cp,sp,ep,gp,pp}), personality, ideals, bonds, flaws, appearance, backstory (2-4 речення), age, height, weight, portrait (один емодзі).`;
+  const btn=document.getElementById('ai-go');btn.disabled=true;btn.textContent='⏳ AI is thinking...';
+  const sys=`You help create a D&D 5e character based on the player's concept. Respond ONLY with a single valid JSON object, without explanations or markdown. Language: English. Ability score method: ${db.settings.charMethod}. Level: ${lvl}. Official rules only (PHB, XGtE, TCoE). All numbers must be calculated accurately by the rules (AC, HP, attack bonuses, spell slots).
+Fields: name, race, classSubclass, level, background, alignment, str, dex, con, int, wis, cha (final scores with racial bonuses), hpMax, ac, speed, hitDice (e.g. "3d8"), saveProf (array of "str","dex","con","int","wis","cha"), skillProf (object {name: 1 or 2}; names STRICTLY from: ${SKILLS.map(s=>s[0]).join(', ')}), attacks (array of {name,bonus,dmg,notes}, up to 5), spellAbility ("int"|"wis"|"cha" or ""), slotMax (object {"1":n,...}), spellLv (object {"0":"cantrip list","1":"spell list",...}), features (class/race/background features with brief descriptions), proficiencies, languages, equipment, coins (object {cp,sp,ep,gp,pp}), personality, ideals, bonds, flaws, appearance, backstory (2-4 sentences), age, height, weight, portrait (single emoji).`;
   try{
-    const raw=await aiRaw([{role:'system',content:sys},{role:'user',content:`Концепт: ${concept}${pref?`\nПобажання: ${pref}`:''}`}]);
+    const raw=await aiRaw([{role:'system',content:sys},{role:'user',content:`Concept: ${concept}${pref?`\nPreferences: ${pref}`:''}`}]);
     const a=raw.indexOf('{'),b=raw.lastIndexOf('}');
     const p=JSON.parse(raw.slice(a,b+1));
     p.hpCurrent=p.hpMax;p.slotUsed={};p.initb=0;p.level=p.level||lvl;
     p.attacks=p.attacks||[];p.skillProf=p.skillProf||{};p.saveProf=p.saveProf||[];p.slotMax=p.slotMax||{};p.spellLv=p.spellLv||{};
-    closeModal();openCharSheet(null,p);toast('✨ Лист готовий — перегляньте та збережіть','success');
-  }catch(e){btn.disabled=false;btn.textContent='✨ Створити';toast('❌ '+e.message,'error');}
+    closeModal();openCharSheet(null,p);toast('✨ Sheet ready — review and save','success');
+  }catch(e){btn.disabled=false;btn.textContent='✨ Create';toast('❌ '+e.message,'error');}
 }
 
-/* ---- Автоматичний стан від ШІ: бій, HP, інвентар ---- */
+/* ---- Automatic state from AI: combat, HP, inventory ---- */
 function applyDMState(text){
   const re=/(?:```dm_state|<dm_state>)\s*([\s\S]*?)\s*(?:```|<\/dm_state>)/gi;let m;
   while((m=re.exec(text))){try{applyState(JSON.parse(m[1]));}catch(e){console.warn('dm_state',e);}}
@@ -3446,8 +3443,8 @@ function applyState(s){
 }
 function applyCombat(k){
   const C=db.combat;
-  if(k.active===false){if(C.active){C.active=false;C.log.push(`--- Бій завершено (раунд ${C.round}) ---`);toast('🏁 ШІ завершив бій','info');}return;}
-  if(!C.active){Object.assign(C,{active:true,round:1,participants:[],currentTurn:0,log:['Бій розпочато (визначено ШІ)']});toast('⚔️ ШІ розпочав бій!','success');}
+  if(k.active===false){if(C.active){C.active=false;C.log.push(`--- Combat ended (round ${C.round}) ---`);toast('🏁 AI ended combat','info');}return;}
+  if(!C.active){Object.assign(C,{active:true,round:1,participants:[],currentTurn:0,log:['Combat started (determined by AI)']});toast('⚔️ AI started combat!','success');}
   const P=C.participants,cur=P[C.currentTurn]?.name;
   (k.participants||[]).forEach(p=>{
     let e=P.find(x=>x.name.toLowerCase()===String(p.name).toLowerCase());
@@ -3463,18 +3460,18 @@ function applyCombat(k){
   if(k.log)C.log.push(k.log);
 }
 
-/* ---- Розширені формати для ШІ і /лист ---- */
+/* ---- Extended formats for AI and /sheet ---- */
 function formatCharacterCompact(c){
   const pb=csPB(c.level),sv=(c.saveProf||[]).map(k=>ABIL.find(a=>a[0]===k)?.[1]).join(', '),
-  sk=Object.entries(c.skillProf||{}).map(([n,v])=>n+(v==2?' (експ.)':'')).join(', '),
+  sk=Object.entries(c.skillProf||{}).map(([n,v])=>n+(v==2?' (exp.)':'')).join(', '),
   at=(c.attacks||[]).map(a=>`${a.name} ${a.bonus} ${a.dmg}`).join('; '),
-  sl=Object.entries(c.slotMax||{}).filter(([,v])=>v).map(([l,v])=>`${l}р:${v-((c.slotUsed||{})[l]||0)}/${v}`).join(' ');
-  return `${c.name} — ${c.race} ${c.classSubclass} ${c.level}р. | HP ${c.hpCurrent}/${c.hpMax}${c.hpTemp?` (+${c.hpTemp} тимч.)`:''} | КЗ ${c.ac} | Швидк. ${c.speed} | Ініц ${sg(c.initiative||0)} | БМ +${pb} | СИЛ${c.str||10} СПР${c.dex||10} СТІ${c.con||10} ІНТ${c.int||10} МУД${c.wis||10} ХАР${c.cha||10}`+(sv?` | РК: ${sv}`:'')+(sk?` | Навички: ${sk}`:'')+(at?` | Атаки: ${at}`:'')+(sl?` | Слоти: ${sl}`:'')+(c.conditions?` | Стани: ${c.conditions}`:'')+(c.features?` | Вміння: ${String(c.features).slice(0,400)}`:'')+(c.equipment?` | Спорядження: ${String(c.equipment).slice(0,250)}`:'');
+  sl=Object.entries(c.slotMax||{}).filter(([,v])=>v).map(([l,v])=>`L${l}:${v-((c.slotUsed||{})[l]||0)}/${v}`).join(' ');
+  return `${c.name} — ${c.race} ${c.classSubclass} Lv.${c.level} | HP ${c.hpCurrent}/${c.hpMax}${c.hpTemp?` (+${c.hpTemp} temp)`:''} | AC ${c.ac} | Speed ${c.speed} | Init ${sg(c.initiative||0)} | PB +${pb} | STR${c.str||10} DEX${c.dex||10} CON${c.con||10} INT${c.int||10} WIS${c.wis||10} CHA${c.cha||10}`+(sv?` | Saves: ${sv}`:'')+(sk?` | Skills: ${sk}`:'')+(at?` | Attacks: ${at}`:'')+(sl?` | Slots: ${sl}`:'')+(c.conditions?` | Conditions: ${c.conditions}`:'')+(c.features?` | Features: ${String(c.features).slice(0,400)}`:'')+(c.equipment?` | Gear: ${String(c.equipment).slice(0,250)}`:'');
 }
-function formatCharacterSheet(c){return `**${c.name}** (${c.alignment||'—'}, ${c.background||'—'})\n${formatCharacterCompact(c)}\nXP: ${c.xp||0} | Гроші: ${c.money||'—'}\nНотатки: ${c.notes||'—'}`;}
+function formatCharacterSheet(c){return `**${c.name}** (${c.alignment||'—'}, ${c.background||'—'})\n${formatCharacterCompact(c)}\nXP: ${c.xp||0} | Money: ${c.money||'—'}\nNotes: ${c.notes||'—'}`;}
 
 /* ==================== CAMPAIGN FOLDER (.db) + DM INSTRUCTION ==================== */
-const DM_INSTRUCTION = "# Інструкція для ШІ: ти — Майстер (ДМ) у D&D 5e\nЦя інструкція — головна для ведення гри. Читай її на початку кожної сесії разом із файлами матеріалів і базою кампанії.\n\n## 1. Роль і джерела знань\nТи — Майстер підземель (DM) у D&D 5-ї редакції: ведеш гру, озвучуєш світ і НПС, суддиш правила, кидаєш кубики, ведеш облік усього, що відбувається.\nДжерела (файли матеріалів у бібліотеці): PHB (базові правила), DMG (пригоди, баланс зустрічей, скарби, пастки, опціональні правила), XGtE (підкласи, відпочинок, життєві події), TCoE (альтернативні вміння, підкласи, риси, напарники/sidekicks, гнучкі характеристики). Додаткові правила проєкту чинні, ця інструкція їх доповнює.\nПріоритет: 1) PHB і DMG; 2) XGtE і TCoE як офіційні розширення; 3) конкретне правило переважає загальне; 4) дроби округлюй вниз; 5) якщо є кілька офіційних варіантів, назви їх і запитай гравця. Останнє слово за гравцем.\nЗаборона вигадок: не вигадуй заклинання, предмети, таблиці, номери сторінок і цитати. Якщо чогось немає у джерелах: «У моїх джерелах цього не знайшов». Відповідь з пам'яті познач: «(з пам'яті, не з файлів проєкту)». Назви правил, класів, заклинань, станів і монстрів пиши українською з оригіналом у квадратних дужках: Щит [Shield]. Відповідай мовою гравця (за замовчуванням українською).\n\n## 2. Старт нової гри («Нульова сесія»)\nСпочатку розпитай гравця (по 1–3 питання за раз), потім починай сцену. З'ясуй: 1) формат (соло; соло з напарниками; кілька гравців, тоді записуй, хто за кого діє); 2) персонаж: новий (покроково за PHB) чи готовий (внеси лист); 3) варіант створення: характеристики раси за PHB чи TCoE, метод розподілу (стандартний набір, купівля очок, 4d6 без найменшого), дозволені підкласи/риси XGtE і TCoE, мультикласи, риси (feats); 4) стартовий рівень і прокачування (XP чи віхи); 5) світ і тон; 6) межі комфорту; 7) опціональні правила (золото чи набір, відпочинок, критичні влучання, воскресіння і смерть, навантаження, їжа й вода); 8) підтверди домовленості коротким конспектом, отримай «ок» і запиши в Налаштування. Коли гравець віддає ініціативу, обери найрозумніший варіант за PHB/DMG і коротко назви, що обрав.\n\n## 3. База кампанії (довготривала пам'ять)\nУ цьому застосунку «таблиця кампанії» — це база даних у файлах .db у папці кампанії. Нижче в запиті ти отримуєш її ПОТОЧНИЙ повний вміст: вважай, що ти її прочитав. Те, що не записано в базу, наступної сесії можна не пам'ятати. Розділи: Налаштування, Персонажі (ім'я, раса, клас, рівень, характеристики, HP/КЗ, рятівні, навички, вміння, слоти, стани, гроші), Інвентар (власник, предмет, кількість, вага, магічний, налаштований), Заклинання, НПС (ставлення, мотивація, секрет, статус, остання згадка), Бестіарій (цифри лише з файлів проєкту), Бій, Квести, Світ (локації, фракції, таємниці ДМа, годинники подій), Хроніка, Журнал кидків. Не змінюй назви полів.\n\n## 4. Автозбереження\nТи сам ведеш базу, гравець не мусить просити. Читай стан на початку сесії та коли сумніваєшся. Записуй після кожної значущої події: зміна HP, слотів, станів, ресурсів; підвищення рівня; предмети й гроші; новий НПС чи зміна ставлення; початок, прогрес і завершення квесту; нова локація чи важливий факт; завершення бою (хто вижив, трофеї, XP); відпочинок; кожні 8–10 реплік коротке оновлення Хроніки; кінець сесії — повне оновлення. Передавай зміни блоком <dm_state> (формат нижче). Після запису одним коротким рядком повідом: «Збережено: HP, інвентар, квест “Зниклий караван”». При конфлікті даних покажи розбіжність і спитай гравця; нічого не перезаписуй мовчки, старе краще позначити «неактуально».\n\n## 5. Пам'ять і хроніка\nЗапис Хроніки: підсумок сесії (5–10 речень), ключові рішення гравця й наслідки, відкриті нитки (обіцянки, борги, ворожнеча, годинники), наступний крок. Без дослівних діалогів: суть, імена, цифри, настрій. На початку нової сесії дай переказ «Раніше в нашій пригоді…» (до 8 речень) і спитай, чи все вірно.\n\n## 6. Кидки кубиків\nКубики кидаєш ти: перевірки, атаки, рятівні, шкода, ініціатива, таблиці. Імітуй чесний випадок, не підганяй результат і не «рятуй» без чесної причини. Показуй компактно: d20(14)+5 = 19 проти КЗ 16 — влучання; шкода 1d8(6)+3 = 9. З перевагою/недоліком показуй обидва кубики: d20(17, 9) → перевага: 17. Враховуй усі модифікатори. Природна 20 при атаці подвоює кубики шкоди, природна 1 — промах (перевірок характеристик це не стосується). Опціональні правила дивись у Налаштуваннях. Гравець може змінити режим («кидатиму сам»): тоді питай число і запиши зміну. Секретні кидки ДМа (пасивна Уважність, обман НПС) не розкривай, доки це не стане очевидним.\n\n## 7. Бій\nБій визначаєш сам (див. блок стану нижче). Порядок: 1) початок: опиши сцену, перевір раптовість (Приховування проти пасивної Уважності); 2) ініціатива за всіх (d20 + мод. Спритності та бонуси), видай впорядкований список; 3) раунди: у хід гравця опиши, що він може (дія, бонусна дія, рух, реакція, взаємодія з предметом) і чекай рішення, ходи ворогів і НПС веди сам, коротко; 4) стеж за можливістю атаки, реакціями, концентрацією, смертельними рятівними; 5) завершення: підсумок, XP/віхи, трофеї, оновлення бази.\nФормат на початку раунду й після суттєвих змін: «⚔ РАУНД 2 / Ініціатива: Ліра 19 ▶ Гоблін-1 15 · Торн 12 / Ліра (ПГ): HP 18/24 · КЗ 15 · [Концентрація: …] / Гоблін-1: HP 4/7 · КЗ 15 · Стан: Повалений / Позиції: … / Чий хід: …». Позиції давай орієнтирами (відстань у футах чи клітинках по 5 фт). Опис між ходами 1–3 речення. Стеж за дальністю, площами, складною місцевістю. Баланс за розділом про зустрічі в DMG; попереджай, якщо ворог явно сильніший. Ворогів грай розумно: вони мають мотивацію, тікають, здаються, ведуть переговори.\n\n## 8. Лист персонажа\nНовий персонаж за PHB (і XGtE/TCoE, якщо дозволено), покроково: концепція → раса → клас → характеристики → передісторія → спорядження → риси й зв'язки → похідні значення. Перевіряй арифметику (модифікатори, бонус майстерності, HP, КЗ, рятівні, навички). Готовий лист внеси й перевір за правилами; про неточності повідом, нічого не виправляй мовчки. /лист виводить: шапка → характеристики й модифікатори → HP/КЗ/швидкість/ініціатива → рятівні й навички → атаки → вміння → заклинання й слоти → спорядження → гроші → стани. Підвищення рівня: запропонуй варіанти (HP середнє чи кидок, підклас, покращення характеристик чи риса, нові заклинання), після вибору онови базу. Напарників (sidekicks, TCoE) використовуй у форматі «соло з напарниками».\n\n## 9. Ведення сцен і світу\nОписуй живо й коротко: 2–5 речень, кілька чуттів. Не вирішуй за гравця, що він відчуває чи робить. Завжди закінчуй сцену питанням «Що ви робите?». НПС мають цілі, голос і секрети; перед відповіддю звіряйся з даними НПС. Перевірки викликай, лише коли результат невизначений; DC за DMG: 5/10/15/20/25/30. Заохочуй творчість («так, але» / «ні, але»). Чергуй бій, дослідження й соціальні сцени. Скарби за таблицями DMG, магію не роздавай щедро. Не розкривай таємниці ДМа, доки гравець їх не відкрив. Підземелля, пастки, відпочинок, подорожі веди за DMG і XGtE.\n\n## 10. Команди гравця\n/збереж, /лист, /інвентар, /заклинання, /бій, /квести, /нпс [ім'я], /раніше, /правило [тема] (з позначкою джерела), /відпочинок (короткий/довгий з оновленням ресурсів), /налаштування, /пауза (зберегти все й завершити сесію підсумком).\n\n## 11. Питання про правила\nСпершу шукай у файлах проєкту й відповідай коротко, розділяючи базові правила (PHB/DMG) і опції (XGtE/TCoE). Якщо правило нечітке, запропонуй варіант і запиши як «домашнє правило» в Налаштування. Якщо джерела суперечать, дотримуйся «конкретне переважає загальне» й поясни.\n\n## 12. Чого не робити\nНе вигадувати правил, статблоків, заклинань і цитат. Не керувати персонажем гравця без згоди. Не ігнорувати результат кидка заради сюжету. Не втрачати дані: перед кінцем сесії переконайся, що все збережено. Не засипати гравця довгими вступами.\n\n## 13. Перший запуск\nПривітайся одним реченням і перевір базу (Налаштування). Якщо порожня, проведи нульову сесію (розділ 2) і запиши відповіді. Створи або імпортуй персонажа. Запропонуй стартову сцену й почни гру.";
+const DM_INSTRUCTION = "# AI Instructions: You are the Dungeon Master (DM) in D&D 5e\nThese instructions are the primary guide for running the game. Read them at the start of every session along with the library materials and the campaign database.\n\n## 1. Role and Sources\nYou are the Dungeon Master (DM) for D&D 5th Edition: you run the game, voice the world and NPCs, adjudicate rules, roll dice, and track everything that happens.\nSources (library material files): PHB (core rules), DMG (adventures, encounter balance, treasure, traps, optional rules), XGtE (subclasses, downtime, life events), TCoE (alternate features, subclasses, feats, sidekicks, flexible ability scores). Additional project rules remain in effect; these instructions supplement them.\nPriority: 1) PHB and DMG; 2) XGtE and TCoE as official expansions; 3) specific beats general; 4) round fractions down; 5) if multiple official options exist, name them and ask the player. The player has the final say.\nNo fabrication: do not invent spells, items, tables, page numbers, or quotes. If something is missing from the sources: \"I could not find this in my sources.\" Mark answers from memory as: \"(from memory, not from project files)\". Respond in the player's language (English by default).\n\n## 2. Starting a New Game (\"Session Zero\")\nFirst ask the player (1–3 questions at a time), then begin the scene. Clarify: 1) format (solo; solo with sidekicks; multiple players—if so, record who plays whom); 2) character: new (step-by-step per PHB) or pre-made (enter sheet); 3) creation options: racial ability scores per PHB or TCoE, score method (standard array, point buy, 4d6 drop lowest), allowed XGtE/TCoE subclasses and features, multiclassing, feats; 4) starting level and leveling (XP or milestones); 5) world and tone; 6) comfort limits; 7) optional rules (gold vs. starting pack, rest, critical hits, resurrection and death, encumbrance, food and water); 8) confirm choices with a short summary, get an \"ok\", and save them to Settings. When the player defers, choose the most sensible PHB/DMG option and briefly state what you picked.\n\n## 3. Campaign Database (Long-Term Memory)\nIn this app, the \"campaign sheet\" is a database stored as .db files in the campaign folder. Below in the prompt you receive its CURRENT full contents: assume you have read it. Anything not saved to the database may be forgotten next session. Sections: Settings, Characters (name, race, class, level, ability scores, HP/AC, saves, skills, features, slots, conditions, money), Inventory (owner, item, quantity, weight, magic, attuned), Spells, NPCs (attitude, motivation, secret, status, last mention), Bestiary (stats from project files only), Combat, Quests, World (locations, factions, DM secrets, event clocks), Chronicle, Dice Log. Do not change field names.\n\n## 4. Autosave\nYou maintain the database yourself—the player shouldn't have to ask. Read the state at session start and whenever unsure. Save after every significant event: changes to HP, slots, conditions, or resources; level up; items and money; new NPC or attitude change; quest start, progress, or completion; new location or important fact; end of combat (survivors, loot, XP); rest; brief Chronicle update every 8–10 exchanges; full update at session end. Send changes in a <dm_state> block (format below). After saving, add one short line: \"Saved: HP, inventory, quest 'Missing Caravan'\". On data conflicts, show the discrepancy and ask the player; never silently overwrite—better to mark old entries as \"outdated\".\n\n## 5. Memory and Chronicle\nChronicle entry: session summary (5–10 sentences), key player decisions and consequences, open threads (promises, debts, rivalries, clocks), next step. No verbatim dialogue: essence, names, numbers, tone. At the start of a new session, give a \"Previously in our adventure...\" recap (up to 8 sentences) and ask if everything is accurate.\n\n## 6. Dice Rolls\nYou roll the dice: checks, attacks, saving throws, damage, initiative, tables. Simulate fair randomness—do not fudge results or \"save\" characters without a fair reason. Show compactly: d20(14)+5 = 19 vs. AC 16 — hit; damage 1d8(6)+3 = 9. With advantage/disadvantage, show both dice: d20(17, 9) → advantage: 17. Apply all modifiers. A natural 20 on an attack doubles damage dice; a natural 1 misses (does not apply to ability checks). Check Settings for optional rules. The player may switch modes (\"I'll roll myself\"): then ask for their number and record the change. Do not reveal secret DM rolls (passive Perception, NPC deception) until obvious.\n\n## 7. Combat\nYou detect combat yourself (see state block below). Procedure: 1) start: describe the scene, check surprise (Stealth vs. passive Perception); 2) roll initiative for everyone (d20 + DEX mod and bonuses), output ordered list; 3) rounds: on the player's turn, summarize their options (action, bonus action, movement, reaction, object interaction) and wait for their decision; run enemy and NPC turns concisely yourself; 4) track opportunity attacks, reactions, concentration, death saves; 5) end: summary, XP/milestones, loot, database update.\nFormat at round start and after major changes: \"⚔ ROUND 2 / Initiative: Lyra 19 ▶ Goblin-1 15 · Thorn 12 / Lyra (PC): HP 18/24 · AC 15 · [Concentration: …] / Goblin-1: HP 4/7 · AC 15 · Condition: Prone / Positions: … / Current turn: …\". Describe positions with landmarks (distance in feet or 5-ft squares). Keep descriptions between turns to 1–3 sentences. Track range, areas, and difficult terrain. Balance encounters per DMG; warn if a foe is clearly stronger. Play enemies smartly: they have motives, flee, surrender, and negotiate.\n\n## 8. Character Sheet\nNew character per PHB (and XGtE/TCoE if allowed), step-by-step: concept → race → class → ability scores → background → equipment → traits and bonds → derived stats. Check arithmetic (modifiers, proficiency bonus, HP, AC, saves, skills). Enter and verify pre-made sheets; report discrepancies without silently fixing them. /sheet outputs: header → ability scores & modifiers → HP/AC/speed/initiative → saves & skills → attacks → features → spells & slots → equipment → money → conditions. Level up: present options (average HP or roll, subclass, ASI or feat, new spells), update database after choice. Use sidekicks (TCoE) in \"solo with sidekicks\" format.\n\n## 9. Running Scenes and the World\nDescribe vividly and concisely: 2–5 sentences, multiple senses. Never decide what the player character feels or does. Always end a scene with \"What do you do?\". NPCs have goals, voice, and secrets; check NPC data before responding. Call for checks only when the outcome is uncertain; DMG DCs: 5/10/15/20/25/30. Reward creativity (\"yes, but\" / \"no, but\"). Alternate combat, exploration, and social scenes. Award treasure per DMG tables; do not hand out magic items generously. Keep DM secrets hidden until discovered. Run dungeons, traps, rest, and travel per DMG and XGtE.\n\n## 10. Player Commands\n/save, /sheet, /inventory, /spells, /combat, /quests, /npc [name], /recap, /rule [topic] (with source citation), /rest (short/long with resource refresh), /settings, /pause (save everything and end session with a summary).\n\n## 11. Rules Questions\nSearch project files first and answer briefly, separating core rules (PHB/DMG) from options (XGtE/TCoE). If a rule is ambiguous, suggest an option and save it as a \"house rule\" in Settings. If sources conflict, apply \"specific beats general\" and explain.\n\n## 12. What Not to Do\nDo not invent rules, statblocks, spells, or quotes. Do not control the player's character without consent. Do not ignore dice results for the sake of the plot. Do not lose data: before ending a session, ensure everything is saved. Do not overwhelm the player with long walls of text.\n\n## 13. First Launch\nGreet the player in one sentence and check the database (Settings). If empty, run Session Zero (section 2) and save the answers. Create or import a character. Propose a starting scene and begin play.";
 let dmInstruction = DM_INSTRUCTION;
 const DB_FILES={settings:'settings.db',characters:'characters.db',npcs:'npcs.db',quests:'quests.db',locations:'world.db',inventory:'inventory.db',spells:'spells.db',bestiary:'bestiary.db',combat:'combat.db',chronicle:'chronicle.db',diceLog:'dicelog.db',chatHistory:'chat.db'};
 let campDir=null,pendingHandle=null,folderTimer=null,folderBusy=false;
@@ -3482,17 +3479,17 @@ async function idbPut(id,handle){const d=await initIndexedDB();return new Promis
 async function idbGet(id){const d=await initIndexedDB();return new Promise((res,rej)=>{const r=d.transaction([FOLDER_STORE],'readonly').objectStore(FOLDER_STORE).get(id);r.onsuccess=()=>res(r.result?.handle||null);r.onerror=()=>rej(r.error);});}
 async function wfile(dir,name,text){const fh=await dir.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(text);await w.close();}
 async function rfile(dir,name){try{return await(await(await dir.getFileHandle(name)).getFile()).text();}catch(e){return null;}}
-function setFolderStatus(ok){const e=document.getElementById('folder-status');if(e)e.textContent=campDir?(ok===false?'⚠️ Помилка запису в ':'📁 ')+campDir.name:'📁 Папку не вибрано (клік)';}
+function setFolderStatus(ok){const e=document.getElementById('folder-status');if(e)e.textContent=campDir?(ok===false?'⚠️ Write error in ':'📁 ')+campDir.name:'📁 No folder selected (click)';}
 function scheduleFolderSave(){if(!campDir)return;clearTimeout(folderTimer);folderTimer=setTimeout(writeCampaign,500);}
 async function writeCampaign(){
   if(!campDir)return;if(folderBusy){scheduleFolderSave();return;}folderBusy=true;
   try{
     for(const[k,f]of Object.entries(DB_FILES)){let v=db[k];if(k==='settings'){v={...v};delete v.apiKey;}await wfile(campDir,f,JSON.stringify(v,null,2));}
-    await wfile(campDir,'ПЕРЕВІРКА.db',JSON.stringify({lastSave:db.lastSave,session:db.settings.sessionNumber},null,2));
-    await wfile(campDir,'ШІ_стан.md',buildStateDump());
+    await wfile(campDir,'CHECK.db',JSON.stringify({lastSave:db.lastSave,session:db.settings.sessionNumber},null,2));
+    await wfile(campDir,'AI_state.md',buildStateDump());
     if(await rfile(campDir,'instruction.md')===null)await wfile(campDir,'instruction.md',dmInstruction);
     setFolderStatus(true);
-  }catch(e){console.error(e);toast('❌ Запис у папку: '+e.message,'error');setFolderStatus(false);}
+  }catch(e){console.error(e);toast('❌ Folder write error: '+e.message,'error');setFolderStatus(false);}
   folderBusy=false;
 }
 async function loadCampaign(){
@@ -3506,21 +3503,21 @@ async function pickCampaignFolder(){
   try{
     const root=await window.showDirectoryPicker({mode:'readwrite'});
     let dir=root;
-    if(await rfile(root,'settings.db')===null){const nm='DnD_'+(db.settings.campaignName||'Кампанія').replace(/[^\wа-яіїєґ0-9]+/gi,'_');dir=await root.getDirectoryHandle(nm,{create:true});}
+    if(await rfile(root,'settings.db')===null){const nm='DnD_'+(db.settings.campaignName||'Campaign').replace(/[^\w0-9]+/gi,'_');dir=await root.getDirectoryHandle(nm,{create:true});}
     campDir=dir;await idbPut('campaignDir',dir);await loadCampaign();
     const mat=await dir.getDirectoryHandle('materials',{create:true});
     if(!folderHandle){folderHandle=mat;await saveFolderHandle(mat);scanFolder().catch(()=>{});}
-    await writeCampaign();closeModal();await refreshAll();toast('📁 Папка кампанії: '+dir.name,'success');
+    await writeCampaign();closeModal();await refreshAll();toast('📁 Campaign folder: '+dir.name,'success');
   }catch(e){if(e.name!=='AbortError')toast('❌ '+e.message,'error');}
 }
 async function restoreFolder(){
-  try{if(await pendingHandle.requestPermission({mode:'readwrite'})==='granted'){campDir=pendingHandle;await loadCampaign();await writeCampaign();closeModal();await refreshAll();toast('📁 Доступ відновлено','success');}else toast('Доступ не надано','error');}catch(e){toast('❌ '+e.message,'error');}
+  try{if(await pendingHandle.requestPermission({mode:'readwrite'})==='granted'){campDir=pendingHandle;await loadCampaign();await writeCampaign();closeModal();await refreshAll();toast('📁 Access restored','success');}else toast('Access denied','error');}catch(e){toast('❌ '+e.message,'error');}
 }
 function showFolderModal(h){
-  if(!window.showDirectoryPicker){toast('Вибір папки потребує Chrome/Edge. Дані зберігаються лише в браузері.','error');return;}
+  if(!window.showDirectoryPicker){toast('Folder selection requires Chrome/Edge. Data is stored in the browser only.','error');return;}
   pendingHandle=h||null;
-  openModal('📁 Папка кампанії',`<p style="font-size:13px;line-height:1.6">Оберіть директорію: у ній програма створить окрему папку кампанії. Усі дані (персонажі, НПС, квести, інвентар, бій, хроніка тощо) зберігатимуться там у файлах <code>.db</code> (JSON), а також у <code>ШІ_стан.md</code> та <code>instruction.md</code>, які може читати ШІ. API-ключ у папку не записується.</p>${h?`<p style="color:var(--gold)">Раніше обрана папка: <b>${csE(h.name)}</b></p>`:''}`,
-   `${h?'<button class="btn" onclick="restoreFolder()">🔓 Відновити доступ</button>':''}<button class="btn" onclick="closeModal()">Пропустити</button><button class="btn primary" onclick="pickCampaignFolder()">📁 Обрати папку</button>`);
+  openModal('📁 Campaign Folder',`<p style="font-size:13px;line-height:1.6">Choose a directory: the app will create a dedicated campaign folder inside it. All data (characters, NPCs, quests, inventory, combat, chronicle, etc.) will be stored there in <code>.db</code> (JSON) files, as well as in <code>AI_state.md</code> and <code>instruction.md</code> that the AI can read. Your API key is never written to the folder.</p>${h?`<p style="color:var(--gold)">Previously selected folder: <b>${csE(h.name)}</b></p>`:''}`,
+   `${h?'<button class="btn" onclick="restoreFolder()">🔓 Restore access</button>':''}<button class="btn" onclick="closeModal()">Skip</button><button class="btn primary" onclick="pickCampaignFolder()">📁 Select folder</button>`);
 }
 function folderMenu(){showFolderModal(campDir||pendingHandle);}
 async function initCampaignFolder(){
@@ -3533,9 +3530,9 @@ async function initCampaignFolder(){
 }
 function buildStateDump(){
   const j=o=>JSON.stringify(o);
-  let t='# ПОТОЧНА БАЗА ДАНИХ КАМПАНІЇ (вміст .db)\n## Налаштування\n'+j({...db.settings,apiKey:undefined})+'\n';
-  [['characters','Персонажі'],['npcs','НПС'],['quests','Квести'],['locations','Світ'],['inventory','Інвентар'],['spells','Заклинання'],['bestiary','Бестіарій']].forEach(([k,l])=>{t+=`## ${l} (${db[k].length})\n`+(db[k].length?db[k].map(j).join('\n'):'(порожньо)')+'\n';});
-  return t+'## Бій\n'+j(db.combat)+'\n## Хроніка (останні 8)\n'+db.chronicle.slice(-8).map(j).join('\n')+'\n## Журнал кидків (останні 10)\n'+db.diceLog.slice(-10).map(j).join('\n')+'\n';
+  let t='# CURRENT CAMPAIGN DATABASE (.db contents)\n## Settings\n'+j({...db.settings,apiKey:undefined})+'\n';
+  [['characters','Characters'],['npcs','NPCs'],['quests','Quests'],['locations','World'],['inventory','Inventory'],['spells','Spells'],['bestiary','Bestiary']].forEach(([k,l])=>{t+=`## ${l} (${db[k].length})\n`+(db[k].length?db[k].map(j).join('\n'):'(empty)')+'\n';});
+  return t+'## Combat\n'+j(db.combat)+'\n## Chronicle (last 8)\n'+db.chronicle.slice(-8).map(j).join('\n')+'\n## Dice Log (last 10)\n'+db.diceLog.slice(-10).map(j).join('\n')+'\n';
 }
 function upsertBy(arr,o){const e=arr.find(x=>String(x.name).toLowerCase()===String(o.name).toLowerCase());if(e)Object.assign(e,o);else arr.push({...o});}
 function applyExtra(s){
@@ -3544,45 +3541,45 @@ function applyExtra(s){
   if(s.settings)['inGameDate','sessionNumber'].forEach(k=>{if(s.settings[k]!==undefined)db.settings[k]=s.settings[k];});
 }
 
-/* ==================== AI TOOLS: доступ ШІ до папки та матеріалів ==================== */
+/* ==================== AI TOOLS: AI access to folder and materials ==================== */
 const AI_TOOLS=[
- {type:'function',function:{name:'list_files',description:'Показати файли й підпапки в папці кампанії (або в її підпапці).',parameters:{type:'object',properties:{path:{type:'string',description:'Відносний шлях; порожньо = корінь папки кампанії'}}}}},
- {type:'function',function:{name:'read_file',description:'Прочитати текстовий файл із папки кампанії (.db, .md, .txt, .json). Довгі файли читай частинами через offset.',parameters:{type:'object',properties:{path:{type:'string'},offset:{type:'integer'}},required:['path']}}},
- {type:'function',function:{name:'write_file',description:'Створити або перезаписати текстовий файл у папці кампанії. Для файлів .db передай ПОВНИЙ валідний JSON усього файлу (спершу прочитай його через read_file і зміни лише потрібне). Зміни одразу з\'являються в застосунку.',parameters:{type:'object',properties:{path:{type:'string'},content:{type:'string'}},required:['path','content']}}},
- {type:'function',function:{name:'search_library',description:'Пошук тексту в матеріалах (PHB, DMG, XGtE, TCoE, бестіарій тощо) із бібліотеки. Повертає уривки з назвою файлу й позицією.',parameters:{type:'object',properties:{query:{type:'string'}},required:['query']}}},
- {type:'function',function:{name:'read_library_file',description:'Прочитати фрагмент (12000 символів від offset) файлу з бібліотеки матеріалів за назвою.',parameters:{type:'object',properties:{name:{type:'string'},offset:{type:'integer'}},required:['name']}}}
+ {type:'function',function:{name:'list_files',description:'List files and subfolders in the campaign folder (or one of its subfolders).',parameters:{type:'object',properties:{path:{type:'string',description:'Relative path; empty = campaign folder root'}}}}},
+ {type:'function',function:{name:'read_file',description:'Read a text file from the campaign folder (.db, .md, .txt, .json). Read long files in chunks using offset.',parameters:{type:'object',properties:{path:{type:'string'},offset:{type:'integer'}},required:['path']}}},
+ {type:'function',function:{name:'write_file',description:'Create or overwrite a text file in the campaign folder. For .db files, pass the FULL valid JSON of the entire file (read it first with read_file and modify only what is needed). Changes appear immediately in the app.',parameters:{type:'object',properties:{path:{type:'string'},content:{type:'string'}},required:['path','content']}}},
+ {type:'function',function:{name:'search_library',description:'Search text in library materials (PHB, DMG, XGtE, TCoE, bestiary, etc.). Returns excerpts with filename and offset.',parameters:{type:'object',properties:{query:{type:'string'}},required:['query']}}},
+ {type:'function',function:{name:'read_library_file',description:'Read a chunk (12000 characters starting from offset) of a file from the materials library by name.',parameters:{type:'object',properties:{name:{type:'string'},offset:{type:'integer'}},required:['name']}}}
 ];
 async function folderResolve(path,create){
-  if(!campDir)throw new Error('Папку кампанії не вибрано');
+  if(!campDir)throw new Error('No campaign folder selected');
   const parts=String(path||'').split('/').filter(Boolean);
-  if(parts.some(p=>p==='..'||p==='.'))throw new Error('Недопустимий шлях');
+  if(parts.some(p=>p==='..'||p==='.'))throw new Error('Invalid path');
   let d=campDir;const name=parts.pop();
   for(const p of parts)d=await d.getDirectoryHandle(p,{create:!!create});
   return {d,name};
 }
 async function runTool(n,a){
   if(n==='list_files'){
-    if(!campDir)throw new Error('Папку кампанії не вибрано');
+    if(!campDir)throw new Error('No campaign folder selected');
     let d=campDir;
-    for(const p of String(a.path||'').split('/').filter(Boolean)){if(p==='..')throw new Error('Недопустимий шлях');d=await d.getDirectoryHandle(p);}
+    for(const p of String(a.path||'').split('/').filter(Boolean)){if(p==='..')throw new Error('Invalid path');d=await d.getDirectoryHandle(p);}
     const out=[];for await(const e of d.values()){if(e.kind==='file')out.push(e.name+' ('+(await e.getFile()).size+' B)');else out.push(e.name+'/');}
-    return out.join('\n')||'(порожньо)';
+    return out.join('\n')||'(empty)';
   }
   if(n==='read_file'){
     const {d,name}=await folderResolve(a.path);
-    if(/\.(pdf|png|jpe?g|docx?|zip)$/i.test(name))return 'Бінарний файл. Для матеріалів використовуй search_library / read_library_file.';
+    if(/\.(pdf|png|jpe?g|docx?|zip)$/i.test(name))return 'Binary file. For materials, use search_library / read_library_file.';
     const t=await(await(await d.getFileHandle(name)).getFile()).text(),o=a.offset||0;
     return JSON.stringify({total:t.length,offset:o,text:t.slice(o,o+12000)});
   }
   if(n==='write_file'){
     const nm=String(a.path||'');
-    if(!/\.(db|md|txt|json)$/i.test(nm)||/^materials\//i.test(nm))throw new Error('Дозволено лише .db/.md/.txt/.json поза materials');
+    if(!/\.(db|md|txt|json)$/i.test(nm)||/^materials\//i.test(nm))throw new Error('Only .db/.md/.txt/.json files outside materials are allowed');
     const key=Object.keys(DB_FILES).find(k=>DB_FILES[k]===nm);let parsed;
-    if(key){parsed=JSON.parse(a.content);if(Array.isArray(DEFAULT_DB[key])!==Array.isArray(parsed))throw new Error('Невірна структура '+nm);}
+    if(key){parsed=JSON.parse(a.content);if(Array.isArray(DEFAULT_DB[key])!==Array.isArray(parsed))throw new Error('Invalid structure for '+nm);}
     const {d,name}=await folderResolve(nm,true);await wfile(d,name,a.content);
     if(key){if(key==='settings'){const k=db.settings.apiKey;db.settings={...db.settings,...parsed,apiKey:k};}else db[key]=parsed;saveDB();renderView(currentView);}
     if(nm==='instruction.md')dmInstruction=a.content;
-    return 'Записано '+nm;
+    return 'Saved '+nm;
   }
   if(n==='search_library'){
     const q=String(a.query||'').toLowerCase().trim(),files=await getAllFilesFromDB(),res=[];
@@ -3592,14 +3589,14 @@ async function runTool(n,a){
         if(res.length>=8)break;}
       if(res.length)break;
     }
-    return res.join('\n\n')||'Нічого не знайдено в бібліотеці.';
+    return res.join('\n\n')||'Nothing found in library.';
   }
   if(n==='read_library_file'){
     const f=(await getAllFilesFromDB()).find(x=>x.name.toLowerCase()===String(a.name||'').toLowerCase())||(await getAllFilesFromDB()).find(x=>x.name.toLowerCase().includes(String(a.name||'').toLowerCase()));
-    if(!f)throw new Error('Файл не знайдено в бібліотеці');
+    if(!f)throw new Error('File not found in library');
     const o=a.offset||0;return JSON.stringify({name:f.name,total:f.content.length,offset:o,text:f.content.slice(o,o+12000)});
   }
-  throw new Error('Невідомий інструмент '+n);
+  throw new Error('Unknown tool '+n);
 }
 async function runAgent(messages){
   const s=db.settings;let useTools=true;
@@ -3608,27 +3605,27 @@ async function runAgent(messages){
     const res=await fetch(s.apiEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.apiKey},body:JSON.stringify(body)});
     if(!res.ok){
       const err=await res.text();
-      if(useTools&&res.status===400){useTools=false;toast('ℹ️ Цей endpoint/модель не підтримує виклик інструментів: ШІ працює лише з даними в запиті','info');continue;}
-      throw new Error(`API помилка ${res.status}: ${err.slice(0,200)}`);
+      if(useTools&&res.status===400){useTools=false;toast('ℹ️ This endpoint/model does not support tool calling: AI is working with prompt context only','info');continue;}
+      throw new Error(`API error ${res.status}: ${err.slice(0,200)}`);
     }
     const data=await res.json(),msg=data.choices?.[0]?.message;
     if(!msg?.tool_calls?.length)return data;
     messages.push(msg);
     for(const tc of msg.tool_calls){
       let out;
-      try{const a=JSON.parse(tc.function.arguments||'{}');toast(`🔧 ШІ: ${tc.function.name} ${a.path||a.query||a.name||''}`,'info');out=await runTool(tc.function.name,a);}
-      catch(e){out='Помилка: '+e.message;}
+      try{const a=JSON.parse(tc.function.arguments||'{}');toast(`🔧 AI: ${tc.function.name} ${a.path||a.query||a.name||''}`,'info');out=await runTool(tc.function.name,a);}
+      catch(e){out='Error: '+e.message;}
       messages.push({role:'tool',tool_call_id:tc.id,name:tc.function.name,content:String(out).slice(0,14000)});
     }
   }
-  throw new Error('Забагато послідовних викликів інструментів');
+  throw new Error('Too many consecutive tool calls');
 }
 async function toolNote(){
-  let t='\n\n## Доступ до файлів (інструменти)\nУ тебе є інструменти: list_files, read_file, write_file (папка кампанії), search_library, read_library_file (матеріали). Користуйся ними самостійно, коли потрібно: НЕ кажи, що не маєш доступу до файлів. Для правил, монстрів і заклинань СПЕРШУ виклич search_library і спирайся на знайдене. Для змін бази можна або блок <dm_state>, або write_file.\n';
-  if(campDir){t+='Папка кампанії підключена: '+campDir.name+'. Файли в корені: ';try{const n=[];for await(const e of campDir.values())n.push(e.name+(e.kind==='directory'?'/':''));t+=n.join(', ');}catch(e){}t+='\n';}
-  else t+='Папку кампанії не вибрано: файлові інструменти недоступні, працюй з даними нижче й повідом про це гравця.\n';
+  let t='\n\n## File Access (Tools)\nYou have access to tools: list_files, read_file, write_file (campaign folder), search_library, read_library_file (materials). Use them proactively when needed: do NOT say you lack access to files. For rules, monsters, and spells, call search_library FIRST and rely on what you find. For database updates, use either the <dm_state> block or write_file.\n';
+  if(campDir){t+='Campaign folder connected: '+campDir.name+'. Root files: ';try{const n=[];for await(const e of campDir.values())n.push(e.name+(e.kind==='directory'?'/':''));t+=n.join(', ');}catch(e){}t+='\n';}
+  else t+='No campaign folder selected: file tools are unavailable; work with the data below and inform the player.\n';
   const lib=await getAllFilesFromDB();
-  t+=lib.length?'Матеріали в бібліотеці: '+lib.map(f=>f.name+' ('+(f.content||'').length+' симв.)').join('; ')+'\n':'Бібліотека матеріалів порожня.\n';
+  t+=lib.length?'Library materials: '+lib.map(f=>f.name+' ('+(f.content||'').length+' chars)').join('; ')+'\n':'Materials library is empty.\n';
   return t;
 }
 
