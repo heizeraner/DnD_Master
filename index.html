@@ -941,6 +941,34 @@
 .cb-res .used{opacity:.45;text-decoration:line-through}
 .cb-card{margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:10px;background:rgba(0,0,0,.18)}
 .cb-card h5{margin:0 0 8px;color:var(--gold-bright);font-family:'MedievalSharp',serif;font-size:14px}
+/* ===== CHARACTER PANEL ===== */
+.app.rp-off{grid-template-columns:240px 1fr 0}.app.rp-off .right-panel{display:none}
+.app.rp-wide{grid-template-columns:240px 1fr 540px}
+@media(max-width:1200px){.app,.app.rp-wide,.app.rp-off{grid-template-columns:200px 1fr}.right-panel{display:none;position:fixed;right:0;top:0;bottom:0;width:min(440px,100vw);z-index:60;box-shadow:-8px 0 30px #000a;background:var(--bg-dark)}.right-panel.open{display:flex;flex-direction:column}}
+@media(max-width:768px){.app,.app.rp-wide,.app.rp-off{grid-template-columns:1fr}}
+.pn-sel select,.pn-input{width:100%;background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 6px;font-size:12px;font-family:inherit}
+.pn-sel{margin-bottom:8px}
+.pn-tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:10px;position:sticky;top:-12px;background:var(--bg-dark);z-index:2;padding-top:4px}
+.pn-tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:var(--text-dim);padding:8px 2px;font-size:12px;cursor:pointer;white-space:nowrap}
+.pn-tabs button.on{color:var(--gold-bright);border-bottom-color:var(--gold)}
+.pn-sec{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.pn-sec h5{margin:0 0 6px;font-size:11px;color:var(--gold-bright);text-transform:uppercase;letter-spacing:1px}
+.pn-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pn-row.sp{justify-content:space-between;flex-wrap:nowrap}
+.pn-btn{background:var(--bg-dark);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer}
+.pn-btn:hover{border-color:var(--gold)}.pn-btn.pri{background:var(--gold);color:#1a1208;border-color:var(--gold);font-weight:600}
+.pn-item{border-bottom:1px solid var(--border);padding:7px 0;font-size:12px}.pn-item:last-child{border:0}
+.pn-tag{font-size:10px;border:1px solid var(--border);border-radius:10px;padding:0 6px;color:var(--text-dim);margin-left:4px;white-space:nowrap}
+.pn-pip{display:inline-block;width:13px;height:13px;border-radius:50%;border:1.5px solid var(--gold);margin-right:3px;cursor:pointer;background:var(--gold)}
+.pn-pip.used{background:transparent;opacity:.4}
+.pn-desc{font-size:12px;line-height:1.55}.pn-desc p{margin:4px 0}.pn-desc ul{margin:4px 0 4px 16px;padding:0}
+.pn-feat h6{margin:0;font-size:13px;color:var(--gold-bright)}
+.pn-ab{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pn-ab div{text-align:center;border:1px solid var(--border);border-radius:8px;padding:4px;cursor:pointer;background:var(--bg-dark)}
+.pn-ab div:hover{border-color:var(--gold)}.pn-ab b{display:block;font-size:10px;color:var(--text-dim)}.pn-ab i{font-style:normal;font-size:18px;color:var(--gold-bright);display:block}.pn-ab span{font-size:11px;color:var(--text-dim)}
+.pn-hp{height:8px;border-radius:4px;background:#0007;overflow:hidden;margin:4px 0}.pn-hp b{display:block;height:100%}
+.pn-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:11px;color:var(--text-dim)}.pn-stats b{display:block;font-size:17px;color:var(--text)}
+details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;margin:2px 0}
+.pn-sk{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.pn-sk div{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;cursor:pointer}.pn-sk div:hover{color:var(--gold-bright)}
 </style>
 </head>
 <body>
@@ -976,14 +1004,6 @@
       </div>
       <div class="nav-item" data-view="world">
         <span class="icon">🗺️</span><span>Світ</span>
-      </div>
-
-      <div class="nav-section">Ресурси</div>
-      <div class="nav-item" data-view="inventory">
-        <span class="icon">🎒</span><span>Інвентар</span>
-      </div>
-      <div class="nav-item" data-view="spells">
-        <span class="icon">✨</span><span>Заклинання</span>
       </div>
       <div class="nav-item" data-view="bestiary">
         <span class="icon">🐉</span><span>Бестіарій</span>
@@ -1024,6 +1044,7 @@
     <div class="view active" id="view-chat">
       <div class="main-header">
         <h2>💬 Чат з Майстром Підземель</h2>
+        <button class="btn" onclick="toggleRightPanel()" style="padding:4px 10px;font-size:12px;margin-right:8px">📋 Лист</button>
         <div class="api-status disconnected" id="api-status">
           <div class="dot"></div>
           <span id="api-status-text">API не налаштовано</span>
@@ -1172,7 +1193,7 @@
   <aside class="right-panel" id="right-panel">
     <div class="right-header">
       <h3 id="right-title">📋 Контекст</h3>
-      <button class="btn" onclick="toggleRightPanel()" style="padding:4px 8px;font-size:11px;">✕</button>
+      <span><button class="btn" onclick="document.querySelector('.app').classList.toggle('rp-wide')" title="Ширше / вужче" style="padding:4px 8px;font-size:11px;">⇔</button> <button class="btn" onclick="toggleRightPanel()" style="padding:4px 8px;font-size:11px;">✕</button></span>
     </div>
     <div class="right-content" id="right-content"></div>
   </aside>
@@ -2024,7 +2045,7 @@ async function buildSystemPrompt() {
 
   return dmInstruction + '\n\n' + APP_NOTE + (await toolNote()) + combatNote() + '\n\n' + prompt + '\n\n' + buildStateDump();
 }
-const APP_NOTE = "## Інтеграція із застосунком\nЗміни бази передавай прихованим блоком <dm_state> (формат нижче). Окрім combat, characters, inventory, у ньому можна передавати: quests, npcs, locations, spells, bestiary (масиви об'єктів; запис шукається за полем name й оновлюється, нові додаються; використовуй ті самі назви полів, що в даних бази нижче), chronicle (один об'єкт із полями session, date, summary, decisions, open, next — додається як запис Хроніки) і settings ({\"inGameDate\":\"...\",\"sessionNumber\":N}). Після блоку або перед ним у видимому тексті напиши один короткий рядок «Збережено: ...».";
+const APP_NOTE = "## Інтеграція із застосунком\nЗміни бази передавай прихованим блоком <dm_state> (формат нижче). Окрім combat, characters, inventory, у ньому можна передавати: quests, npcs, locations, spells, bestiary (масиви об'єктів; запис шукається за полем name й оновлюється, нові додаються; використовуй ті самі назви полів, що в даних бази нижче), chronicle (один об'єкт із полями session, date, summary, decisions, open, next — додається як запис Хроніки) і settings ({\"inGameDate\":\"...\",\"sessionNumber\":N}). Після блоку або перед ним у видимому тексті напиши один короткий рядок «Збережено: ...». Для персонажів можна передавати також slotUsed, featureUses ({\"Назва вміння\":використано}) і concentration (назва заклинання або порожньо). Гравець керує інвентарем, закляттями й вміннями у листі персонажа: перед відповіддю звіряйся з даними бази (інвентар, закляття, вміння) і не вигадуй предметів, яких там немає.";
 
 async function callAI() {
   if (!apiReady()) {
@@ -2107,9 +2128,6 @@ XP: ${c.xp || 0} | Гроші: ${c.money || '0 мідяків'}
 Нотатки: ${c.notes || '—'}`;
 }
 
-function formatCharacterCompact(c) {
-  return `${c.name} — ${c.race} ${c.classSubclass} ${c.level}р. | HP ${c.hpCurrent}/${c.hpMax} | КЗ ${c.ac} | СИЛ${c.str||10} СПР${c.dex||10} СТІ${c.con||10} ІНТ${c.int||10} МУД${c.wis||10} ХАР${c.cha||10}`;
-}
 
 function renderCharacters() {
   const list = document.getElementById('characters-list');
@@ -2121,7 +2139,7 @@ function renderCharacters() {
     const hpPct = c.hpMax ? (c.hpCurrent / c.hpMax * 100) : 100;
     const hpClass = hpPct > 60 ? 'healthy' : hpPct > 30 ? 'hurt' : '';
     return `
-      <div class="char-card" onclick="openCharSheet(${i})">
+      <div class="char-card" onclick="openPlaySheet(${i})">
         <div class="char-card-header">
           <div class="char-portrait">${c.portrait || '🧙'}</div>
           <div style="flex:1;">
@@ -2536,47 +2554,7 @@ function renderInventory() {
     `).join('')}</tbody></table>`;
 }
 
-function openItemModal(idx = null) {
-  const it = idx !== null ? db.inventory[idx] : { owner:'', name:'', quantity:1, weight:0, magic:false, attuned:false, state:'', notes:'' };
-  const body = `
-    <div class="form-row">
-      <div class="form-group"><label>Власник</label><input id="it-owner" value="${it.owner || ''}"></div>
-      <div class="form-group"><label>Назва</label><input id="it-name" value="${it.name}"></div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>Кількість</label><input id="it-qty" type="number" value="${it.quantity || 1}"></div>
-      <div class="form-group"><label>Вага (фунти)</label><input id="it-weight" type="number" step="0.1" value="${it.weight || 0}"></div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label><input type="checkbox" id="it-magic" ${it.magic?'checked':''}> Магічний</label></div>
-      <div class="form-group"><label><input type="checkbox" id="it-attuned" ${it.attuned?'checked':''}> Налаштований</label></div>
-    </div>
-    <div class="form-group"><label>Стан / заряди</label><input id="it-state" value="${it.state || ''}"></div>
-    <div class="form-group"><label>Примітки</label><textarea id="it-notes">${it.notes || ''}</textarea></div>
-  `;
-  openModal(idx !== null ? 'Редагувати предмет' : 'Новий предмет', body,
-    `<button class="btn" onclick="closeModal()">Скасувати</button>
-     <button class="btn primary" onclick="saveItem(${idx})">${idx !== null ? 'Зберегти' : 'Додати'}</button>`);
-}
 
-function saveItem(idx) {
-  const data = {
-    owner: document.getElementById('it-owner').value,
-    name: document.getElementById('it-name').value,
-    quantity: parseInt(document.getElementById('it-qty').value) || 1,
-    weight: parseFloat(document.getElementById('it-weight').value) || 0,
-    magic: document.getElementById('it-magic').checked,
-    attuned: document.getElementById('it-attuned').checked,
-    state: document.getElementById('it-state').value,
-    notes: document.getElementById('it-notes').value
-  };
-  if (!data.name) { toast('Вкажіть назву предмета', 'error'); return; }
-  if (idx !== null) db.inventory[idx] = data;
-  else db.inventory.push(data);
-  saveDB();
-  closeModal();
-  renderInventory();
-}
 
 function deleteItem(idx) {
   if (!confirm(`Видалити "${db.inventory[idx].name}"?`)) return;
@@ -2607,47 +2585,7 @@ function renderSpells() {
     `).join('')}</tbody></table>`;
 }
 
-function openSpellModal(idx = null) {
-  const s = idx !== null ? db.spells[idx] : { owner:'', name:'', level:0, school:'', prepared:'так', concentration:false, notes:'' };
-  const body = `
-    <div class="form-row">
-      <div class="form-group"><label>Власник</label><input id="s-owner" value="${s.owner || ''}"></div>
-      <div class="form-group"><label>Назва</label><input id="s-name" value="${s.name}"></div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>Рівень (0=заговор)</label><input id="s-level" type="number" min="0" max="9" value="${s.level}"></div>
-      <div class="form-group"><label>Школа</label><input id="s-school" value="${s.school || ''}" placeholder="втілення, преобразування..."></div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label>Підготовлене</label>
-        <select id="s-prep"><option ${s.prepared==='так'?'selected':''}>так</option><option ${s.prepared==='ні'?'selected':''}>ні</option></select>
-      </div>
-      <div class="form-group"><label><input type="checkbox" id="s-conc" ${s.concentration?'checked':''}> Концентрація</label></div>
-    </div>
-    <div class="form-group"><label>Примітки</label><textarea id="s-notes">${s.notes || ''}</textarea></div>
-  `;
-  openModal(idx !== null ? 'Редагувати заклинання' : 'Нове заклинання', body,
-    `<button class="btn" onclick="closeModal()">Скасувати</button>
-     <button class="btn primary" onclick="saveSpell(${idx})">${idx !== null ? 'Зберегти' : 'Додати'}</button>`);
-}
 
-function saveSpell(idx) {
-  const data = {
-    owner: document.getElementById('s-owner').value,
-    name: document.getElementById('s-name').value,
-    level: parseInt(document.getElementById('s-level').value) || 0,
-    school: document.getElementById('s-school').value,
-    prepared: document.getElementById('s-prep').value,
-    concentration: document.getElementById('s-conc').checked,
-    notes: document.getElementById('s-notes').value
-  };
-  if (!data.name) { toast('Вкажіть назву заклинання', 'error'); return; }
-  if (idx !== null) db.spells[idx] = data;
-  else db.spells.push(data);
-  saveDB();
-  closeModal();
-  renderSpells();
-}
 
 function deleteSpell(idx) {
   if (!confirm(`Видалити "${db.spells[idx].name}"?`)) return;
@@ -3097,7 +3035,7 @@ function updateRightPanel() {
       if (!activeChar) {
         content.innerHTML = `<div class="empty-state"><div class="icon">🧙</div><p style="font-size:12px;">Створіть персонажа, щоб бачити його лист тут</p></div>`;
       } else {
-        content.innerHTML = renderCharCard(activeChar);
+        content.innerHTML = charPanelHTML();
       }
       break;
     case 'characters':
@@ -3191,10 +3129,6 @@ function formatCombatStatusMini() {
   `;
 }
 
-function toggleRightPanel() {
-  const panel = document.getElementById('right-panel');
-  panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
-}
 
 /* ==================== REFRESH ==================== */
 async function refreshAll() {
@@ -3257,6 +3191,7 @@ const csF=(l,h)=>`<div><label class="l">${l}</label>${h}</div>`;
 function csDefault(){return{name:'',player:'',race:'',classSubclass:'',level:1,background:'',alignment:'',xp:0,str:10,dex:10,con:10,int:10,wis:10,cha:10,hpCurrent:10,hpMax:10,hpTemp:0,ac:10,speed:30,initb:0,hitDice:'',inspiration:0,dsS:0,dsF:0,saveProf:[],skillProf:{},attacks:[],spellAbility:'',slotMax:{},slotUsed:{},spellLv:{},features:'',proficiencies:'',languages:'',equipment:'',coins:{},conditions:'',personality:'',ideals:'',bonds:'',flaws:'',appearance:'',backstory:'',age:'',height:'',weight:'',notes:'',skills:'',portrait:'🧙'};}
 
 function openCharSheet(idx=null,pre=null){
+  pendingImport=pre||null;
   const c={...csDefault(),...(idx!==null?db.characters[idx]:(pre||{}))};
   const sk=c.skillProf||{}, co=c.coins||{};
   const ab=ABIL.map(([k,n])=>`<div class="cs-ab"><b>${n}</b>${csI(k,c[k]||10,'number')}<span id="cs-m-${k}" class="cs-mod" onclick="csRoll('Перевірка ${n}',csMod(csn('${k}',10)))" title="Кинути перевірку"></span><label><input type="checkbox" id="cs-sp-${k}" ${(c.saveProf||[]).includes(k)?'checked':''} onchange="csCalc()"> Рятівний <span id="cs-sm-${k}" class="cs-mod" onclick="csRollSv('${k}','${n}')"></span></label></div>`).join('');
@@ -3279,12 +3214,11 @@ function openCharSheet(idx=null,pre=null){
   <div class="cs-pane" id="cs-p1">
     <div class="cs-box"><h5>Атаки</h5><div class="cs-atk" style="font-size:10px;color:var(--text-dim)"><span>Назва</span><span>Бонус</span><span>Шкода / тип</span><span>Примітки</span><span></span></div>${atk}</div>
     <div class="cs-box"><h5>Чаклунство</h5><div class="cs-g2">${csF('Характеристика',`<select id="cs-spellAbility" onchange="csCalc()"><option value="">—</option>${ABIL.map(([k,n])=>`<option value="${k}" ${c.spellAbility===k?'selected':''}>${n}</option>`).join('')}</select>`)}${csF('СР рятунку',`<div class="cs-big" id="cs-dc"></div>`)}${csF('Бонус атаки заклять',`<div class="cs-big" id="cs-sab"></div>`)}</div><div class="cs-g2" style="grid-template-columns:repeat(auto-fit,minmax(70px,1fr))">${slots}</div></div>
-    <div class="cs-box"><h5>Підготовлені / відомі закляття</h5>${spl}</div>
+    <div class="cs-box"><h5>Закляття, вміння, інвентар</h5><div style="font-size:12px;color:var(--text-dim);line-height:1.6">Керуються у листі персонажа (права панель чату або «Персонажі» → картка): вкладки «Інвентар», «Закляття», «Вміння».</div></div>
   </div>
   <div class="cs-pane" id="cs-p2">
-    <div class="cs-box"><h5>Вміння та риси</h5>${csT('features',c.features,8)}</div>
     <div class="cs-box"><h5>Майстерність (зброя, обладунки, інструменти) та мови</h5>${csT('proficiencies',c.proficiencies,3)}${csT('languages',c.languages,2)}</div>
-    <div class="cs-box"><h5>Спорядження</h5>${csT('equipment',c.equipment,6)}<div class="cs-g2" style="margin-top:8px">${['cp','sp','ep','gp','pp'].map(k=>csF(k.toUpperCase(),csI('co'+k,co[k]||0,'number'))).join('')}</div></div>
+    <div class="cs-box"><h5>Монети</h5><div class="cs-g2">${['cp','sp','ep','gp','pp'].map(k=>csF(k.toUpperCase(),csI('co'+k,co[k]||0,'number'))).join('')}</div></div>
     <div class="cs-box"><h5>Навички (вільний текст)</h5>${csT('skills',c.skills,2)}</div>
   </div>
   <div class="cs-pane" id="cs-p3">
@@ -3331,13 +3265,20 @@ function saveSheet(idx){
   for(let l=0;l<=9;l++)d.spellLv[l]=csv('sl'+l);
   d.coins={};['cp','sp','ep','gp','pp'].forEach(k=>d.coins[k]=csn('co'+k));
   d.money=['pp','gp','ep','sp','cp'].filter(k=>d.coins[k]).map(k=>d.coins[k]+' '+k).join(', ')||'0 gp';
-  const n={...old,...d};
-  if(idx!==null)db.characters[idx]=n;else db.characters.push(n);
+  const n={...old,...d,features:old.features??'',equipment:old.equipment??'',spellLv:old.spellLv||{}};
+  if(idx===null){
+    const P=pendingImport||{};n._mig=true;
+    n.featureList=(P.featureList||[]).map(f=>({name:f.name||'',source:f.source||'',desc:f.desc||'',max:+f.max||0,used:0,rest:f.rest||''}));
+    (P.spells||[]).forEach(x=>db.spells.push({owner:d.name,name:x.name,level:+x.level||0,school:x.school||'',prepared:x.prepared||'так',concentration:!!x.concentration,ritual:!!x.ritual,castTime:x.castTime||'',range:x.range||'',duration:x.duration||'',components:x.components||'',notes:x.notes||''}));
+    (P.inventory||[]).forEach(x=>db.inventory.push({owner:d.name,name:x.name,quantity:+x.quantity||1,weight:+x.weight||0,type:x.type||'',equipped:!!x.equipped,magic:!!x.magic,attuned:false,state:'',notes:x.notes||''}));
+    pendingImport=null;
+  }
+  if(idx!==null)db.characters[idx]=n;else{db.characters.push(n);pnl.idx=db.characters.length-1;}
   saveDB();closeModal();renderCharacters();updateBadges();updateRightPanel();toast('✓ Персонажа збережено','success');
 }
 
 /* ---- AI: створення персонажа за концептом ---- */
-async function aiRaw(messages,max=3500){
+async function aiRaw(messages,max=6000){
   const s=db.settings;
   const res=await fetch(s.apiEndpoint,{method:'POST',headers:apiHeaders(),body:JSON.stringify({model:s.apiModel,messages,temperature:0.8,max_tokens:max})});
   if(!res.ok)throw new Error(`API ${res.status}: ${(await res.text()).slice(0,150)}`);
@@ -3358,7 +3299,7 @@ async function aiGenerateCharacter(){
   const lvl=parseInt(document.getElementById('ai-lvl').value)||1,pref=document.getElementById('ai-pref').value;
   const btn=document.getElementById('ai-go');btn.disabled=true;btn.textContent='⏳ ШІ думає...';
   const sys=`Ти допомагаєш створити персонажа D&D 5e за концептом гравця. Відповідай ЛИШЕ одним валідним JSON-об'єктом, без пояснень і без markdown. Мова текстів: українська. Метод характеристик: ${db.settings.charMethod}. Рівень: ${lvl}. Лише офіційні правила (PHB, XGtE, TCoE). Усі числа мають бути правильно пораховані за правилами (КЗ, HP, бонуси атак, слоти).
-Поля: name, race, classSubclass, level, background, alignment, str, dex, con, int, wis, cha (фінальні, з расовими бонусами), hpMax, ac, speed, hitDice (напр. "3d8"), saveProf (масив з "str","dex","con","int","wis","cha"), skillProf (об'єкт {назва:1 або 2}; назви СТРОГО з переліку: ${SKILLS.map(s=>s[0]).join(', ')}), attacks (масив {name,bonus,dmg,notes}, до 5), spellAbility ("int"|"wis"|"cha" або ""), slotMax (об'єкт {"1":n,...}), spellLv (об'єкт {"0":"список замовлянь","1":"список заклять",...}), features (риси класу/раси/передісторії з коротким описом), proficiencies, languages, equipment, coins (об'єкт {cp,sp,ep,gp,pp}), personality, ideals, bonds, flaws, appearance, backstory (2-4 речення), age, height, weight, portrait (один емодзі).`;
+Поля: name, race, classSubclass, level, background, alignment, str, dex, con, int, wis, cha (фінальні, з расовими бонусами), hpMax, ac, speed, hitDice (напр. "3d8"), saveProf (масив з "str","dex","con","int","wis","cha"), skillProf (об'єкт {назва:1 або 2}; назви СТРОГО з переліку: ${SKILLS.map(s=>s[0]).join(', ')}), attacks (масив {name,bonus,dmg,notes}, до 5), spellAbility ("int"|"wis"|"cha" або ""), slotMax (об'єкт {"1":n,...}), featureList (масив {name, source ("Клас"|"Раса"|"Передісторія"|"Риса"), desc (опис за правилами: короткі абзаци, списки через "- "), max (кількість використань, 0 якщо необмежено), rest ("short"|"long"|"")}), spells (масив {name, level, school, castTime, range, duration, components, concentration, ritual, prepared ("так"|"ні"), notes (ефект)}; лише реальні заклинання за правилами), inventory (масив {name, quantity, weight, type ("зброя"|"обладунок"|"щит"|"зілля"|"інструмент"|"спорядження"|"інше"), equipped, magic, notes}), proficiencies, languages, coins (об'єкт {cp,sp,ep,gp,pp}), personality, ideals, bonds, flaws, appearance, backstory (2-4 речення), age, height, weight, portrait (один емодзі).`;
   try{
     const raw=await aiRaw([{role:'system',content:sys},{role:'user',content:`Концепт: ${concept}${pref?`\nПобажання: ${pref}`:''}`}]);
     const a=raw.indexOf('{'),b=raw.lastIndexOf('}');
@@ -3379,8 +3320,9 @@ function applyState(s){
   if(s.combat)applyCombat(s.combat);
   (s.characters||[]).forEach(p=>{
     const c=db.characters.find(x=>x.name.toLowerCase()===String(p.name).toLowerCase());if(!c)return;
-    ['hpCurrent','hpTemp','xp','money','conditions','inspiration'].forEach(k=>{if(p[k]!==undefined)c[k]=p[k];});
+    ['hpCurrent','hpTemp','xp','money','conditions','inspiration','concentration'].forEach(k=>{if(p[k]!==undefined)c[k]=p[k];});
     if(p.slotUsed)c.slotUsed={...(c.slotUsed||{}),...p.slotUsed};
+    if(p.featureUses&&c.featureList)Object.entries(p.featureUses).forEach(([n,u])=>{const f=c.featureList.find(x=>x.name.toLowerCase()===n.toLowerCase());if(f)f.used=+u||0;});
     const cp=db.combat.participants.find(x=>x.name===c.name);if(cp){if(p.hpCurrent!==undefined)cp.hpCurrent=p.hpCurrent;if(p.conditions!==undefined)cp.conditions=p.conditions;}
   });
   applyExtra(s);
@@ -3428,13 +3370,6 @@ function applyCombat(k){
 }
 
 /* ---- Розширені формати для ШІ і /лист ---- */
-function formatCharacterCompact(c){
-  const pb=csPB(c.level),sv=(c.saveProf||[]).map(k=>ABIL.find(a=>a[0]===k)?.[1]).join(', '),
-  sk=Object.entries(c.skillProf||{}).map(([n,v])=>n+(v==2?' (експ.)':'')).join(', '),
-  at=(c.attacks||[]).map(a=>`${a.name} ${a.bonus} ${a.dmg}`).join('; '),
-  sl=Object.entries(c.slotMax||{}).filter(([,v])=>v).map(([l,v])=>`${l}р:${v-((c.slotUsed||{})[l]||0)}/${v}`).join(' ');
-  return `${c.name} — ${c.race} ${c.classSubclass} ${c.level}р. | HP ${c.hpCurrent}/${c.hpMax}${c.hpTemp?` (+${c.hpTemp} тимч.)`:''} | КЗ ${c.ac} | Швидк. ${c.speed} | Ініц ${sg(c.initiative||0)} | БМ +${pb} | СИЛ${c.str||10} СПР${c.dex||10} СТІ${c.con||10} ІНТ${c.int||10} МУД${c.wis||10} ХАР${c.cha||10}`+(sv?` | РК: ${sv}`:'')+(sk?` | Навички: ${sk}`:'')+(at?` | Атаки: ${at}`:'')+(sl?` | Слоти: ${sl}`:'')+(c.conditions?` | Стани: ${c.conditions}`:'')+(c.features?` | Вміння: ${String(c.features).slice(0,400)}`:'')+(c.equipment?` | Спорядження: ${String(c.equipment).slice(0,250)}`:'');
-}
 function formatCharacterSheet(c){return `**${c.name}** (${c.alignment||'—'}, ${c.background||'—'})\n${formatCharacterCompact(c)}\nXP: ${c.xp||0} | Гроші: ${c.money||'—'}\nНотатки: ${c.notes||'—'}`;}
 
 /* ==================== CAMPAIGN FOLDER (.db) + DM INSTRUCTION ==================== */
@@ -3798,6 +3733,211 @@ async function extractState(reply){
   const raw=await aiRaw([{role:'system',content:sys},{role:'user',content:ctx}],1500);
   const a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a<0||b<a)return null;
   const j=JSON.parse(raw.slice(a,b+1));return Object.keys(j).length?j:null;
+}
+
+let pendingImport=null;
+/* ==================== ЛИСТ ПЕРСОНАЖА: ПАНЕЛЬ ІЗ ВКЛАДКАМИ (інвентар, закляття, вміння) ==================== */
+const pnl={idx:0,tab:'main'};let pnSubFrom=false;
+const pnc=()=>db.characters[pnl.idx]||db.characters[0];
+const pnOwn=(arr,c)=>arr.map((x,i)=>[x,i]).filter(([x])=>x.owner===c.name||(!x.owner&&db.characters.length===1));
+function pnFmt(s){
+  const e=csE(s||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'),b=/^\s*[-•*]\s+/;
+  return e.split(/\n{2,}/).map(p=>{const ls=p.split('\n');return ls.every(l=>b.test(l))?'<ul>'+ls.map(l=>'<li>'+l.replace(b,'')+'</li>').join('')+'</ul>':'<p>'+ls.map(l=>b.test(l)?'• '+l.replace(b,''):l).join('<br>')+'</p>';}).join('');
+}
+function pnSys(t){db.chatHistory.push({role:'system',name:'Система',content:t,time:Date.now()});saveDB();if(currentView==='chat')renderChat();}
+function pnLog(who,label,dice,total,eff){db.diceLog.push({time:Date.now(),who,what:label,dice,result:total,effect:eff||''});}
+function pRoll(label,mod){
+  const c=pnc(),r=Math.floor(Math.random()*20)+1,t=r+mod,eff=r===20?'Критичний успіх':r===1?'Критичний провал':'';
+  const txt=`🎲 ${c.name}: ${label}: d20(${r})${sg(mod)} = ${t}${r===20?' 🌟 крит!':r===1?' 💀 провал':''}`;
+  toast(txt,'info');pnLog(c.name,label,'d20'+sg(mod),t,eff);pnSys(txt);
+}
+function pnRollExpr(e){const m=String(e).match(/(\d*)d(\d+)\s*([+-]\s*\d+)?/i);if(!m)return null;const n=+m[1]||1,s=+m[2],b=parseInt((m[3]||'0').replace(/\s/g,''))||0,r=Array.from({length:n},()=>1+Math.floor(Math.random()*s));return{t:r.reduce((a,x)=>a+x,0)+b,txt:`${n}d${s}(${r.join('+')})${b?sg(b):''}`};}
+function pRollDmg(i){const c=pnc(),a=c.attacks[i],r=pnRollExpr(a.dmg);if(!r){toast('У полі шкоди немає кубиків (напр. 1d8+3)','error');return;}const t=`🎲 ${c.name}: шкода ${a.name}: ${r.txt} = ${r.t}`;toast(t,'info');pnLog(c.name,'Шкода '+a.name,r.txt,r.t);pnSys(t);}
+function pnSet(k,v){pnc()[k]=v;saveDB();refreshPanels();}
+function pnPip(k,v){pnSet(k,Math.max(0,Math.min(3,v)));}
+function pnPips(k,val,max){return Array.from({length:max},(_,i)=>`<span class="pn-pip ${i<val?'':'used'}" onclick="pnPip('${k}',${i<val?i:i+1})"></span>`).join('');}
+function pnSyncHp(c){const p=db.combat.participants.find(x=>x.name===c.name);if(p){p.hpCurrent=c.hpCurrent;}}
+function pnHp(sign){
+  const c=pnc(),v=Math.abs(parseInt(document.getElementById('pn-hp').value)||0);if(!v)return;const old=c.hpCurrent;
+  if(sign<0){let d=v;const tmp=Math.min(c.hpTemp||0,d);c.hpTemp=(c.hpTemp||0)-tmp;d-=tmp;c.hpCurrent=Math.max(0,c.hpCurrent-d);}
+  else c.hpCurrent=Math.min(c.hpMax,c.hpCurrent+v);
+  pnSyncHp(c);saveDB();pnSys(`${sign<0?'💥':'💚'} ${c.name} ${sign<0?'отримує '+v+' шкоди':'відновлює '+v+' HP'} (HP ${old} → ${c.hpCurrent}/${c.hpMax})`);refreshPanels();if(currentView==='combat')renderCombat();
+}
+function pnRest(type){
+  const c=pnc();
+  (c.featureList||[]).forEach(f=>{if(type==='long'||f.rest==='short')f.used=0;});
+  if(type==='long'){c.hpCurrent=c.hpMax;c.hpTemp=0;c.slotUsed={};c.concentration='';c.dsS=0;c.dsF=0;pnSyncHp(c);}
+  saveDB();pnSys(`${type==='long'?'🌙 '+c.name+' завершує довгий відпочинок: HP, слоти заклять і вміння відновлено.':'☀️ '+c.name+' завершує короткий відпочинок: вміння з коротким відновленням оновлено.'}`);refreshPanels();
+}
+function charPanelHTML(){
+  if(!db.characters.length)return '<div class="empty-state"><div class="icon">🧙</div><p style="font-size:12px">Створіть персонажа, щоб бачити його лист тут</p></div>';
+  const c=pnc();pnMigrate(c);
+  const sel=db.characters.length>1?`<div class="pn-sel"><select onchange="pnl.idx=+this.value;refreshPanels()">${db.characters.map((x,i)=>`<option value="${i}" ${x===c?'selected':''}>${csE(x.name)}</option>`).join('')}</select></div>`:'';
+  const T=[['main','⚔️','Основне'],['inv','🎒','Інвентар'],['spl','✨','Закляття'],['feat','⚡','Вміння'],['bio','📖','Біо']];
+  return sel+`<div class="pn-tabs">${T.map(([k,i,l])=>`<button class="${pnl.tab===k?'on':''}" onclick="pnl.tab='${k}';refreshPanels()">${i} ${l}</button>`).join('')}</div>`+({main:pnMain,inv:pnInv,spl:pnSpl,feat:pnFeat,bio:pnBio}[pnl.tab]||pnMain)(c);
+}
+function refreshPanels(){
+  const rc=document.getElementById('right-content');
+  if(currentView==='chat'&&rc){const s=rc.scrollTop;rc.innerHTML=charPanelHTML();rc.scrollTop=s;}
+  const ps=document.getElementById('play-sheet');if(ps){const p=ps.parentElement,s=p.scrollTop;ps.innerHTML=charPanelHTML();p.scrollTop=s;}
+}
+function openPlaySheet(i){
+  pnl.idx=i;openModal('📜 '+csE(db.characters[i].name),'<div id="play-sheet"></div>','<button class="btn" onclick="closeModal();updateRightPanel()">Закрити</button>');
+  document.getElementById('modal').classList.add('wide');refreshPanels();
+}
+function pnSub(){pnSubFrom=!!document.getElementById('play-sheet');}
+function subClose(){closeModal();if(pnSubFrom){pnSubFrom=false;openPlaySheet(pnl.idx);}else refreshPanels();}
+function toggleRightPanel(){const a=document.querySelector('.app'),p=document.getElementById('right-panel');if(innerWidth<=1200)p.classList.toggle('open');else a.classList.toggle('rp-off');}
+function pnMigrate(c){
+  if(c._mig)return;c._mig=true;
+  if(!Array.isArray(c.featureList)){c.featureList=[];let cur=null;
+    String(c.features||'').split('\n').forEach(l=>{const m=l.match(/^\s*(?:[-•*]\s*)?(?:\*\*)?([^:—–\n]{2,60}?)(?:\*\*)?\s*[:—–]\s+(.+)$/);
+      if(m){cur={name:m[1].trim(),source:'',desc:m[2].trim(),max:0,used:0,rest:''};c.featureList.push(cur);}
+      else if(l.trim()){if(cur)cur.desc+='\n'+l.trim();else{cur={name:l.trim().slice(0,60),source:'',desc:'',max:0,used:0,rest:''};c.featureList.push(cur);}}});}
+  Object.entries(c.spellLv||{}).forEach(([lv,t])=>String(t||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean).forEach(n=>{if(!db.spells.some(s=>s.owner===c.name&&s.name.toLowerCase()===n.toLowerCase()))db.spells.push({owner:c.name,name:n,level:+lv,school:'',prepared:'так',concentration:false,notes:''});}));
+  String(c.equipment||'').split(/\n|;|,(?![^(]*\))/).map(x=>x.trim().replace(/^[-•*]\s*/,'')).filter(Boolean).forEach(n=>{if(!db.inventory.some(i=>i.owner===c.name&&i.name.toLowerCase()===n.toLowerCase()))db.inventory.push({owner:c.name,name:n,quantity:1,weight:0,type:'',equipped:false,magic:false,attuned:false,state:'',notes:''});});
+  saveDB();
+}
+/* ---- Основне ---- */
+function pnMain(c){
+  const pb=csPB(c.level),m=k=>csMod(c[k]||10),pct=Math.max(0,Math.min(100,Math.round(100*c.hpCurrent/(c.hpMax||1)))),sk=c.skillProf||{},sv=c.saveProf||[],ci=db.characters.indexOf(c);
+  const rows=[...ABIL.map(([k,n])=>[(sv.includes(k)?'● ':'○ ')+'Рятівний '+n,m(k)+(sv.includes(k)?pb:0),'Рятівний кидок '+n]),...SKILLS.map(([n,a])=>[((sk[n]==2)?'◆ ':sk[n]?'● ':'○ ')+n,csMod(c[a]||10)+pb*(sk[n]||0),n])];
+  return `<div class="pn-sec"><div class="pn-row"><span style="font-size:30px">${csE(c.portrait||'🧙')}</span><div><div style="font-family:'MedievalSharp',serif;color:var(--gold-bright);font-size:16px">${csE(c.name)}</div><div style="font-size:11px;color:var(--text-dim)">${csE(c.race)} ${csE(c.classSubclass)} · рівень ${c.level} · XP ${c.xp||0}</div></div><button class="pn-btn" style="margin-left:auto" onclick="openCharSheet(${ci})" title="Редагувати лист">✏️</button></div></div>
+  <div class="pn-sec"><div class="pn-row sp"><b>❤️ ${c.hpCurrent}/${c.hpMax}${c.hpTemp?` <span style="color:var(--gold)">(+${c.hpTemp})</span>`:''}</b><span class="pn-row" style="flex-wrap:nowrap"><input id="pn-hp" class="pn-input" type="number" min="1" value="1" style="width:56px"><button class="pn-btn" onclick="pnHp(-1)" title="Шкода">💥</button><button class="pn-btn" onclick="pnHp(1)" title="Лікування">💚</button></span></div><div class="pn-hp"><b style="width:${pct}%;background:${cbCol(pct)}"></b></div>
+  <div class="pn-stats"><div><b>${c.ac}</b>КЗ</div><div><b>${sg(c.initiative||0)}</b>Ініц.</div><div><b>${c.speed}</b>Швидк.</div><div><b>${sg(pb)}</b>БМ</div></div></div>
+  <div class="pn-sec"><h5>Характеристики · клік кидає перевірку</h5><div class="pn-ab">${ABIL.map(([k,n])=>`<div onclick="pRoll('Перевірка ${n}',${m(k)})"><b>${n}</b><i>${sg(m(k))}</i><span>${c[k]||10}</span></div>`).join('')}</div></div>
+  <div class="pn-sec"><h5>Стан</h5><input class="pn-input" value="${csE(c.conditions||'')}" placeholder="Стани (напр. Отруєний)" onchange="pnSet('conditions',this.value)">
+  <div class="pn-row sp" style="margin-top:8px"><span>Смерть: ✔ ${pnPips('dsS',c.dsS||0,3)} ✖ ${pnPips('dsF',c.dsF||0,3)}</span><button class="pn-btn" onclick="pnSet('inspiration',${c.inspiration?0:1})">${c.inspiration?'🌟 Натхнення':'☆ Натхнення'}</button></div>
+  <div style="font-size:11px;color:var(--text-dim);margin-top:6px">Пасивна уважність: ${10+m('wis')+pb*(sk['Сприйняття']||0)}${c.concentration?` · 🎯 Концентрація: ${csE(c.concentration)}`:''}</div></div>
+  ${(c.attacks||[]).length?`<div class="pn-sec"><h5>Атаки</h5>${c.attacks.map((a,i)=>`<div class="pn-row sp pn-item"><span><b>${csE(a.name)}</b><div style="color:var(--text-dim)">${csE(a.dmg||'')} ${csE(a.notes||'')}</div></span><span class="pn-row" style="flex-wrap:nowrap"><button class="pn-btn" onclick="pRoll('Атака: ${csE(a.name).replace(/'/g,'')}',${parseInt(a.bonus)||0})">🎲 ${csE(String(a.bonus||'+0'))}</button><button class="pn-btn" onclick="pRollDmg(${i})">💥</button></span></div>`).join('')}</div>`:''}
+  <div class="pn-sec"><details class="pn-d"><summary>Рятівні кидки та навички</summary><div class="pn-sk" style="margin-top:6px">${rows.map(([l,v,lab])=>`<div onclick="pRoll('${lab.replace(/'/g,'')}',${v})"><span>${l}</span><b>${sg(v)}</b></div>`).join('')}</div></details></div>
+  <div class="pn-sec"><div class="pn-row"><button class="pn-btn" onclick="pnRest('short')">☀️ Короткий відпочинок</button><button class="pn-btn" onclick="pnRest('long')">🌙 Довгий відпочинок</button></div></div>`;
+}
+/* ---- Інвентар ---- */
+function pnInv(c){
+  const L=pnOwn(db.inventory,c),w=L.reduce((a,[x])=>a+(+x.weight||0)*(+x.quantity||1),0),cap=(c.str||10)*15,att=L.filter(([x])=>x.attuned).length,co=c.coins||{};
+  const rows=L.map(([x,i])=>`<div class="pn-item"><div class="pn-row sp"><label class="pn-row" style="cursor:pointer;flex:1"><input type="checkbox" ${x.equipped?'checked':''} onchange="pnItem(${i},'equipped',this.checked)" title="Екіпіровано"><b>${csE(x.name)}</b>${x.type?`<span class="pn-tag">${csE(x.type)}</span>`:''}${x.magic?'<span class="pn-tag">✨ магічний</span>':''}${x.attuned?'<span class="pn-tag">🔗</span>':''}</label><span class="pn-row" style="flex-wrap:nowrap"><button class="pn-btn" onclick="pnQty(${i},-1)">−</button><b style="min-width:22px;text-align:center">${x.quantity||1}</b><button class="pn-btn" onclick="pnQty(${i},1)">+</button></span></div>
+  ${(x.weight||x.state)?`<div style="color:var(--text-dim);margin:2px 0 0 22px">${x.weight?x.weight+' фнт':''}${x.weight&&x.state?' · ':''}${csE(x.state||'')}</div>`:''}${x.notes?`<details class="pn-d" style="margin-left:22px"><summary>Опис</summary><div class="pn-desc">${pnFmt(x.notes)}</div></details>`:''}
+  <div class="pn-row" style="margin:4px 0 0 22px"><button class="pn-btn" onclick="pnUseItem(${i})">▶ Використати</button><button class="pn-btn" onclick="openItemModal(${i})">✏️</button><button class="pn-btn" onclick="pnDelItem(${i})">✕</button></div></div>`).join('');
+  return `<div class="pn-sec"><div class="pn-row sp"><span>⚖️ ${w.toFixed(1)} / ${cap} фнт</span><span>🔗 налаштовано ${att}/3</span></div><div class="pn-hp"><b style="width:${Math.min(100,w/cap*100)}%;background:${w>cap?'#d9534f':'var(--gold)'}"></b></div></div>
+  <div class="pn-sec"><h5>Монети</h5><div class="pn-row" style="flex-wrap:nowrap">${['pp','gp','ep','sp','cp'].map(k=>`<label style="font-size:10px;color:var(--text-dim);flex:1">${k.toUpperCase()}<input class="pn-input" type="number" value="${co[k]||0}" onchange="pnCoin('${k}',this.value)"></label>`).join('')}</div></div>
+  <div class="pn-sec"><div class="pn-row sp"><h5 style="margin:0">Предмети (${L.length})</h5><button class="pn-btn pri" onclick="openItemModal(null)">+ Додати</button></div>${rows||'<div style="color:var(--text-dim);padding:8px 0">Порожньо</div>'}</div>`;
+}
+function pnCoin(k,v){const c=pnc();c.coins={...(c.coins||{}),[k]:parseInt(v)||0};c.money=['pp','gp','ep','sp','cp'].filter(x=>c.coins[x]).map(x=>c.coins[x]+' '+x).join(', ')||'0 gp';saveDB();}
+function pnItem(i,k,v){db.inventory[i][k]=v;saveDB();refreshPanels();}
+function pnQty(i,d){const x=db.inventory[i],q=(x.quantity||1)+d;if(q<=0){if(!confirm(`Видалити "${x.name}"?`))return;db.inventory.splice(i,1);}else x.quantity=q;saveDB();refreshPanels();}
+function pnDelItem(i){if(!confirm(`Видалити "${db.inventory[i].name}"?`))return;db.inventory.splice(i,1);saveDB();refreshPanels();}
+function pnUseItem(i){
+  const c=pnc(),x=db.inventory[i],cons=/зілл|свиток|витрат|їжа|стріл|болт|consum|potion|scroll/i.test((x.type||'')+' '+x.name);
+  let t=`🎒 ${c.name} використовує «${x.name}»`;
+  if(cons){x.quantity=(x.quantity||1)-1;t+=` (лишилось ${Math.max(0,x.quantity)})`;if(x.quantity<=0)db.inventory.splice(i,1);}
+  pnSys(t);refreshPanels();
+}
+function openItemModal(idx=null){
+  const c=pnc(),it=idx!==null?db.inventory[idx]:{owner:c?.name||'',name:'',quantity:1,weight:0,type:'',equipped:false,magic:false,attuned:false,state:'',notes:''},ty=['','зброя','обладунок','щит','зілля','свиток','інструмент','спорядження','скарб','інше'];pnSub();
+  openModal(idx!==null?'Редагувати предмет':'Новий предмет',`
+   <div class="form-row"><div class="form-group"><label>Назва</label><input id="it-name" value="${csE(it.name)}"></div><div class="form-group"><label>Власник</label><select id="it-owner">${db.characters.map(x=>`<option ${x.name===it.owner?'selected':''}>${csE(x.name)}</option>`).join('')}<option value="" ${it.owner?'':'selected'}>—</option></select></div></div>
+   <div class="form-row"><div class="form-group"><label>Тип</label><select id="it-type">${ty.map(t=>`<option ${t===(it.type||'')?'selected':''}>${t}</option>`).join('')}</select></div><div class="form-group"><label>Кількість</label><input id="it-qty" type="number" value="${it.quantity||1}"></div><div class="form-group"><label>Вага (фнт)</label><input id="it-weight" type="number" step="0.1" value="${it.weight||0}"></div></div>
+   <div class="form-row"><label><input type="checkbox" id="it-equipped" ${it.equipped?'checked':''}> Екіпіровано</label><label><input type="checkbox" id="it-magic" ${it.magic?'checked':''}> Магічний</label><label><input type="checkbox" id="it-attuned" ${it.attuned?'checked':''}> Налаштований</label></div>
+   <div class="form-group"><label>Стан / заряди</label><input id="it-state" value="${csE(it.state||'')}"></div>
+   <div class="form-group"><label>Опис і властивості (рядки з «- » стануть списком)</label><textarea id="it-notes" rows="4">${csE(it.notes||'')}</textarea></div>`,
+   `<button class="btn" onclick="subClose()">Скасувати</button><button class="btn primary" onclick="saveItem(${idx})">${idx!==null?'Зберегти':'Додати'}</button>`);
+}
+function saveItem(idx){
+  const g=id=>document.getElementById(id),d={owner:g('it-owner').value,name:g('it-name').value.trim(),type:g('it-type').value,quantity:parseInt(g('it-qty').value)||1,weight:parseFloat(g('it-weight').value)||0,equipped:g('it-equipped').checked,magic:g('it-magic').checked,attuned:g('it-attuned').checked,state:g('it-state').value,notes:g('it-notes').value};
+  if(!d.name){toast('Вкажіть назву предмета','error');return;}
+  if(idx!==null)db.inventory[idx]={...db.inventory[idx],...d};else db.inventory.push(d);
+  saveDB();subClose();
+}
+/* ---- Закляття ---- */
+function pnSpl(c){
+  const L=pnOwn(db.spells,c),sa=c.spellAbility,pb=csPB(c.level),sm=sa?csMod(c[sa]||10):0,mx=c.slotMax||{},us=c.slotUsed||{};
+  const slots=[1,2,3,4,5,6,7,8,9].filter(l=>mx[l]>0).map(l=>{const u=Math.min(mx[l],us[l]||0);return `<div class="pn-row sp" style="padding:2px 0"><span>Рівень ${l}</span><span>${Array.from({length:mx[l]},(_,k)=>k<mx[l]-u?`<span class="pn-pip" onclick="pnSlot(${l},1)"></span>`:`<span class="pn-pip used" onclick="pnSlot(${l},-1)"></span>`).join('')}</span></div>`;}).join('');
+  const groups=[0,1,2,3,4,5,6,7,8,9].map(lv=>{const g=L.filter(([s])=>(+s.level||0)===lv);if(!g.length)return '';
+    return `<details class="pn-d" open><summary>${lv?'Рівень '+lv:'Заговори'} (${g.length})</summary>${g.map(([s,i])=>{const meta=[s.castTime,s.range,s.components,s.duration].filter(Boolean).map(csE).join(' · ');
+      return `<div class="pn-item"><div class="pn-row sp"><span class="pn-row" style="flex:1"><span style="cursor:pointer" onclick="pnSpellPrep(${i})" title="Підготовлене">${s.prepared==='ні'?'☆':'⭐'}</span><b>${csE(s.name)}</b>${s.school?`<span class="pn-tag">${csE(s.school)}</span>`:''}${s.concentration?'<span class="pn-tag">🎯 конц.</span>':''}${s.ritual?'<span class="pn-tag">ритуал</span>':''}</span><button class="pn-btn pri" onclick="pnCast(${i})">Кастувати</button></div>
+      <details class="pn-d"><summary>Опис</summary><div class="pn-desc">${meta?`<div style="color:var(--text-dim)">${meta}</div>`:''}${pnFmt(s.notes||'Опису немає')}</div><div class="pn-row" style="margin-top:4px"><button class="pn-btn" onclick="openSpellModal(${i})">✏️</button><button class="pn-btn" onclick="pnDelSpell(${i})">✕</button></div></details></div>`;}).join('')}</details>`;}).join('');
+  return `<div class="pn-sec"><div class="pn-row sp"><span>${sa?`СР рятунку <b>${8+pb+sm}</b> · атака <b>${sg(pb+sm)}</b>`:'Характеристику не вказано'}</span><button class="pn-btn" onclick="pnRest('long')" title="Відновлює слоти">🌙 Відпочинок</button></div>${c.concentration?`<div class="pn-row sp" style="margin-top:6px"><span>🎯 Концентрація: <b>${csE(c.concentration)}</b></span><button class="pn-btn" onclick="pnSet('concentration','')">Завершити</button></div>`:''}</div>
+  ${slots?`<div class="pn-sec"><h5>Слоти заклять · клік витрачає/відновлює</h5>${slots}</div>`:''}
+  <div class="pn-sec"><div class="pn-row sp"><h5 style="margin:0">Закляття (${L.length})</h5><button class="pn-btn pri" onclick="openSpellModal(null)">+ Додати</button></div>${groups||'<div style="color:var(--text-dim);padding:8px 0">Немає заклинань</div>'}</div>`;
+}
+function pnSlot(l,d){const c=pnc();c.slotUsed={...(c.slotUsed||{})};c.slotUsed[l]=Math.max(0,Math.min((c.slotMax||{})[l]||0,(c.slotUsed[l]||0)+d));saveDB();refreshPanels();}
+function pnSpellPrep(i){const s=db.spells[i];s.prepared=s.prepared==='ні'?'так':'ні';saveDB();refreshPanels();}
+function pnDelSpell(i){if(!confirm(`Видалити "${db.spells[i].name}"?`))return;db.spells.splice(i,1);saveDB();refreshPanels();}
+function pnCast(i){
+  const c=pnc(),s=db.spells[i],lv=+s.level||0;
+  if(!lv){castAt(i,0);return;}
+  const av=[1,2,3,4,5,6,7,8,9].filter(l=>l>=lv&&((c.slotMax||{})[l]||0)-((c.slotUsed||{})[l]||0)>0);
+  if(!av.length){toast('Немає вільних слотів потрібного рівня','error');return;}
+  if(av.length===1){castAt(i,av[0]);return;}
+  pnSub();openModal('✨ '+csE(s.name),`<p style="font-size:13px">Який слот витратити?</p><div class="pn-row">${av.map(l=>`<button class="btn ${l===lv?'primary':''}" onclick="castAt(${i},${l})">Рівень ${l}${l>lv?' (посилене)':''}</button>`).join('')}</div>`,'<button class="btn" onclick="subClose()">Скасувати</button>');
+}
+function castAt(i,l){
+  const c=pnc(),s=db.spells[i];let t=`✨ ${c.name} кастує «${s.name}»`;
+  if(l){c.slotUsed={...(c.slotUsed||{})};c.slotUsed[l]=(c.slotUsed[l]||0)+1;t+=` (слот ${l} рів.${l>(+s.level||0)?', посилене':''}; лишилось ${c.slotMax[l]-c.slotUsed[l]})`;}else t+=' (заговір)';
+  if(s.concentration){if(c.concentration&&c.concentration!==s.name)t+=`. Концентрація на «${c.concentration}» завершується`;c.concentration=s.name;t+='. Потрібна концентрація';}
+  saveDB();if(document.getElementById('modal-overlay').classList.contains('active')&&!document.getElementById('play-sheet'))subClose();else if(pnSubFrom)subClose();
+  pnSys(t);refreshPanels();
+}
+function openSpellModal(idx=null){
+  const c=pnc(),s=idx!==null?db.spells[idx]:{owner:c?.name||'',name:'',level:0,school:'',prepared:'так',concentration:false,ritual:false,castTime:'',range:'',duration:'',components:'',notes:''};pnSub();
+  openModal(idx!==null?'Редагувати заклинання':'Нове заклинання',`
+   <div class="form-row"><div class="form-group"><label>Назва</label><input id="s-name" value="${csE(s.name)}"></div><div class="form-group"><label>Власник</label><select id="s-owner">${db.characters.map(x=>`<option ${x.name===s.owner?'selected':''}>${csE(x.name)}</option>`).join('')}<option value="" ${s.owner?'':'selected'}>—</option></select></div></div>
+   <div class="form-row"><div class="form-group"><label>Рівень (0 = заговір)</label><input id="s-level" type="number" min="0" max="9" value="${s.level||0}"></div><div class="form-group"><label>Школа</label><input id="s-school" value="${csE(s.school||'')}"></div><div class="form-group"><label>Підготовлене</label><select id="s-prep"><option ${s.prepared!=='ні'?'selected':''}>так</option><option ${s.prepared==='ні'?'selected':''}>ні</option></select></div></div>
+   <div class="form-row"><div class="form-group"><label>Час накладання</label><input id="s-cast" value="${csE(s.castTime||'')}" placeholder="1 дія"></div><div class="form-group"><label>Дистанція</label><input id="s-range" value="${csE(s.range||'')}" placeholder="60 фт"></div></div>
+   <div class="form-row"><div class="form-group"><label>Компоненти</label><input id="s-comp" value="${csE(s.components||'')}" placeholder="В, С, М"></div><div class="form-group"><label>Тривалість</label><input id="s-dur" value="${csE(s.duration||'')}" placeholder="миттєво"></div></div>
+   <div class="form-row"><label><input type="checkbox" id="s-conc" ${s.concentration?'checked':''}> Концентрація</label><label><input type="checkbox" id="s-ritual" ${s.ritual?'checked':''}> Ритуал</label></div>
+   <div class="form-group"><label>Опис і ефект (рядки з «- » стануть списком)</label><textarea id="s-notes" rows="5">${csE(s.notes||'')}</textarea></div>`,
+   `<button class="btn" onclick="subClose()">Скасувати</button><button class="btn primary" onclick="saveSpell(${idx})">${idx!==null?'Зберегти':'Додати'}</button>`);
+}
+function saveSpell(idx){
+  const g=id=>document.getElementById(id),d={owner:g('s-owner').value,name:g('s-name').value.trim(),level:parseInt(g('s-level').value)||0,school:g('s-school').value,prepared:g('s-prep').value,castTime:g('s-cast').value,range:g('s-range').value,components:g('s-comp').value,duration:g('s-dur').value,concentration:g('s-conc').checked,ritual:g('s-ritual').checked,notes:g('s-notes').value};
+  if(!d.name){toast('Вкажіть назву заклинання','error');return;}
+  if(idx!==null)db.spells[idx]={...db.spells[idx],...d};else db.spells.push(d);
+  saveDB();subClose();
+}
+/* ---- Вміння ---- */
+function pnFeat(c){
+  const F=c.featureList||[],order=['Клас','Раса','Передісторія','Риса','Інше'],src=f=>order.includes(f.source)?f.source:(f.source?'Інше':'Без категорії');
+  const cats=[...new Set([...order,'Без категорії'])].filter(k=>F.some(f=>src(f)===k));
+  const body=cats.map(k=>`<h5 style="margin:10px 0 4px;color:var(--text-dim);font-size:11px;text-transform:uppercase;letter-spacing:1px">${k}</h5>`+F.map((f,i)=>[f,i]).filter(([f])=>src(f)===k).map(([f,i])=>{const left=(f.max||0)-(f.used||0);
+    return `<div class="pn-item pn-feat"><div class="pn-row sp"><h6>${csE(f.name)}</h6><span class="pn-row" style="flex-wrap:nowrap">${f.max?Array.from({length:f.max},(_,j)=>j<left?`<span class="pn-pip" onclick="pnFeatUse(${i},1)"></span>`:`<span class="pn-pip used" onclick="pnFeatUse(${i},-1)"></span>`).join(''):''}${f.rest?`<span class="pn-tag">${f.rest==='short'?'☀️ кор.':'🌙 дов.'}</span>`:''}</span></div>
+    <div class="pn-desc">${pnFmt(f.desc||'')}</div><div class="pn-row"><button class="pn-btn" onclick="pnFeatUse(${i},2)">▶ Використати</button><button class="pn-btn" onclick="openFeatModal(${i})">✏️</button><button class="pn-btn" onclick="pnDelFeat(${i})">✕</button></div></div>`;}).join('')).join('');
+  return `<div class="pn-sec"><div class="pn-row sp"><h5 style="margin:0">Вміння та риси (${F.length})</h5><button class="pn-btn pri" onclick="openFeatModal(null)">+ Додати</button></div>${body||'<div style="color:var(--text-dim);padding:8px 0">Немає вмінь</div>'}</div>`;
+}
+function pnFeatUse(i,d){
+  const c=pnc(),f=c.featureList[i];
+  if(d===2){if(f.max){if((f.used||0)>=f.max){toast('Використання вичерпано','error');return;}f.used=(f.used||0)+1;}pnSys(`⚡ ${c.name} використовує «${f.name}»${f.max?` (лишилось ${f.max-f.used}/${f.max})`:''}`);}
+  else f.used=Math.max(0,Math.min(f.max||0,(f.used||0)+d));
+  saveDB();refreshPanels();
+}
+function pnDelFeat(i){const c=pnc();if(!confirm(`Видалити "${c.featureList[i].name}"?`))return;c.featureList.splice(i,1);saveDB();refreshPanels();}
+function openFeatModal(i=null){
+  const c=pnc(),f=i!==null?c.featureList[i]:{name:'',source:'Клас',desc:'',max:0,used:0,rest:''};pnSub();
+  openModal(i!==null?'Редагувати вміння':'Нове вміння',`
+   <div class="form-row"><div class="form-group"><label>Назва</label><input id="f-name" value="${csE(f.name)}"></div><div class="form-group"><label>Джерело</label><select id="f-src">${['Клас','Раса','Передісторія','Риса','Інше'].map(s=>`<option ${s===f.source?'selected':''}>${s}</option>`).join('')}</select></div></div>
+   <div class="form-row"><div class="form-group"><label>Використань (0 = без обмежень)</label><input id="f-max" type="number" min="0" value="${f.max||0}"></div><div class="form-group"><label>Відновлення</label><select id="f-rest"><option value="" ${f.rest?'':'selected'}>—</option><option value="short" ${f.rest==='short'?'selected':''}>Короткий відпочинок</option><option value="long" ${f.rest==='long'?'selected':''}>Довгий відпочинок</option></select></div></div>
+   <div class="form-group"><label>Опис (порожній рядок = новий абзац, «- » = список, **жирний**)</label><textarea id="f-desc" rows="7">${csE(f.desc||'')}</textarea></div>`,
+   `<button class="btn" onclick="subClose()">Скасувати</button><button class="btn primary" onclick="saveFeat(${i})">${i!==null?'Зберегти':'Додати'}</button>`);
+}
+function saveFeat(i){
+  const c=pnc(),g=id=>document.getElementById(id),d={name:g('f-name').value.trim(),source:g('f-src').value,max:parseInt(g('f-max').value)||0,rest:g('f-rest').value,desc:g('f-desc').value};
+  if(!d.name){toast('Вкажіть назву','error');return;}
+  c.featureList=c.featureList||[];
+  if(i!==null)c.featureList[i]={...c.featureList[i],...d,used:Math.min(c.featureList[i].used||0,d.max)};else c.featureList.push({...d,used:0});
+  saveDB();subClose();
+}
+/* ---- Біографія ---- */
+function pnBio(c){
+  const S=[['personality','Риси характеру'],['ideals','Ідеали'],['bonds','Прив\'язаності'],['flaws','Вади'],['appearance','Зовнішність'],['backstory','Історія персонажа'],['proficiencies','Майстерність'],['languages','Мови'],['notes','Нотатки']].filter(([k])=>c[k]);
+  return `<div class="pn-sec"><div style="font-size:12px;color:var(--text-dim)">${[c.alignment,c.background,c.age&&'вік '+c.age,c.height,c.weight].filter(Boolean).map(csE).join(' · ')||'—'}</div></div>`+(S.map(([k,l])=>`<div class="pn-sec"><h5>${l}</h5><div class="pn-desc">${pnFmt(c[k])}</div></div>`).join('')||'<div style="color:var(--text-dim)">Біографію не заповнено</div>')+`<button class="pn-btn" onclick="openCharSheet(${db.characters.indexOf(c)})">✏️ Редагувати лист</button>`;
+}
+/* ---- Для ШІ ---- */
+function formatCharacterCompact(c){
+  const pb=csPB(c.level),sv=(c.saveProf||[]).map(k=>ABIL.find(a=>a[0]===k)?.[1]).join(', '),sk=Object.entries(c.skillProf||{}).map(([n,v])=>n+(v==2?' (експ.)':'')).join(', '),at=(c.attacks||[]).map(a=>`${a.name} ${a.bonus} ${a.dmg}`).join('; '),
+  sl=Object.entries(c.slotMax||{}).filter(([,v])=>v).map(([l,v])=>`${l}р:${v-((c.slotUsed||{})[l]||0)}/${v}`).join(' '),
+  ft=(c.featureList||[]).map(f=>f.name+(f.max?` ${f.max-(f.used||0)}/${f.max}`:'')).join(', ')||String(c.features||'').slice(0,300);
+  return `${c.name} — ${c.race} ${c.classSubclass} ${c.level}р. | HP ${c.hpCurrent}/${c.hpMax}${c.hpTemp?` (+${c.hpTemp} тимч.)`:''} | КЗ ${c.ac} | Швидк. ${c.speed} | Ініц ${sg(c.initiative||0)} | БМ +${pb} | СИЛ${c.str||10} СПР${c.dex||10} СТІ${c.con||10} ІНТ${c.int||10} МУД${c.wis||10} ХАР${c.cha||10}`+(sv?` | РК: ${sv}`:'')+(sk?` | Навички: ${sk}`:'')+(at?` | Атаки: ${at}`:'')+(sl?` | Слоти: ${sl}`:'')+(c.concentration?` | Концентрація: ${c.concentration}`:'')+(c.conditions?` | Стани: ${c.conditions}`:'')+(ft?` | Вміння: ${ft}`:'')+(c.money?` | Гроші: ${c.money}`:'');
 }
 
 init();
