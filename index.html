@@ -969,6 +969,16 @@
 .pn-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:11px;color:var(--text-dim)}.pn-stats b{display:block;font-size:17px;color:var(--text)}
 details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;margin:2px 0}
 .pn-sk{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.pn-sk div{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;cursor:pointer}.pn-sk div:hover{color:var(--gold-bright)}
+/* ===== SAVE SLOTS ===== */
+.sl-card{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--bg-card)}
+.sl-card.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.sl-head{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--gold-bright);flex-wrap:wrap}
+.sl-heroes{font-size:12px;margin:6px 0;display:flex;gap:6px;flex-wrap:wrap}
+.sl-heroes span{background:var(--bg-dark);border:1px solid var(--border);border-radius:12px;padding:1px 8px}
+.sl-meta{font-size:11px;color:var(--text-dim);margin-bottom:8px}
+.sl-btns{display:flex;gap:6px;flex-wrap:wrap}
+.sl-hero{display:flex;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:var(--bg-card);font-size:13px}
+.sl-hero small{color:var(--text-dim)}
 </style>
 </head>
 <body>
@@ -978,7 +988,7 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
   <aside class="left-panel">
     <div class="logo">
       <h1>⚔️ ДМ D&D</h1>
-      <div class="subtitle">Майстер Підземель</div>
+      <div class="subtitle" id="slot-name" style="cursor:pointer" onclick="openSlots()" title="Збереження: кампанії та ваншоти">Майстер Підземель</div>
     </div>
     <nav class="nav">
       <div class="nav-section">Гра</div>
@@ -1034,6 +1044,7 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
         <span id="save-status">Автозбереження активне</span>
       </div>
       <div id="folder-status" class="save-indicator" style="cursor:pointer" onclick="folderMenu()" title="Папка кампанії">📁 Папку не вибрано (клік)</div>
+      <button class="btn primary" onclick="openSlots()" style="width:100%;font-size:12px;margin-bottom:6px;">🗂️ Збереження</button>
       <button class="btn" onclick="manualSave()" style="width:100%;font-size:12px;">💾 Зберегти зараз</button>
     </div>
   </aside>
@@ -1083,6 +1094,7 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
         <h2>🧙 Персонажі гравців</h2>
         <button class="btn primary" onclick="openCharSheet()">+ Новий персонаж</button>
         <button class="btn" onclick="aiCreateCharacter()">🤖 Створити з ШІ</button>
+        <button class="btn" onclick="openHeroLibrary()">📥 Герой з іншої гри</button>
       </div>
       <div class="view-body" id="characters-list"></div>
     </div>
@@ -1363,7 +1375,7 @@ let isGenerating = false;
 
 function loadDB() {
   try {
-    const raw = localStorage.getItem(DB_KEY);
+    const raw = localStorage.getItem(activeKey());
     if (!raw) return structuredClone(DEFAULT_DB);
     const parsed = JSON.parse(raw);
     return { ...structuredClone(DEFAULT_DB), ...parsed, settings: { ...DEFAULT_DB.settings, ...(parsed.settings || {}) } };
@@ -1376,7 +1388,8 @@ function loadDB() {
 function saveDB() {
   try {
     db.lastSave = new Date().toISOString();
-    localStorage.setItem(DB_KEY, JSON.stringify(db));
+    localStorage.setItem(activeKey(), JSON.stringify(db));
+    slotTouch();
     scheduleFolderSave();
     updateSaveStatus();
     return true;
@@ -1409,7 +1422,7 @@ function startAutoSave() {
 
 /* ==================== EXPORT / IMPORT (.db file) ==================== */
 function exportDB() {
-  const data = JSON.stringify(db, null, 2);
+  const data = JSON.stringify({ ...db, settings: { ...db.settings, apiKey: '' } }, null, 2);
   const blob = new Blob([data], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -1426,7 +1439,7 @@ function importDB(file) {
     try {
       const imported = JSON.parse(e.target.result);
       if (!imported.settings || !imported.characters) throw new Error('Invalid DB');
-      db = { ...structuredClone(DEFAULT_DB), ...imported };
+      { const api = pickApi(db.settings), sid = db.settings.slotId; db = { ...structuredClone(DEFAULT_DB), ...imported }; db.settings = { ...DEFAULT_DB.settings, ...(imported.settings || {}), ...api, slotId: sid }; }
       saveDB();
       refreshAll();
       toast('📥 Базу даних імпортовано', 'success');
@@ -2043,7 +2056,7 @@ async function buildSystemPrompt() {
     prompt += '\nВикористовуй інформацію з цих файлів, коли гравець запитує про правила, монстрів, заклинання тощо. Якщо чогось немає в файлах, скажи: "У моїх джерелах цього не знайшов".\n';
   }
 
-  return dmInstruction + '\n\n' + APP_NOTE + (await toolNote()) + combatNote() + '\n\n' + prompt + '\n\n' + buildStateDump();
+  return dmInstruction + '\n\n' + APP_NOTE + (await toolNote()) + combatNote() + slotNote() + '\n\n' + prompt + '\n\n' + buildStateDump();
 }
 const APP_NOTE = "## Інтеграція із застосунком\nЗміни бази передавай прихованим блоком <dm_state> (формат нижче). Окрім combat, characters, inventory, у ньому можна передавати: quests, npcs, locations, spells, bestiary (масиви об'єктів; запис шукається за полем name й оновлюється, нові додаються; використовуй ті самі назви полів, що в даних бази нижче), chronicle (один об'єкт із полями session, date, summary, decisions, open, next — додається як запис Хроніки) і settings ({\"inGameDate\":\"...\",\"sessionNumber\":N}). Після блоку або перед ним у видимому тексті напиши один короткий рядок «Збережено: ...». Для персонажів можна передавати також slotUsed, featureUses ({\"Назва вміння\":використано}) і concentration (назва заклинання або порожньо). Гравець керує інвентарем, закляттями й вміннями у листі персонажа: перед відповіддю звіряйся з даними бази (інвентар, закляття, вміння) і не вигадуй предметів, яких там немає.";
 
@@ -2971,7 +2984,8 @@ function renderSettingsView() {
       <h4>💾 Дані</h4>
       <div class="form-group"><label>Інтервал автозбереження (сек)</label><input id="s-autosave" type="number" min="10" value="${s.autoSaveInterval}"></div>
       <div style="display:flex;gap:8px;margin-top:12px;">
-        <button class="btn primary" onclick="exportDB()">📤 Експорт .db</button>
+        <button class="btn primary" onclick="openSlots()">🗂️ Збереження</button>
+        <button class="btn" onclick="exportDB()">📤 Експорт .db</button>
         <label class="btn" style="cursor:pointer;">📥 Імпорт .db<input type="file" accept=".db,.json" style="display:none;" onchange="importDB(this.files[0])"></label>
         <button class="btn danger" onclick="resetDB()">🗑️ Скинути все</button>
       </div>
@@ -3017,7 +3031,7 @@ function openSettings() {
 function resetDB() {
   if (!confirm('УВАГА! Це видалить ВСІ дані кампанії. Продовжити?')) return;
   if (!confirm('Точно? Це незворотньо!')) return;
-  db = structuredClone(DEFAULT_DB);
+  { const api = pickApi(db.settings), sid = db.settings.slotId; db = structuredClone(DEFAULT_DB); db.settings = { ...db.settings, ...api, slotId: sid }; }
   saveDB();
   refreshAll();
   toast('🗑️ Всі дані скинуто', 'info');
@@ -3141,6 +3155,7 @@ async function refreshAll() {
 
 /* ==================== INIT ==================== */
 async function init() {
+  slotsInit();
   await initIndexedDB();
   await initCampaignFolder();
   
@@ -3397,7 +3412,8 @@ async function writeCampaign(){
 async function loadCampaign(){
   const nd={};let any=false;
   for(const[k,f]of Object.entries(DB_FILES)){const t=await rfile(campDir,f);if(t){try{nd[k]=JSON.parse(t);any=true;}catch(e){console.warn(f,e);}}}
-  if(any){const key=db.settings.apiKey;db={...structuredClone(DEFAULT_DB),...nd};db.settings={...DEFAULT_DB.settings,...(nd.settings||{}),apiKey:key||''};try{localStorage.setItem(DB_KEY,JSON.stringify(db));}catch(e){}}
+  if(any&&nd.settings&&nd.settings.slotId&&nd.settings.slotId!==db.settings.slotId)any=false;
+  if(any){const api=pickApi(db.settings),sid=db.settings.slotId;db={...structuredClone(DEFAULT_DB),...nd};db.settings={...DEFAULT_DB.settings,...(nd.settings||{}),...api,slotId:sid};try{localStorage.setItem(activeKey(),JSON.stringify(db));}catch(e){}}
   const ins=await rfile(campDir,'instruction.md');if(ins&&ins.trim())dmInstruction=ins;
   setFolderStatus(true);
 }
@@ -3938,6 +3954,154 @@ function formatCharacterCompact(c){
   sl=Object.entries(c.slotMax||{}).filter(([,v])=>v).map(([l,v])=>`${l}р:${v-((c.slotUsed||{})[l]||0)}/${v}`).join(' '),
   ft=(c.featureList||[]).map(f=>f.name+(f.max?` ${f.max-(f.used||0)}/${f.max}`:'')).join(', ')||String(c.features||'').slice(0,300);
   return `${c.name} — ${c.race} ${c.classSubclass} ${c.level}р. | HP ${c.hpCurrent}/${c.hpMax}${c.hpTemp?` (+${c.hpTemp} тимч.)`:''} | КЗ ${c.ac} | Швидк. ${c.speed} | Ініц ${sg(c.initiative||0)} | БМ +${pb} | СИЛ${c.str||10} СПР${c.dex||10} СТІ${c.con||10} ІНТ${c.int||10} МУД${c.wis||10} ХАР${c.cha||10}`+(sv?` | РК: ${sv}`:'')+(sk?` | Навички: ${sk}`:'')+(at?` | Атаки: ${at}`:'')+(sl?` | Слоти: ${sl}`:'')+(c.concentration?` | Концентрація: ${c.concentration}`:'')+(c.conditions?` | Стани: ${c.conditions}`:'')+(ft?` | Вміння: ${ft}`:'')+(c.money?` | Гроші: ${c.money}`:'');
+}
+
+/* ==================== СЛОТИ ЗБЕРЕЖЕНЬ: кампанії, ваншоти, перенесення героїв ==================== */
+const SLOT_API_KEYS=['apiProvider','apiEndpoint','apiKey','apiModel','autoSaveInterval'];
+function pickApi(s){return Object.fromEntries(SLOT_API_KEYS.filter(k=>k in s).map(k=>[k,s[k]]));}
+function slotsIdx(){try{return JSON.parse(localStorage.getItem('dnd_slots_v1'));}catch(e){return null;}}
+function slotsSave(ix){localStorage.setItem('dnd_slots_v1',JSON.stringify(ix));}
+function activeKey(){const ix=slotsIdx();return ix&&ix.active?'dnd_slot_'+ix.active:'dnd_dm_db_v1';}
+function slotMeta(d){return{heroes:d.characters.map(c=>({n:c.name,p:c.portrait||'🧙',l:c.level,c:c.classSubclass||c.race||''})),session:d.settings.sessionNumber||0,msgs:d.chatHistory.length};}
+function slotTouch(){
+  const ix=slotsIdx();if(!ix)return;const s=ix.slots.find(x=>x.id===ix.active);if(!s)return;
+  Object.assign(s,{updated:Date.now(),name:db.settings.campaignName||s.name,kind:db.settings.kind||s.kind||'campaign'},slotMeta(db));
+  try{slotsSave(ix);}catch(e){}
+}
+function slotsInit(){
+  let ix=slotsIdx();
+  if(!ix||!ix.slots||!ix.slots.length){
+    const id='s'+Date.now().toString(36);
+    ix={active:id,slots:[{id,name:db.settings.campaignName||'Моя кампанія',kind:'campaign',created:Date.now()}]};
+    slotsSave(ix);db.settings.slotId=id;saveDB();
+    if(localStorage.getItem('dnd_slot_'+id))try{localStorage.removeItem('dnd_dm_db_v1');}catch(e){}
+  }else{
+    if(!ix.slots.some(s=>s.id===ix.active)){ix.active=ix.slots[0].id;slotsSave(ix);}
+    db.settings.slotId=ix.active;
+  }
+  updateSlotLabel();
+}
+function updateSlotLabel(){const e=document.getElementById('slot-name');if(e)e.textContent=(db.settings.kind==='oneshot'?'⚔️ ':'🏰 ')+(db.settings.campaignName||'Кампанія');}
+function slotData(id){const ix=slotsIdx();if(ix&&ix.active===id)return db;try{return JSON.parse(localStorage.getItem('dnd_slot_'+id));}catch(e){return null;}}
+const slFmt=t=>t?new Date(t).toLocaleString('uk-UA',{dateStyle:'short',timeStyle:'short'}):'—';
+const slOwned=(d,arr,c)=>arr.filter(x=>x.owner===c.name||(!x.owner&&d.characters.length===1));
+/* ---- герої ---- */
+function heroPack(d,name){const c=d.characters.find(x=>x.name===name);return c?{char:structuredClone(c),inv:structuredClone(slOwned(d,d.inventory,c)),spells:structuredClone(slOwned(d,d.spells,c))}:null;}
+function heroImportInto(t,pack,fresh){
+  const c=structuredClone(pack.char),nm=c.name,ex=t.characters.findIndex(x=>x.name===nm);
+  if(ex>=0){t.inventory=t.inventory.filter(i=>i.owner!==nm);t.spells=t.spells.filter(s=>s.owner!==nm);t.characters.splice(ex,1);}
+  if(fresh){c.hpCurrent=c.hpMax;c.hpTemp=0;c.slotUsed={};c.conditions='';c.concentration='';c.dsS=0;c.dsF=0;(c.featureList||[]).forEach(f=>f.used=0);}
+  t.characters.push(c);
+  pack.inv.forEach(i=>t.inventory.push({...structuredClone(i),owner:nm}));
+  pack.spells.forEach(s=>t.spells.push({...structuredClone(s),owner:nm}));
+}
+function heroCatalog(){
+  const ix=slotsIdx(),out=[];
+  (ix?.slots||[]).forEach(s=>{const d=slotData(s.id);if(d)d.characters.forEach(c=>out.push({sid:s.id,sname:d.settings.campaignName||s.name,active:s.id===ix.active,name:c.name,p:c.portrait||'🧙',lv:c.level,cl:[c.race,c.classSubclass].filter(Boolean).join(' ')}));});
+  return out;
+}
+let slHeroes=[];
+function heroRows(prefix,skipActive){
+  slHeroes=heroCatalog().filter(h=>!(skipActive&&h.active));
+  return slHeroes.length?slHeroes.map((h,i)=>`<label class="sl-hero"><input type="checkbox" id="${prefix}${i}"><span style="font-size:22px">${csE(h.p)}</span><span><b>${csE(h.name)}</b> <small>${csE(h.cl)} · рівень ${h.lv}</small><br><small>із «${csE(h.sname)}»${h.active?' (поточна гра)':''}</small></span></label>`).join(''):'<div style="color:var(--text-dim);font-size:13px">Героїв у інших збереженнях немає.</div>';
+}
+function heroPicked(prefix){return slHeroes.filter((h,i)=>document.getElementById(prefix+i)?.checked).map(h=>heroPack(slotData(h.sid),h.name)).filter(Boolean);}
+function openHeroLibrary(){
+  openModal('📥 Герой з іншої гри',`<p style="font-size:13px;line-height:1.6">Оберіть героїв зі збережень: вони додадуться в <b>поточну</b> гру разом із предметами, закляттями й вміннями. Якщо герой з таким ім'ям уже є, його буде замінено.</p>${heroRows('hl-',true)}<label style="font-size:12px"><input type="checkbox" id="hl-fresh" checked> Свіжий старт (повне HP, слоти й вміння, без станів)</label>`,
+   '<button class="btn" onclick="closeModal()">Скасувати</button><button class="btn primary" onclick="heroImportNow()">Додати в гру</button>');
+}
+function heroImportNow(){
+  const P=heroPicked('hl-');if(!P.length){toast('Оберіть героя','error');return;}
+  const dup=P.filter(p=>db.characters.some(c=>c.name===p.char.name));
+  if(dup.length&&!confirm('Замінити існуючих героїв: '+dup.map(p=>p.char.name).join(', ')+'?'))return;
+  const fresh=document.getElementById('hl-fresh').checked;P.forEach(p=>heroImportInto(db,p,fresh));
+  saveDB();closeModal();refreshAll();toast(`🧙 Додано героїв: ${P.length}`,'success');
+}
+/* ---- слоти ---- */
+function openSlots(){
+  const ix=slotsIdx();if(!ix)return;
+  const cards=ix.slots.map(s=>{const act=s.id===ix.active,kb=Math.round(((localStorage.getItem('dnd_slot_'+s.id)||'').length)/1024);
+    return `<div class="sl-card ${act?'on':''}"><div class="sl-head">${s.kind==='oneshot'?'⚔️':'🏰'} <b>${csE(s.name)}</b><span class="pn-tag">${s.kind==='oneshot'?'ваншот':'кампанія'}</span>${act?'<span class="pn-tag">● активне</span>':''}</div>
+    <div class="sl-heroes">${(s.heroes||[]).map(h=>`<span>${csE(h.p)} ${csE(h.n)} <small>${csE(h.c)} ${h.l||''}р.</small></span>`).join('')||'<small style="color:var(--text-dim)">Героїв немає</small>'}</div>
+    <div class="sl-meta">Сесія ${s.session||0} · повідомлень ${s.msgs||0} · збережено ${slFmt(s.updated)} · ${kb} КБ</div>
+    <div class="sl-btns">${act?'':`<button class="btn primary" onclick="slotSwitch('${s.id}')">▶ Грати</button>`}<button class="btn" onclick="slotRename('${s.id}')">✏️ Назва</button><button class="btn" onclick="slotDup('${s.id}')">📋 Копія</button><button class="btn" onclick="slotExport('${s.id}')">⬇️ Експорт</button>${act||ix.slots.length<2?'':`<button class="btn danger" onclick="slotDelete('${s.id}')">🗑️</button>`}</div></div>`;}).join('');
+  openModal('🗂️ Збереження',`<p style="font-size:12px;color:var(--text-dim);line-height:1.6">Кожне збереження — окрема гра зі своїм чатом, світом, НПС, квестами та героями. Поточна гра зберігається автоматично; API-налаштування спільні для всіх слотів.</p>${cards}`,
+   '<button class="btn primary" onclick="openNewSlot(\'campaign\')">➕ Нова кампанія</button><button class="btn primary" onclick="openNewSlot(\'oneshot\')">⚔️ Новий ваншот</button><button class="btn" onclick="slotImport()">⬆️ Імпорт</button><button class="btn" onclick="closeModal()">Закрити</button>');
+  document.getElementById('modal').classList.add('wide');
+}
+function openNewSlot(kind){
+  const os=kind==='oneshot';
+  openModal(os?'⚔️ Новий ваншот':'➕ Нова кампанія',`
+   <div class="form-group"><label>Назва</label><input id="ns-name" value="${os?'Ваншот':'Нова кампанія'}"></div>
+   <div class="form-group"><label>Герої (необов'язково): візьміть уже створених</label>${heroRows('ns-h-',false)}</div>
+   <label style="font-size:12px"><input type="checkbox" id="ns-fresh" checked> Свіжий старт героїв (повне HP, слоти й вміння; рівень, спорядження й закляття зберігаються)</label>`,
+   `<button class="btn" onclick="openSlots()">← Назад</button><button class="btn primary" onclick="slotCreate('${kind}')">Створити</button>`);
+}
+function slotCreate(kind){
+  if(isGenerating){toast('Дочекайтесь відповіді ДМа','error');return;}
+  const name=document.getElementById('ns-name').value.trim()||(kind==='oneshot'?'Ваншот':'Нова кампанія'),P=heroPicked('ns-h-'),fresh=document.getElementById('ns-fresh').checked;
+  saveDB();
+  const nd=structuredClone(DEFAULT_DB),id='s'+Date.now().toString(36);
+  nd.settings={...nd.settings,...pickApi(db.settings),campaignName:name,kind,sessionNumber:0,slotId:id};
+  P.forEach(p=>heroImportInto(nd,p,fresh));
+  const hs=nd.characters.map(c=>`${c.portrait||'🧙'} **${c.name}** (${[c.race,c.classSubclass].filter(Boolean).join(' ')}, рівень ${c.level})`);
+  nd.chatHistory=[{role:'system',name:'Система',time:Date.now(),content:`${kind==='oneshot'?'⚔️ **Ваншот':'🏰 **Нова кампанія'} «${name}»**\n\n${hs.length?'Герої: '+hs.join(', ')+'.\n\n':''}${kind==='oneshot'?'Напишіть, яку історію хочете (жанр, тон, настрій) або «на розсуд ДМа», і Майстер розпочне.':'Напишіть, який світ і тон хочете, або «на розсуд ДМа», і Майстер проведе коротку нульову сесію.'}${hs.length?'':'\n\nСпочатку створіть персонажа у розділі 🧙 Персонажі (або додайте з іншого збереження: «📥 Герой з іншої гри»).'}`}];
+  try{localStorage.setItem('dnd_slot_'+id,JSON.stringify(nd));}catch(e){toast('❌ Немає місця у сховищі браузера. Видаліть непотрібні збереження або зробіть експорт.','error');return;}
+  const ix=slotsIdx();ix.slots.push({id,name,kind,created:Date.now(),updated:Date.now(),...slotMeta(nd)});slotsSave(ix);
+  slotSwitch(id);
+}
+function slotSwitch(id){
+  if(isGenerating){toast('Дочекайтесь відповіді ДМа','error');return;}
+  const ix=slotsIdx(),raw=localStorage.getItem('dnd_slot_'+id);if(!ix||!raw){toast('Збереження не знайдено','error');return;}
+  let d;try{d=JSON.parse(raw);}catch(e){toast('Збереження пошкоджено','error');return;}
+  if(ix.active!==id){saveDB();slotTouch();}
+  const api=pickApi(db.settings);
+  ix.active=id;slotsSave(ix);
+  db={...structuredClone(DEFAULT_DB),...d,settings:{...DEFAULT_DB.settings,...(d.settings||{}),...api,slotId:id}};
+  pnl.idx=0;pnl.tab='main';cbSel=null;
+  saveDB();updateSlotLabel();closeModal();
+  document.querySelector('.nav-item[data-view="chat"]')?.click();
+  refreshAll();toast(`▶ Завантажено: «${db.settings.campaignName}»`,'success');
+}
+function slotRename(id){
+  const ix=slotsIdx(),s=ix.slots.find(x=>x.id===id),n=prompt('Нова назва:',s.name);if(!n||!n.trim())return;
+  if(id===ix.active){db.settings.campaignName=n.trim();saveDB();}
+  else{const d=slotData(id);d.settings.campaignName=n.trim();localStorage.setItem('dnd_slot_'+id,JSON.stringify(d));s.name=n.trim();slotsSave(ix);}
+  updateSlotLabel();openSlots();
+}
+function slotDup(id){
+  saveDB();const ix=slotsIdx(),s=ix.slots.find(x=>x.id===id),d=structuredClone(slotData(id)),nid='s'+Date.now().toString(36);
+  d.settings.campaignName=s.name+' (копія)';d.settings.slotId=nid;
+  try{localStorage.setItem('dnd_slot_'+nid,JSON.stringify(d));}catch(e){toast('❌ Немає місця у сховищі браузера','error');return;}
+  ix.slots.push({...s,id:nid,name:d.settings.campaignName,created:Date.now(),updated:Date.now()});slotsSave(ix);openSlots();toast('📋 Копію створено','success');
+}
+function slotDelete(id){
+  const ix=slotsIdx(),s=ix.slots.find(x=>x.id===id);
+  if(!confirm(`Видалити збереження «${s.name}» назавжди? Герої з нього зникнуть (їх можна спершу перенести в іншу гру).`))return;
+  localStorage.removeItem('dnd_slot_'+id);ix.slots=ix.slots.filter(x=>x.id!==id);slotsSave(ix);openSlots();
+}
+function slotExport(id){
+  saveDB();const d=structuredClone(slotData(id));d.settings.apiKey='';
+  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
+  a.href=u;a.download=(d.settings.campaignName||'save').replace(/[^\wа-яіїєґ0-9]+/gi,'_')+'.db';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+  toast('⬇️ Збереження експортовано','success');
+}
+function slotImport(){
+  const i=document.createElement('input');i.type='file';i.accept='.db,.json';
+  i.onchange=()=>{const r=new FileReader();r.onload=e=>{try{
+    const d=JSON.parse(e.target.result);if(!d.settings||!d.characters)throw new Error('Це не збереження гри');
+    saveDB();const id='s'+Date.now().toString(36),nd={...structuredClone(DEFAULT_DB),...d,settings:{...DEFAULT_DB.settings,...d.settings,...pickApi(db.settings),slotId:id}};
+    localStorage.setItem('dnd_slot_'+id,JSON.stringify(nd));
+    const ix=slotsIdx();ix.slots.push({id,name:nd.settings.campaignName||'Імпорт',kind:nd.settings.kind||'campaign',created:Date.now(),updated:Date.now(),...slotMeta(nd)});slotsSave(ix);
+    openSlots();toast('⬆️ Збереження імпортовано','success');
+  }catch(err){toast('❌ Імпорт: '+err.message,'error');}};r.readAsText(i.files[0]);};
+  i.click();
+}
+function slotNote(){
+  const k=db.settings.kind,H=db.characters.length;let t='';
+  if(k==='oneshot')t+='\n\n## Режим: ВАНШОТ\nЦе окрема самостійна історія на одну сесію (1–3 години гри) із чітким початком, кульмінацією та фіналом, без довгих сюжетних ліній і зайвих НПС. Нульову сесію стисни до 2–3 питань (жанр, тон, межі комфорту) або обери сам, якщо гравець віддав ініціативу. Наприкінці підсумуй пригоду, нарахуй XP/трофеї та нагадай, що героя можна перенести в іншу гру.\n';
+  if(H)t+='\n\n## Готові герої\nУ цій грі вже є створені герої (лист, інвентар, закляття й вміння в базі): НЕ створюй нових персонажів і не проводь повне створення, лише звір лист за правилами й коротко поінформуй про помилки, якщо вони є. Спирайся на їхній рівень, спорядження та вміння.\n';
+  return t;
 }
 
 init();
