@@ -2923,7 +2923,7 @@ function renderSettingsView() {
   body.innerHTML = `
     <div class="info-card">
       <h4>🎮 Кампанія</h4>
-      <div class="form-group"><label>Назва кампанії</label><input id="s-camp" value="${s.campaignName}"></div>
+      <div class="form-group"><label>Назва кампанії</label><input id="s-camp" value="${csE(s.campaignName)}"></div>
       <div class="form-row">
         <div class="form-group"><label>Формат гри</label>
           <select id="s-format">
@@ -2932,14 +2932,10 @@ function renderSettingsView() {
             <option ${s.format==='кілька гравців'?'selected':''}>кілька гравців</option>
           </select>
         </div>
-        <div class="form-group"><label>Світ</label><input id="s-world" value="${s.world}"></div>
+        <div class="form-group"><label>Світ</label><input id="s-world" value="${csE(s.world)}"></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Тон</label><input id="s-tone" value="${s.tone}"></div>
-        <div class="form-group"><label>Номер сесії</label><input id="s-ses" type="number" value="${s.sessionNumber}"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Дата в грі</label><input id="s-date" value="${s.inGameDate}"></div>
+        <div class="form-group"><label>Тон</label><input id="s-tone" value="${csE(s.tone)}"></div>
         <div class="form-group"><label>Початковий рівень</label><input id="s-lvl" type="number" value="${s.startLevel}"></div>
       </div>
       <div class="form-group"><label>Межі комфорту</label><textarea id="s-comfort">${s.comfortLimits || ''}</textarea></div>
@@ -2985,7 +2981,7 @@ function renderSettingsView() {
 
     <div class="info-card">
       <h4>📁 Папка кампанії (.db)</h4>
-      <p style="font-size:12px;color:var(--text-dim)">${campDir?'Зараз: <b>'+csE(campDir.name)+'</b>. Дані пишуться у файли .db автоматично після кожної дії.':'Папку не вибрано: дані зберігаються лише в браузері.'}</p>
+      <p style="font-size:12px;color:var(--text-dim)">${campDir?'Зараз: <b>'+csE(campDir.name)+'</b>. Дані пишуться у файли .db автоматично після кожної дії.'+(campParent?' Назва папки збігається з назвою гри й змінюється разом із нею.':''):'Папку не вибрано: дані зберігаються лише в браузері.'}</p>
       <button class="btn" onclick="showFolderModal(campDir||pendingHandle)">📁 Обрати / змінити папку</button>
     </div>
     <div class="info-card">
@@ -2996,7 +2992,6 @@ function renderSettingsView() {
     </div>
     <div class="info-card">
       <h4>💾 Дані</h4>
-      <div class="form-group"><label>Інтервал автозбереження (сек)</label><input id="s-autosave" type="number" min="10" value="${s.autoSaveInterval}"></div>
       <div style="display:flex;gap:8px;margin-top:12px;">
         <button class="btn primary" onclick="openSlots()">🗂️ Збереження</button>
         <button class="btn" onclick="openAudit()">🛡️ Журнал аудиту</button>
@@ -3013,12 +3008,11 @@ function renderSettingsView() {
 }
 
 function saveSettings() {
-  db.settings.campaignName = document.getElementById('s-camp').value;
+  const _oldName = db.settings.campaignName;
+  db.settings.campaignName = document.getElementById('s-camp').value.trim() || _oldName;
   db.settings.format = document.getElementById('s-format').value;
   db.settings.world = document.getElementById('s-world').value;
   db.settings.tone = document.getElementById('s-tone').value;
-  db.settings.sessionNumber = parseInt(document.getElementById('s-ses').value) || 0;
-  db.settings.inGameDate = document.getElementById('s-date').value;
   db.settings.startLevel = parseInt(document.getElementById('s-lvl').value) || 1;
   db.settings.comfortLimits = document.getElementById('s-comfort').value;
   db.settings.charMethod = document.getElementById('s-method').value;
@@ -3030,12 +3024,15 @@ function saveSettings() {
   db.settings.apiModel = document.getElementById('s-model').value;
   db.settings.apiEndpoint = document.getElementById('s-endpoint').value;
   db.settings.apiKey = document.getElementById('s-key').value;
-  db.settings.autoSaveInterval = parseInt(document.getElementById('s-autosave').value) || 30;
   dmInstruction = document.getElementById('s-instr').value.trim() || DM_INSTRUCTION;
   if (campDir) wfile(campDir, 'instruction.md', dmInstruction).catch(()=>{});
   saveDB();
   startAutoSave();
   updateApiStatus(apiReady());
+  if (db.settings.campaignName !== _oldName) {
+    updateSlotLabel();
+    if (campDir) { if (campParent) ensureCampFolder(); else toast('ℹ️ Папку було вибрано напряму, тому її назва не змінюється. Оберіть батьківську директорію, і програма сама створюватиме папку за назвою гри.', 'info'); }
+  }
   toast('✓ Налаштування збережено', 'success');
 }
 
@@ -3415,7 +3412,7 @@ async function rfile(dir,name){try{return await(await(await dir.getFileHandle(na
 function setFolderStatus(ok){const e=document.getElementById('folder-status');if(e)e.textContent=campDir?(ok===false?'⚠️ Помилка запису в ':'📁 ')+campDir.name:'📁 Папку не вибрано (клік)';}
 function scheduleFolderSave(){if(!campDir)return;clearTimeout(folderTimer);folderTimer=setTimeout(writeCampaign,500);}
 async function writeCampaign(){
-  if(!campDir)return;if(folderBusy){scheduleFolderSave();return;}folderBusy=true;
+  if(!campDir||campLock)return;if(folderBusy){scheduleFolderSave();return;}folderBusy=true;
   try{
     for(const[k,f]of Object.entries(DB_FILES)){let v=db[k];if(k==='settings'){v={...v};delete v.apiKey;}await wfile(campDir,f,JSON.stringify(v,null,2));}
     await wfile(campDir,'ПЕРЕВІРКА.db',JSON.stringify({lastSave:db.lastSave,session:db.settings.sessionNumber},null,2));
@@ -3438,14 +3435,14 @@ async function pickCampaignFolder(){
     const root=await window.showDirectoryPicker({mode:'readwrite'});
     let dir=root;
     if(await rfile(root,'settings.db')===null){const nm='DnD_'+(db.settings.campaignName||'Кампанія').replace(/[^\wа-яіїєґ0-9]+/gi,'_');dir=await root.getDirectoryHandle(nm,{create:true});}
-    campDir=dir;auditLog('access','доступ до папки',dir.name,'ok','користувач надав читання й запис');await idbPut('campaignDir',dir);await loadCampaign();
+    campDir=dir;campParent=(dir!==root)?root:null;await idbPut('campaignRoot',campParent);auditLog('access','доступ до папки',dir.name,'ok','користувач надав читання й запис');await idbPut('campaignDir',dir);await loadCampaign();
     const mat=await dir.getDirectoryHandle('materials',{create:true});
     if(!folderHandle){folderHandle=mat;await saveFolderHandle(mat);scanFolder().catch(()=>{});}
     await writeCampaign();closeModal();await refreshAll();toast('📁 Папка кампанії: '+dir.name,'success');
   }catch(e){if(e.name!=='AbortError')toast('❌ '+e.message,'error');}
 }
 async function restoreFolder(){
-  try{if(await pendingHandle.requestPermission({mode:'readwrite'})==='granted'){campDir=pendingHandle;auditLog('access','доступ до папки',pendingHandle.name,'ok','доступ відновлено користувачем');await loadCampaign();await writeCampaign();closeModal();await refreshAll();toast('📁 Доступ відновлено','success');}else toast('Доступ не надано','error');}catch(e){toast('❌ '+e.message,'error');}
+  try{if(await pendingHandle.requestPermission({mode:'readwrite'})==='granted'){campDir=pendingHandle;campParent=await idbGet('campaignRoot').catch(()=>null);auditLog('access','доступ до папки',pendingHandle.name,'ok','доступ відновлено користувачем');await ensureCampFolder(undefined,undefined,false);await loadCampaign();await writeCampaign();closeModal();await refreshAll();toast('📁 Доступ відновлено','success');}else toast('Доступ не надано','error');}catch(e){toast('❌ '+e.message,'error');}
 }
 function showFolderModal(h){
   if(!window.showDirectoryPicker){toast('Вибір папки потребує Chrome/Edge. Дані зберігаються лише в браузері.','error');return;}
@@ -3457,7 +3454,7 @@ function folderMenu(){showFolderModal(campDir||pendingHandle);}
 async function initCampaignFolder(){
   try{
     const h=await idbGet('campaignDir');
-    if(h){const p=await h.queryPermission({mode:'readwrite'});if(p==='granted'){campDir=h;auditLog('access','доступ до папки',h.name,'ok','дозвіл браузера чинний');await loadCampaign();await writeCampaign();}else showFolderModal(h);}
+    if(h){const p=await h.queryPermission({mode:'readwrite'});if(p==='granted'){campDir=h;campParent=await idbGet('campaignRoot').catch(()=>null);auditLog('access','доступ до папки',h.name,'ok','дозвіл браузера чинний');await ensureCampFolder(undefined,undefined,false);await loadCampaign();await writeCampaign();}else showFolderModal(h);}
     else showFolderModal(null);
   }catch(e){console.warn(e);}
   setFolderStatus();
@@ -4067,23 +4064,24 @@ function slotCreate(kind){
   const ix=slotsIdx();ix.slots.push({id,name,kind,created:Date.now(),updated:Date.now(),...slotMeta(nd)});slotsSave(ix);
   slotSwitch(id);
 }
-function slotSwitch(id){
+async function slotSwitch(id){
   if(isGenerating){toast('Дочекайтесь відповіді ДМа','error');return;}
   const ix=slotsIdx(),raw=localStorage.getItem('dnd_slot_'+id);if(!ix||!raw){toast('Збереження не знайдено','error');return;}
   let d;try{d=JSON.parse(raw);}catch(e){toast('Збереження пошкоджено','error');return;}
-  if(ix.active!==id){saveDB();slotTouch();}
+  if(ix.active!==id){saveDB();slotTouch();if(campDir){campLock=false;await writeCampaign();}}
   const api=pickApi(db.settings);
   ix.active=id;slotsSave(ix);
   db={...structuredClone(DEFAULT_DB),...d,settings:{...DEFAULT_DB.settings,...(d.settings||{}),...api,slotId:id}};
   pnl.idx=0;pnl.tab='main';cbSel=null;
-  saveDB();updateSlotLabel();closeModal();
+  campLock=!!campParent;
+  saveDB();updateSlotLabel();closeModal();ensureCampFolder();
   document.querySelector('.nav-item[data-view="chat"]')?.click();
   auditLog('system','слот: завантажено',db.settings.campaignName,'ok','');refreshAll();toast(`▶ Завантажено: «${db.settings.campaignName}»`,'success');
 }
 function slotRename(id){
   const ix=slotsIdx(),s=ix.slots.find(x=>x.id===id),n=prompt('Нова назва:',s.name);if(!n||!n.trim())return;
-  if(id===ix.active){db.settings.campaignName=n.trim();saveDB();}
-  else{const d=slotData(id);d.settings.campaignName=n.trim();localStorage.setItem('dnd_slot_'+id,JSON.stringify(d));s.name=n.trim();slotsSave(ix);}
+  if(id===ix.active){db.settings.campaignName=n.trim();saveDB();ensureCampFolder();}
+  else{const d=slotData(id);d.settings.campaignName=n.trim();localStorage.setItem('dnd_slot_'+id,JSON.stringify(d));s.name=n.trim();slotsSave(ix);ensureCampFolder(id,n.trim());}
   updateSlotLabel();openSlots();
 }
 function slotDup(id){
@@ -4274,6 +4272,68 @@ function slashRun(c,arg){
     case 'аудит':openAudit();return true;
   }
   return false;
+}
+
+/* ==================== ПАПКА ЗБЕРЕЖЕННЯ: власна папка для кожної гри, перейменування разом із назвою ==================== */
+let campParent=null,campLock=false;
+const folderNameFor=n=>'DnD_'+(String(n||'Кампанія').replace(/[^\wа-яіїєґ0-9]+/gi,'_').replace(/^_+|_+$/g,'').slice(0,60)||'Кампанія');
+async function parentOk(){
+  if(!campParent)return false;
+  try{if(await campParent.queryPermission({mode:'readwrite'})==='granted')return true;return (await campParent.requestPermission({mode:'readwrite'}))==='granted';}catch(e){return false;}
+}
+async function findSlotFolder(sid){
+  for await(const e of campParent.values()){
+    if(e.kind!=='directory'||!e.name.startsWith('DnD_'))continue;
+    const t=await rfile(e,'settings.db');if(!t)continue;
+    try{if(JSON.parse(t).slotId===sid)return e;}catch(err){}
+  }
+  return null;
+}
+async function uniqueFolderName(base,except){
+  let n=base,i=2;
+  for(;;){try{const h=await campParent.getDirectoryHandle(n);if(except&&await h.isSameEntry(except))return n;n=base+'_'+i++;}catch(e){return n;}}
+}
+async function countFiles(d){let c=0;for await(const e of d.values())c+=e.kind==='file'?1:await countFiles(e);return c;}
+async function copyDir(src,dst){
+  let c=0;
+  for await(const e of src.values()){
+    if(e.kind==='file'){const f=await e.getFile(),w=await(await dst.getFileHandle(e.name,{create:true})).createWritable();await w.write(f);await w.close();c++;}
+    else c+=await copyDir(e,await dst.getDirectoryHandle(e.name,{create:true}));
+  }
+  return c;
+}
+async function renameFolder(dir,newName){
+  if(typeof dir.move==='function'){try{await dir.move(newName);return dir;}catch(e){}}
+  const dst=await campParent.getDirectoryHandle(newName,{create:true}),n=await countFiles(dir),m=await copyDir(dir,dst);
+  if(m!==n)throw new Error('копіювання неповне, стару папку збережено');
+  await campParent.removeEntry(dir.name,{recursive:true});
+  return dst;
+}
+async function ensureCampFolder(sid=db.settings.slotId,name=db.settings.campaignName,write=true){
+  const act=sid===db.settings.slotId;
+  if(!campParent){if(act)campLock=false;return;}
+  try{
+    if(!(await parentOk()))return;
+    const want=folderNameFor(name);let dir=await findSlotFolder(sid);
+    if(!dir&&act&&campDir){
+      const rel=await campParent.resolve(campDir).catch(()=>null);
+      if(rel&&rel.length===1){const t=await rfile(campDir,'settings.db');let o=null;try{o=t?JSON.parse(t).slotId:null;}catch(e){}if(!o)dir=campDir;}
+    }
+    if(!dir){if(!act)return;dir=await campParent.getDirectoryHandle(await uniqueFolderName(want),{create:true});}
+    else if(dir.name!==want){
+      const nn=await uniqueFolderName(want,dir);
+      if(nn!==dir.name){
+        const old=dir.name;let rel=null;
+        if(act&&folderHandle&&campDir)try{rel=await campDir.resolve(folderHandle);}catch(e){}
+        dir=await renameFolder(dir,nn);
+        if(act&&rel&&rel.length){try{let h=dir;for(const p of rel)h=await h.getDirectoryHandle(p);folderHandle=h;await saveFolderHandle(h);}catch(e){}}
+        auditLog('system','папку збереження перейменовано',nn,'ok',old+' → '+nn);toast('📁 Папку перейменовано: '+nn,'info');
+      }
+    }
+    if(act){campDir=dir;await idbPut('campaignDir',dir);campLock=false;if(write)await writeCampaign();setFolderStatus(true);}
+  }catch(e){
+    console.warn(e);auditLog('system','перейменування папки',name,'error',e.message);toast('⚠️ Папку не вдалося перейменувати: '+e.message,'error');
+  }finally{if(act){campLock=false;if(campDir)scheduleFolderSave();}}
 }
 
 init();
