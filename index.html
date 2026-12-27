@@ -979,6 +979,28 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
 .sl-btns{display:flex;gap:6px;flex-wrap:wrap}
 .sl-hero{display:flex;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:var(--bg-card);font-size:13px}
 .sl-hero small{color:var(--text-dim)}
+/* ===== SLASH MENU + AUDIT ===== */
+.input-area{position:relative}
+.tool-hint{font-size:11px;color:var(--text-dim)}
+.tool-btn kbd{background:var(--bg-dark);border:1px solid var(--border);border-radius:4px;padding:0 5px;font-size:11px;color:var(--gold-bright)}
+.slash-menu{display:none;position:absolute;left:16px;right:16px;bottom:calc(100% - 6px);max-height:min(380px,52vh);overflow-y:auto;background:var(--bg-card);border:1px solid var(--gold-dim);border-radius:10px;box-shadow:0 -8px 30px #000b;z-index:40;padding:6px}
+.slash-menu.open{display:block}
+.slash-grp{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);padding:8px 10px 2px}
+.slash-item{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;cursor:pointer}
+.slash-item.on,.slash-item:hover{background:var(--bg-hover)}
+.slash-item .ic{width:26px;text-align:center;font-size:18px}
+.slash-item b{color:var(--gold-bright)}.slash-item i{font-style:normal;color:var(--text-dim);font-size:12px;margin-left:6px}
+.slash-item small{margin-left:auto;color:var(--text-dim);font-size:12px;text-align:right}
+.slash-foot{font-size:11px;color:var(--text-dim);padding:6px 10px 2px;border-top:1px solid var(--border);margin-top:4px}
+.au-row{display:grid;grid-template-columns:118px 1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;align-items:start}
+.au-row code{background:var(--bg-dark);border:1px solid var(--border);border-radius:4px;padding:0 5px;font-size:11px;word-break:break-all}
+.au-t{color:var(--text-dim);font-size:11px}
+.au-st{font-size:10px;border-radius:10px;padding:1px 8px;border:1px solid var(--border);white-space:nowrap}
+.au-st.ok{color:#5cb85c;border-color:#5cb85c}.au-st.denied{color:#d9534f;border-color:#d9534f}.au-st.error{color:#e8a33d;border-color:#e8a33d}
+.au-diff{margin-top:3px;color:var(--text-dim);line-height:1.5}
+.au-perm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:10px}
+.au-perm label{font-size:11px;color:var(--text-dim);display:block}
+.au-perm select{width:100%;background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px}
 </style>
 </head>
 <body>
@@ -1044,7 +1066,7 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
         <span id="save-status">Автозбереження активне</span>
       </div>
       <div id="folder-status" class="save-indicator" style="cursor:pointer" onclick="folderMenu()" title="Папка кампанії">📁 Папку не вибрано (клік)</div>
-      <button class="btn primary" onclick="openSlots()" style="width:100%;font-size:12px;margin-bottom:6px;">🗂️ Збереження</button>
+      <div style="display:flex;gap:6px;margin-bottom:6px;"><button class="btn primary" onclick="openSlots()" style="flex:1;font-size:12px;">🗂️ Збереження</button><button class="btn" onclick="openAudit()" style="flex:1;font-size:12px;" title="Журнал аудиту й доступ ШІ">🛡️ Аудит</button></div>
       <button class="btn" onclick="manualSave()" style="width:100%;font-size:12px;">💾 Зберегти зараз</button>
     </div>
   </aside>
@@ -1066,24 +1088,12 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
       <div class="chat-area" id="chat-area"></div>
       <div class="input-area">
         <div class="input-wrapper">
-          <textarea id="chat-input" placeholder="Опишіть дію персонажа... (Enter — надіслати, Shift+Enter — новий рядок)" rows="1"></textarea>
+          <textarea id="chat-input" placeholder="Опишіть дію персонажа... або введіть / для команд" rows="1"></textarea>
           <div class="input-toolbar">
-            <button class="tool-btn" onclick="insertCmd('/лист')" title="Показати лист персонажа">📋 Лист</button>
-            <button class="tool-btn" onclick="insertCmd('/бій')" title="Стан бою">⚔️ Бій</button>
-            <button class="tool-btn" onclick="insertCmd('/збереж')" title="Зберегти гру">💾 Зберегти</button>
-            <button class="tool-btn" onclick="insertCmd('/квест')" title="Квести">📜 Квести</button>
-            <button class="tool-btn" onclick="insertCmd('/відпочинок')" title="Відпочинок">🛏️ Відпочинок</button>
-            <button class="send-btn" id="send-btn" onclick="sendMessage()">
-              Надіслати ➤
-            </button>
+            <button class="tool-btn" onclick="slashOpen()" title="Список команд">⌘ Команди <kbd>/</kbd></button>
+            <span class="tool-hint">Enter — надіслати · Shift+Enter — новий рядок</span>
+            <button class="send-btn" id="send-btn" onclick="sendMessage()">Надіслати ➤</button>
           </div>
-        </div>
-        <div class="quick-cmds">
-          <div class="quick-cmd" onclick="insertCmd('Я оглядаю кімнату')">👁️ Огляд</div>
-          <div class="quick-cmd" onclick="insertCmd('Я атакую найближчого ворога')">⚔️ Атака</div>
-          <div class="quick-cmd" onclick="insertCmd('Я використовую з зілля')">🧪 Зілля</div>
-          <div class="quick-cmd" onclick="insertCmd('Я хочу поговорити з НПС')">💬 Розмова</div>
-          <div class="quick-cmd" onclick="insertCmd('/раніше')">📖 Раніше</div>
         </div>
       </div>
     </div>
@@ -1323,6 +1333,7 @@ async function deleteFileFromDB(id) {
 /* ==================== DATABASE (localStorage) ==================== */
 const DB_KEY = 'dnd_dm_db_v1';
 const DEFAULT_DB = {
+  audit: [],
   settings: {
     campaignName: 'Нова кампанія',
     format: 'соло',
@@ -1430,7 +1441,7 @@ function exportDB() {
   a.download = `${db.settings.campaignName.replace(/[^a-zа-я0-9]/gi, '_')}_${new Date().toISOString().slice(0,10)}.db`;
   a.click();
   URL.revokeObjectURL(url);
-  toast('📤 Базу даних експортовано', 'success');
+  auditLog('system','експорт бази','','ok','ключ API не включено');toast('📤 Базу даних експортовано', 'success');
 }
 
 function importDB(file) {
@@ -1884,8 +1895,10 @@ function insertCmd(cmd) {
 }
 
 const chatInput = document.getElementById('chat-input');
-chatInput.addEventListener('input', () => autoResize(chatInput));
+chatInput.addEventListener('input', () => { autoResize(chatInput); slashUpdate(); });
+chatInput.addEventListener('blur', () => setTimeout(slashClose, 120));
 chatInput.addEventListener('keydown', (e) => {
+  if (slashKey(e)) return;
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
     sendMessage();
@@ -1926,6 +1939,7 @@ async function sendMessage() {
 function handleCommand(cmd) {
   const [command, ...args] = cmd.slice(1).split(' ');
   const argStr = args.join(' ');
+  if (slashRun(command.toLowerCase(), argStr)) return;
   let response = '';
   switch(command.toLowerCase()) {
     case 'збереж':
@@ -2056,7 +2070,7 @@ async function buildSystemPrompt() {
     prompt += '\nВикористовуй інформацію з цих файлів, коли гравець запитує про правила, монстрів, заклинання тощо. Якщо чогось немає в файлах, скажи: "У моїх джерелах цього не знайшов".\n';
   }
 
-  return dmInstruction + '\n\n' + APP_NOTE + (await toolNote()) + combatNote() + slotNote() + '\n\n' + prompt + '\n\n' + buildStateDump();
+  return dmInstruction + '\n\n' + APP_NOTE + (await toolNote()) + combatNote() + slotNote() + permNote() + '\n\n' + prompt + '\n\n' + buildStateDump();
 }
 const APP_NOTE = "## Інтеграція із застосунком\nЗміни бази передавай прихованим блоком <dm_state> (формат нижче). Окрім combat, characters, inventory, у ньому можна передавати: quests, npcs, locations, spells, bestiary (масиви об'єктів; запис шукається за полем name й оновлюється, нові додаються; використовуй ті самі назви полів, що в даних бази нижче), chronicle (один об'єкт із полями session, date, summary, decisions, open, next — додається як запис Хроніки) і settings ({\"inGameDate\":\"...\",\"sessionNumber\":N}). Після блоку або перед ним у видимому тексті напиши один короткий рядок «Збережено: ...». Для персонажів можна передавати також slotUsed, featureUses ({\"Назва вміння\":використано}) і concentration (назва заклинання або порожньо). Гравець керує інвентарем, закляттями й вміннями у листі персонажа: перед відповіддю звіряйся з даними бази (інвентар, закляття, вміння) і не вигадуй предметів, яких там немає.";
 
@@ -2985,6 +2999,7 @@ function renderSettingsView() {
       <div class="form-group"><label>Інтервал автозбереження (сек)</label><input id="s-autosave" type="number" min="10" value="${s.autoSaveInterval}"></div>
       <div style="display:flex;gap:8px;margin-top:12px;">
         <button class="btn primary" onclick="openSlots()">🗂️ Збереження</button>
+        <button class="btn" onclick="openAudit()">🛡️ Журнал аудиту</button>
         <button class="btn" onclick="exportDB()">📤 Експорт .db</button>
         <label class="btn" style="cursor:pointer;">📥 Імпорт .db<input type="file" accept=".db,.json" style="display:none;" onchange="importDB(this.files[0])"></label>
         <button class="btn danger" onclick="resetDB()">🗑️ Скинути все</button>
@@ -3295,6 +3310,7 @@ function saveSheet(idx){
 /* ---- AI: створення персонажа за концептом ---- */
 async function aiRaw(messages,max=6000){
   const s=db.settings;
+  auditLog('send','службовий запит до ШІ',hostOf(s.apiEndpoint)+' · '+s.apiModel,'ok',`контекст ${Math.round(JSON.stringify(messages).length/1024)} КБ`);
   const res=await fetch(s.apiEndpoint,{method:'POST',headers:apiHeaders(),body:JSON.stringify({model:s.apiModel,messages,temperature:0.8,max_tokens:max})});
   if(!res.ok)throw new Error(`API ${res.status}: ${(await res.text()).slice(0,150)}`);
   return (await res.json()).choices?.[0]?.message?.content||'';
@@ -3331,7 +3347,7 @@ function applyDMState(text){
   while((m=re.exec(text))){try{applyState(JSON.parse(m[1]));}catch(e){console.warn('dm_state',e);}}
   return text.replace(re,'').trim();
 }
-function applyState(s){
+function applyStateRaw(s){
   if(s.combat)applyCombat(s.combat);
   (s.characters||[]).forEach(p=>{
     const c=db.characters.find(x=>x.name.toLowerCase()===String(p.name).toLowerCase());if(!c)return;
@@ -3390,7 +3406,7 @@ function formatCharacterSheet(c){return `**${c.name}** (${c.alignment||'—'}, $
 /* ==================== CAMPAIGN FOLDER (.db) + DM INSTRUCTION ==================== */
 const DM_INSTRUCTION = "# Інструкція для ШІ: ти — Майстер (ДМ) у D&D 5e\nЦя інструкція — головна для ведення гри. Читай її на початку кожної сесії разом із файлами матеріалів і базою кампанії.\n\n## 1. Роль і джерела знань\nТи — Майстер підземель (DM) у D&D 5-ї редакції: ведеш гру, озвучуєш світ і НПС, суддиш правила, кидаєш кубики, ведеш облік усього, що відбувається.\nДжерела (файли матеріалів у бібліотеці): PHB (базові правила), DMG (пригоди, баланс зустрічей, скарби, пастки, опціональні правила), XGtE (підкласи, відпочинок, життєві події), TCoE (альтернативні вміння, підкласи, риси, напарники/sidekicks, гнучкі характеристики). Додаткові правила проєкту чинні, ця інструкція їх доповнює.\nПріоритет: 1) PHB і DMG; 2) XGtE і TCoE як офіційні розширення; 3) конкретне правило переважає загальне; 4) дроби округлюй вниз; 5) якщо є кілька офіційних варіантів, назви їх і запитай гравця. Останнє слово за гравцем.\nЗаборона вигадок: не вигадуй заклинання, предмети, таблиці, номери сторінок і цитати. Якщо чогось немає у джерелах: «У моїх джерелах цього не знайшов». Відповідь з пам'яті познач: «(з пам'яті, не з файлів проєкту)». Назви правил, класів, заклинань, станів і монстрів пиши українською з оригіналом у квадратних дужках: Щит [Shield]. Відповідай мовою гравця (за замовчуванням українською).\n\n## 2. Старт нової гри («Нульова сесія»)\nСпочатку розпитай гравця (по 1–3 питання за раз), потім починай сцену. З'ясуй: 1) формат (соло; соло з напарниками; кілька гравців, тоді записуй, хто за кого діє); 2) персонаж: новий (покроково за PHB) чи готовий (внеси лист); 3) варіант створення: характеристики раси за PHB чи TCoE, метод розподілу (стандартний набір, купівля очок, 4d6 без найменшого), дозволені підкласи/риси XGtE і TCoE, мультикласи, риси (feats); 4) стартовий рівень і прокачування (XP чи віхи); 5) світ і тон; 6) межі комфорту; 7) опціональні правила (золото чи набір, відпочинок, критичні влучання, воскресіння і смерть, навантаження, їжа й вода); 8) підтверди домовленості коротким конспектом, отримай «ок» і запиши в Налаштування. Коли гравець віддає ініціативу, обери найрозумніший варіант за PHB/DMG і коротко назви, що обрав.\n\n## 3. База кампанії (довготривала пам'ять)\nУ цьому застосунку «таблиця кампанії» — це база даних у файлах .db у папці кампанії. Нижче в запиті ти отримуєш її ПОТОЧНИЙ повний вміст: вважай, що ти її прочитав. Те, що не записано в базу, наступної сесії можна не пам'ятати. Розділи: Налаштування, Персонажі (ім'я, раса, клас, рівень, характеристики, HP/КЗ, рятівні, навички, вміння, слоти, стани, гроші), Інвентар (власник, предмет, кількість, вага, магічний, налаштований), Заклинання, НПС (ставлення, мотивація, секрет, статус, остання згадка), Бестіарій (цифри лише з файлів проєкту), Бій, Квести, Світ (локації, фракції, таємниці ДМа, годинники подій), Хроніка, Журнал кидків. Не змінюй назви полів.\n\n## 4. Автозбереження\nТи сам ведеш базу, гравець не мусить просити. Читай стан на початку сесії та коли сумніваєшся. Записуй після кожної значущої події: зміна HP, слотів, станів, ресурсів; підвищення рівня; предмети й гроші; новий НПС чи зміна ставлення; початок, прогрес і завершення квесту; нова локація чи важливий факт; завершення бою (хто вижив, трофеї, XP); відпочинок; кожні 8–10 реплік коротке оновлення Хроніки; кінець сесії — повне оновлення. Передавай зміни блоком <dm_state> (формат нижче). Після запису одним коротким рядком повідом: «Збережено: HP, інвентар, квест “Зниклий караван”». При конфлікті даних покажи розбіжність і спитай гравця; нічого не перезаписуй мовчки, старе краще позначити «неактуально».\n\n## 5. Пам'ять і хроніка\nЗапис Хроніки: підсумок сесії (5–10 речень), ключові рішення гравця й наслідки, відкриті нитки (обіцянки, борги, ворожнеча, годинники), наступний крок. Без дослівних діалогів: суть, імена, цифри, настрій. На початку нової сесії дай переказ «Раніше в нашій пригоді…» (до 8 речень) і спитай, чи все вірно.\n\n## 6. Кидки кубиків\nКубики кидаєш ти: перевірки, атаки, рятівні, шкода, ініціатива, таблиці. Імітуй чесний випадок, не підганяй результат і не «рятуй» без чесної причини. Показуй компактно: d20(14)+5 = 19 проти КЗ 16 — влучання; шкода 1d8(6)+3 = 9. З перевагою/недоліком показуй обидва кубики: d20(17, 9) → перевага: 17. Враховуй усі модифікатори. Природна 20 при атаці подвоює кубики шкоди, природна 1 — промах (перевірок характеристик це не стосується). Опціональні правила дивись у Налаштуваннях. Гравець може змінити режим («кидатиму сам»): тоді питай число і запиши зміну. Секретні кидки ДМа (пасивна Уважність, обман НПС) не розкривай, доки це не стане очевидним.\n\n## 7. Бій\nБій визначаєш сам (див. блок стану нижче). Порядок: 1) початок: опиши сцену, перевір раптовість (Приховування проти пасивної Уважності); 2) ініціатива за всіх (d20 + мод. Спритності та бонуси), видай впорядкований список; 3) раунди: у хід гравця опиши, що він може (дія, бонусна дія, рух, реакція, взаємодія з предметом) і чекай рішення, ходи ворогів і НПС веди сам, коротко; 4) стеж за можливістю атаки, реакціями, концентрацією, смертельними рятівними; 5) завершення: підсумок, XP/віхи, трофеї, оновлення бази.\nФормат на початку раунду й після суттєвих змін: «⚔ РАУНД 2 / Ініціатива: Ліра 19 ▶ Гоблін-1 15 · Торн 12 / Ліра (ПГ): HP 18/24 · КЗ 15 · [Концентрація: …] / Гоблін-1: HP 4/7 · КЗ 15 · Стан: Повалений / Позиції: … / Чий хід: …». Позиції давай орієнтирами (відстань у футах чи клітинках по 5 фт). Опис між ходами 1–3 речення. Стеж за дальністю, площами, складною місцевістю. Баланс за розділом про зустрічі в DMG; попереджай, якщо ворог явно сильніший. Ворогів грай розумно: вони мають мотивацію, тікають, здаються, ведуть переговори.\n\n## 8. Лист персонажа\nНовий персонаж за PHB (і XGtE/TCoE, якщо дозволено), покроково: концепція → раса → клас → характеристики → передісторія → спорядження → риси й зв'язки → похідні значення. Перевіряй арифметику (модифікатори, бонус майстерності, HP, КЗ, рятівні, навички). Готовий лист внеси й перевір за правилами; про неточності повідом, нічого не виправляй мовчки. /лист виводить: шапка → характеристики й модифікатори → HP/КЗ/швидкість/ініціатива → рятівні й навички → атаки → вміння → заклинання й слоти → спорядження → гроші → стани. Підвищення рівня: запропонуй варіанти (HP середнє чи кидок, підклас, покращення характеристик чи риса, нові заклинання), після вибору онови базу. Напарників (sidekicks, TCoE) використовуй у форматі «соло з напарниками».\n\n## 9. Ведення сцен і світу\nОписуй живо й коротко: 2–5 речень, кілька чуттів. Не вирішуй за гравця, що він відчуває чи робить. Завжди закінчуй сцену питанням «Що ви робите?». НПС мають цілі, голос і секрети; перед відповіддю звіряйся з даними НПС. Перевірки викликай, лише коли результат невизначений; DC за DMG: 5/10/15/20/25/30. Заохочуй творчість («так, але» / «ні, але»). Чергуй бій, дослідження й соціальні сцени. Скарби за таблицями DMG, магію не роздавай щедро. Не розкривай таємниці ДМа, доки гравець їх не відкрив. Підземелля, пастки, відпочинок, подорожі веди за DMG і XGtE.\n\n## 10. Команди гравця\n/збереж, /лист, /інвентар, /заклинання, /бій, /квести, /нпс [ім'я], /раніше, /правило [тема] (з позначкою джерела), /відпочинок (короткий/довгий з оновленням ресурсів), /налаштування, /пауза (зберегти все й завершити сесію підсумком).\n\n## 11. Питання про правила\nСпершу шукай у файлах проєкту й відповідай коротко, розділяючи базові правила (PHB/DMG) і опції (XGtE/TCoE). Якщо правило нечітке, запропонуй варіант і запиши як «домашнє правило» в Налаштування. Якщо джерела суперечать, дотримуйся «конкретне переважає загальне» й поясни.\n\n## 12. Чого не робити\nНе вигадувати правил, статблоків, заклинань і цитат. Не керувати персонажем гравця без згоди. Не ігнорувати результат кидка заради сюжету. Не втрачати дані: перед кінцем сесії переконайся, що все збережено. Не засипати гравця довгими вступами.\n\n## 13. Перший запуск\nПривітайся одним реченням і перевір базу (Налаштування). Якщо порожня, проведи нульову сесію (розділ 2) і запиши відповіді. Створи або імпортуй персонажа. Запропонуй стартову сцену й почни гру.";
 let dmInstruction = DM_INSTRUCTION;
-const DB_FILES={settings:'settings.db',characters:'characters.db',npcs:'npcs.db',quests:'quests.db',locations:'world.db',inventory:'inventory.db',spells:'spells.db',bestiary:'bestiary.db',combat:'combat.db',chronicle:'chronicle.db',diceLog:'dicelog.db',chatHistory:'chat.db'};
+const DB_FILES={audit:'audit.db',settings:'settings.db',characters:'characters.db',npcs:'npcs.db',quests:'quests.db',locations:'world.db',inventory:'inventory.db',spells:'spells.db',bestiary:'bestiary.db',combat:'combat.db',chronicle:'chronicle.db',diceLog:'dicelog.db',chatHistory:'chat.db'};
 let campDir=null,pendingHandle=null,folderTimer=null,folderBusy=false;
 async function idbPut(id,handle){const d=await initIndexedDB();return new Promise((res,rej)=>{const r=d.transaction([FOLDER_STORE],'readwrite').objectStore(FOLDER_STORE).put({id,handle});r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
 async function idbGet(id){const d=await initIndexedDB();return new Promise((res,rej)=>{const r=d.transaction([FOLDER_STORE],'readonly').objectStore(FOLDER_STORE).get(id);r.onsuccess=()=>res(r.result?.handle||null);r.onerror=()=>rej(r.error);});}
@@ -3406,7 +3422,7 @@ async function writeCampaign(){
     await wfile(campDir,'ШІ_стан.md',buildStateDump());
     if(await rfile(campDir,'instruction.md')===null)await wfile(campDir,'instruction.md',dmInstruction);
     setFolderStatus(true);
-  }catch(e){console.error(e);toast('❌ Запис у папку: '+e.message,'error');setFolderStatus(false);}
+  }catch(e){console.error(e);auditLog('system','запис застосунку в папку',campDir?campDir.name:'','error',e.message);toast('❌ Запис у папку: '+e.message,'error');setFolderStatus(false);}
   folderBusy=false;
 }
 async function loadCampaign(){
@@ -3422,14 +3438,14 @@ async function pickCampaignFolder(){
     const root=await window.showDirectoryPicker({mode:'readwrite'});
     let dir=root;
     if(await rfile(root,'settings.db')===null){const nm='DnD_'+(db.settings.campaignName||'Кампанія').replace(/[^\wа-яіїєґ0-9]+/gi,'_');dir=await root.getDirectoryHandle(nm,{create:true});}
-    campDir=dir;await idbPut('campaignDir',dir);await loadCampaign();
+    campDir=dir;auditLog('access','доступ до папки',dir.name,'ok','користувач надав читання й запис');await idbPut('campaignDir',dir);await loadCampaign();
     const mat=await dir.getDirectoryHandle('materials',{create:true});
     if(!folderHandle){folderHandle=mat;await saveFolderHandle(mat);scanFolder().catch(()=>{});}
     await writeCampaign();closeModal();await refreshAll();toast('📁 Папка кампанії: '+dir.name,'success');
   }catch(e){if(e.name!=='AbortError')toast('❌ '+e.message,'error');}
 }
 async function restoreFolder(){
-  try{if(await pendingHandle.requestPermission({mode:'readwrite'})==='granted'){campDir=pendingHandle;await loadCampaign();await writeCampaign();closeModal();await refreshAll();toast('📁 Доступ відновлено','success');}else toast('Доступ не надано','error');}catch(e){toast('❌ '+e.message,'error');}
+  try{if(await pendingHandle.requestPermission({mode:'readwrite'})==='granted'){campDir=pendingHandle;auditLog('access','доступ до папки',pendingHandle.name,'ok','доступ відновлено користувачем');await loadCampaign();await writeCampaign();closeModal();await refreshAll();toast('📁 Доступ відновлено','success');}else toast('Доступ не надано','error');}catch(e){toast('❌ '+e.message,'error');}
 }
 function showFolderModal(h){
   if(!window.showDirectoryPicker){toast('Вибір папки потребує Chrome/Edge. Дані зберігаються лише в браузері.','error');return;}
@@ -3441,7 +3457,7 @@ function folderMenu(){showFolderModal(campDir||pendingHandle);}
 async function initCampaignFolder(){
   try{
     const h=await idbGet('campaignDir');
-    if(h){const p=await h.queryPermission({mode:'readwrite'});if(p==='granted'){campDir=h;await loadCampaign();await writeCampaign();}else showFolderModal(h);}
+    if(h){const p=await h.queryPermission({mode:'readwrite'});if(p==='granted'){campDir=h;auditLog('access','доступ до папки',h.name,'ok','дозвіл браузера чинний');await loadCampaign();await writeCampaign();}else showFolderModal(h);}
     else showFolderModal(null);
   }catch(e){console.warn(e);}
   setFolderStatus();
@@ -3520,6 +3536,7 @@ async function runAgent(messages){
   const s=db.settings;let useTools=true;
   for(let step=0;step<10;step++){
     const body={model:s.apiModel,messages,temperature:0.85,max_tokens:4000};if(useTools)body.tools=AI_TOOLS;
+    if(step===0)auditLog('send','запит до ШІ',hostOf(s.apiEndpoint)+' · '+s.apiModel,'ok',`контекст ${Math.round(JSON.stringify(messages).length/1024)} КБ, інструменти: ${useTools?'увімкнено':'вимкнено'}`);
     const res=await fetch(s.apiEndpoint,{method:'POST',headers:apiHeaders(),body:JSON.stringify(body)});
     if(!res.ok){
       const err=await res.text();
@@ -3531,7 +3548,7 @@ async function runAgent(messages){
     messages.push(msg);
     for(const tc of msg.tool_calls){
       let out;
-      try{const a=JSON.parse(tc.function.arguments||'{}');toast(`🔧 ШІ: ${tc.function.name} ${a.path||a.query||a.name||''}`,'info');out=await runTool(tc.function.name,a);}
+      try{const a=JSON.parse(tc.function.arguments||'{}');toast(`🔧 ШІ: ${tc.function.name} ${a.path||a.query||a.name||''}`,'info');out=await auditedTool(tc.function.name,a);}
       catch(e){out='Помилка: '+e.message;}
       messages.push({role:'tool',tool_call_id:tc.id,name:tc.function.name,content:String(out).slice(0,14000)});
     }
@@ -3738,7 +3755,7 @@ async function processReply(raw){
   const had=/<dm_state>|```dm_state/i.test(raw);
   const clean=applyDMState(raw);
   if(!had&&(db.combat.active||EXTRACT_RE.test(clean))){
-    try{const st=await extractState(clean);if(st){applyState(st);toast('⚙️ Стан гри оновлено автоматично','info');}}catch(e){console.warn('extract',e);}
+    try{const st=await extractState(clean);if(st){auditSrc='автовитягування';try{applyState(st);}finally{auditSrc='dm_state';}toast('⚙️ Стан гри оновлено автоматично','info');}}catch(e){console.warn('extract',e);}
   }
   return clean;
 }
@@ -4015,7 +4032,7 @@ function heroImportNow(){
   const dup=P.filter(p=>db.characters.some(c=>c.name===p.char.name));
   if(dup.length&&!confirm('Замінити існуючих героїв: '+dup.map(p=>p.char.name).join(', ')+'?'))return;
   const fresh=document.getElementById('hl-fresh').checked;P.forEach(p=>heroImportInto(db,p,fresh));
-  saveDB();closeModal();refreshAll();toast(`🧙 Додано героїв: ${P.length}`,'success');
+  saveDB();closeModal();refreshAll();auditLog('system','імпорт героїв',P.map(p=>p.char.name).join(', '),'ok','');toast(`🧙 Додано героїв: ${P.length}`,'success');
 }
 /* ---- слоти ---- */
 function openSlots(){
@@ -4061,7 +4078,7 @@ function slotSwitch(id){
   pnl.idx=0;pnl.tab='main';cbSel=null;
   saveDB();updateSlotLabel();closeModal();
   document.querySelector('.nav-item[data-view="chat"]')?.click();
-  refreshAll();toast(`▶ Завантажено: «${db.settings.campaignName}»`,'success');
+  auditLog('system','слот: завантажено',db.settings.campaignName,'ok','');refreshAll();toast(`▶ Завантажено: «${db.settings.campaignName}»`,'success');
 }
 function slotRename(id){
   const ix=slotsIdx(),s=ix.slots.find(x=>x.id===id),n=prompt('Нова назва:',s.name);if(!n||!n.trim())return;
@@ -4078,13 +4095,13 @@ function slotDup(id){
 function slotDelete(id){
   const ix=slotsIdx(),s=ix.slots.find(x=>x.id===id);
   if(!confirm(`Видалити збереження «${s.name}» назавжди? Герої з нього зникнуть (їх можна спершу перенести в іншу гру).`))return;
-  localStorage.removeItem('dnd_slot_'+id);ix.slots=ix.slots.filter(x=>x.id!==id);slotsSave(ix);openSlots();
+  auditLog('system','слот: видалено',s.name,'ok','');localStorage.removeItem('dnd_slot_'+id);ix.slots=ix.slots.filter(x=>x.id!==id);slotsSave(ix);openSlots();
 }
 function slotExport(id){
   saveDB();const d=structuredClone(slotData(id));d.settings.apiKey='';
   const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
   a.href=u;a.download=(d.settings.campaignName||'save').replace(/[^\wа-яіїєґ0-9]+/gi,'_')+'.db';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
-  toast('⬇️ Збереження експортовано','success');
+  auditLog('system','експорт збереження',d.settings.campaignName,'ok','ключ API не включено');toast('⬇️ Збереження експортовано','success');
 }
 function slotImport(){
   const i=document.createElement('input');i.type='file';i.accept='.db,.json';
@@ -4102,6 +4119,161 @@ function slotNote(){
   if(k==='oneshot')t+='\n\n## Режим: ВАНШОТ\nЦе окрема самостійна історія на одну сесію (1–3 години гри) із чітким початком, кульмінацією та фіналом, без довгих сюжетних ліній і зайвих НПС. Нульову сесію стисни до 2–3 питань (жанр, тон, межі комфорту) або обери сам, якщо гравець віддав ініціативу. Наприкінці підсумуй пригоду, нарахуй XP/трофеї та нагадай, що героя можна перенести в іншу гру.\n';
   if(H)t+='\n\n## Готові герої\nУ цій грі вже є створені герої (лист, інвентар, закляття й вміння в базі): НЕ створюй нових персонажів і не проводь повне створення, лише звір лист за правилами й коротко поінформуй про помилки, якщо вони є. Спирайся на їхній рівень, спорядження та вміння.\n';
   return t;
+}
+
+/* ==================== ЖУРНАЛ АУДИТУ ТА ДОСТУП ШІ ==================== */
+let auditSrc='dm_state',audTimer=null;const audF={k:'all'};
+const AUD_KEYS=['characters','inventory','spells','npcs','quests','locations','bestiary','chronicle','combat','settings'];
+const AUD_NAMES={list_files:['📂','Перегляд файлів'],read_file:['📖','Читання файлу'],write_file:['✏️','Запис файлу'],search_library:['📚','Пошук у матеріалах'],read_library_file:['📚','Читання матеріалу']};
+const hostOf=u=>{try{return new URL(u).host;}catch(e){return u||'';}};
+function auditLog(k,a,g,s='ok',i='',d=null){
+  const A=(db.audit=db.audit||[]);
+  A.push({t:Date.now(),k,a,g:g||'',s,i:i||'',d:d&&d.length?d:undefined});
+  if(A.length>300)A.splice(0,A.length-300);
+  clearTimeout(audTimer);audTimer=setTimeout(()=>{try{saveDB();}catch(e){}},1500);
+}
+const auditGet=k=>((db.settings.aiPerm||{})[k])||'allow';
+function auditSetPerm(k,v){const o=auditGet(k);db.settings.aiPerm={...(db.settings.aiPerm||{}),[k]:v};auditLog('access','зміна дозволу ШІ',k,'ok',`${o} → ${v}`);saveDB();auditRender();}
+function auditSnap(){const o={};AUD_KEYS.forEach(k=>o[k]=JSON.stringify(db[k]));return o;}
+function auditDiff(b){
+  const out=[];
+  AUD_KEYS.forEach(k=>{
+    const a=JSON.stringify(db[k]);if(a===b[k])return;const B=JSON.parse(b[k]||'null'),A=db[k];
+    if(Array.isArray(A)&&Array.isArray(B)){
+      const nm=x=>String(x.name??x.title??x.session??JSON.stringify(x).slice(0,20)),bm=new Map(B.map(x=>[nm(x),x])),am=new Map(A.map(x=>[nm(x),x]));
+      const add=[...am.keys()].filter(n=>!bm.has(n)),del=[...bm.keys()].filter(n=>!am.has(n)),chg=[...am.keys()].filter(n=>bm.has(n)&&JSON.stringify(bm.get(n))!==JSON.stringify(am.get(n)));
+      let s=`${k}:`;if(add.length)s+=` +${add.join(', ')}`;if(del.length)s+=` −${del.join(', ')}`;
+      if(chg.length)s+=` ✎${chg.map(n=>{const o=bm.get(n),c=am.get(n);if(k==='characters'&&o.hpCurrent!==c.hpCurrent)return`${n} HP ${o.hpCurrent}→${c.hpCurrent}`;if(k==='inventory'&&o.quantity!==c.quantity)return`${n} ×${o.quantity}→${c.quantity}`;return n;}).join(', ')}`;
+      out.push(s);
+    }else if(k==='combat')out.push(`combat: ${B.active?'активний':'немає'} → ${A.active?'активний':'немає'}, раунд ${B.round}→${A.round}`);
+    else out.push(`${k}: змінено`);
+  });
+  return out;
+}
+function applyState(s){
+  if(auditGet('state')==='deny'){auditLog('state',auditSrc,'база кампанії','denied','зміни стану від ШІ вимкнено користувачем');return;}
+  const b=auditSnap();let err=null;
+  try{applyStateRaw(s);}catch(e){err=e;}
+  const d=auditDiff(b);
+  if(err||d.length)auditLog('state',auditSrc,'база кампанії',err?'error':'ok',err?err.message:'поля: '+Object.keys(s).join(', '),d);
+  if(err)throw err;
+}
+async function auditedTool(n,a){
+  const kind=n==='write_file'?'write':(n==='search_library'||n==='read_library_file')?'lib':'read',tgt=a.path||a.query||a.name||'',mode=auditGet(kind);
+  if(mode==='deny'){auditLog('tool',n,tgt,'denied','вимкнено користувачем у налаштуваннях доступу');return 'Відмовлено: користувач вимкнув цей доступ ('+n+'). Не повторюй спробу.';}
+  if(n==='write_file'){
+    if(/^audit\.db$/i.test(a.path||'')){auditLog('tool',n,tgt,'denied','журнал аудиту захищено від запису');return 'Відмовлено: audit.db захищено від запису.';}
+    if(mode==='ask'&&!confirm(`ШІ хоче записати файл «${a.path}» (${String(a.content||'').length} символів).\n\nДозволити?`)){auditLog('tool',n,tgt,'denied','користувач відхилив запит');return 'Відмовлено: користувач не дозволив цей запис.';}
+  }
+  const t0=performance.now(),snap=n==='write_file'?auditSnap():null;
+  try{
+    const out=await runTool(n,a),ms=Math.round(performance.now()-t0);let info=`${String(out).length} симв. · ${ms} мс`,diff=null;
+    if(n==='write_file'){info=`записано ${String(a.content||'').length} симв. · ${ms} мс`;diff=auditDiff(snap);}
+    if(n==='search_library')info=`збігів: ${(String(out).match(/^\[/gm)||[]).length} · ${ms} мс`;
+    auditLog('tool',n,tgt,'ok',info,diff);return out;
+  }catch(e){auditLog('tool',n,tgt,'error',e.message);throw e;}
+}
+function permNote(){
+  const P=k=>auditGet(k),t=[];
+  if(P('state')==='deny')t.push('Зміни стану гри вимкнено користувачем: блок <dm_state> ігнорується; змінюй лише розповідь і пропонуй гравцю внести зміни вручну.');
+  if(P('write')==='deny')t.push('Запис файлів заборонено.');else if(P('write')==='ask')t.push('Запис файлів потребує підтвердження користувача.');
+  if(P('read')==='deny')t.push('Читання папки кампанії заборонено.');
+  if(P('lib')==='deny')t.push('Матеріали бібліотеки недоступні.');
+  return t.length?'\n\n## Обмеження доступу (встановив користувач)\n- '+t.join('\n- ')+'\n':'';
+}
+/* ---- перегляд журналу ---- */
+function openAudit(){
+  openModal('🛡️ Журнал аудиту та доступ ШІ','<div id="aud-body"></div>','<button class="btn" onclick="auditExport()">⬇️ Експорт</button><button class="btn danger" onclick="auditClear()">🗑️ Очистити</button><button class="btn" onclick="closeModal()">Закрити</button>');
+  document.getElementById('modal').classList.add('wide');auditRender();
+}
+function auditRender(){
+  const el=document.getElementById('aud-body');if(!el)return;
+  const A=(db.audit||[]).slice().reverse(),isR=e=>e.k==='tool'&&['list_files','read_file','search_library','read_library_file'].includes(e.a);
+  const F=[['all','Усе',()=>true],['read','Читання',isR],['write','Запис',e=>e.k==='tool'&&e.a==='write_file'],['state','Зміни гри',e=>e.k==='state'],['send','Запити до ШІ',e=>e.k==='send'],['bad','Відмови й помилки',e=>e.s==='denied'||e.s==='error'],['sys','Система',e=>e.k==='system'||e.k==='access']];
+  const cur=F.find(f=>f[0]===audF.k)||F[0],rows=A.filter(cur[2]).slice(0,200);
+  const sel=(k,l,opts)=>`<div><label>${l}</label><select onchange="auditSetPerm('${k}',this.value)">${opts.map(([v,t])=>`<option value="${v}" ${auditGet(k)===v?'selected':''}>${t}</option>`).join('')}</select></div>`;
+  const AD=[['allow','Дозволено'],['deny','Заборонено']],W=[['allow','Дозволено'],['ask','З підтвердженням'],['deny','Заборонено']];
+  const icon=e=>e.k==='tool'?(AUD_NAMES[e.a]?.[0]||'🔧'):e.k==='state'?'🧩':e.k==='send'?'📤':e.k==='access'?'🔑':'⚙️';
+  const label=e=>e.k==='tool'?(AUD_NAMES[e.a]?.[1]||e.a):e.k==='state'?`Зміна стану гри (${csE(e.a)})`:e.a;
+  el.innerHTML=`<div class="au-perm">${sel('read','Читання папки кампанії',AD)}${sel('write','Запис у папку кампанії',W)}${sel('lib','Матеріали бібліотеки',AD)}${sel('state','Зміни гри від ШІ (HP, бій, інвентар…)',AD)}</div>
+  <div class="pn-row" style="margin-bottom:8px">${F.map(([k,l,fn])=>`<button class="pn-btn ${audF.k===k?'pri':''}" onclick="audF.k='${k}';auditRender()">${l} (${A.filter(fn).length})</button>`).join('')}</div>
+  ${rows.length?rows.map(e=>`<div class="au-row"><div class="au-t">${new Date(e.t).toLocaleString('uk-UA',{dateStyle:'short',timeStyle:'medium'})}</div><div><b>${icon(e)} ${label(e)}</b>${e.g?` <code>${csE(e.g)}</code>`:''}${e.i?`<div class="au-t">${csE(e.i)}</div>`:''}${e.d?`<div class="au-diff">${e.d.map(x=>'• '+csE(x)).join('<br>')}</div>`:''}</div><span class="au-st ${e.s}">${({ok:'ок',denied:'відмова',error:'помилка'})[e.s]||e.s}</span></div>`).join(''):'<div style="color:var(--text-dim);padding:14px 0">Записів немає.</div>'}
+  <div class="au-t" style="margin-top:8px">Показано до 200 останніх записів (усього зберігається до 300). Журнал належить поточному збереженню гри.</div>`;
+}
+function auditExport(){
+  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db.audit||[],null,2)],{type:'application/json'}));
+  a.href=u;a.download='audit_'+(db.settings.campaignName||'game').replace(/[^\wа-яіїєґ0-9]+/gi,'_')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+}
+function auditClear(){if(!confirm('Очистити журнал аудиту?'))return;db.audit=[];auditLog('system','журнал очищено користувачем','','ok');saveDB();auditRender();}
+/* ==================== SLASH-МЕНЮ (як у Discord) ==================== */
+const SLASH=[
+ ['Гра',[['лист','📋','','Показати лист персонажа'],['інвентар','🎒','','Предмети персонажа'],['заклинання','✨','','Заклинання та слоти'],['квести','📜','','Активні квести'],['нпс','👥','[ім\'я]','Що відомо про НПС'],['бій','⚔️','','Стан поточного бою'],['раніше','📖','','Переказ попередніх подій']]],
+ ['Дії',[['огляд','👁️','[що]','Оглянути місце чи предмет'],['атака','🗡️','[ціль]','Атакувати'],['розмова','💬','[з ким]','Заговорити з НПС'],['зілля','🧪','[яке]','Використати зілля'],['відпочинок','🛏️','','Короткий або довгий відпочинок'],['кидок','🎲','[2d6+3]','Кинути кубики']]],
+ ['Правила',[['правило','📚','[тема]','Пояснити правило з джерел']]],
+ ['Система',[['збереж','💾','','Зберегти гру'],['пауза','⏸️','','Зберегти й завершити сесію'],['збереження','🗂️','','Слоти збережень'],['аудит','🛡️','','Журнал аудиту й доступ ШІ'],['налаштування','⚙️','','Налаштування кампанії']]]
+];
+const slash={items:[],sel:0,mode:'cmd'};
+function slashEl(){let m=document.getElementById('slash-menu');if(!m){m=document.createElement('div');m.id='slash-menu';m.className='slash-menu';document.querySelector('.input-area').appendChild(m);}return m;}
+function slashClose(){slashEl().classList.remove('open');slash.items=[];}
+function slashOpen(){const i=document.getElementById('chat-input');if(!i.value.startsWith('/'))i.value='/';i.focus();slashUpdate();}
+function slashUpdate(){
+  const i=document.getElementById('chat-input'),v=i.value;
+  if(/^\/[^\s\n]*$/.test(v)){
+    const q=v.slice(1).toLowerCase(),all=SLASH.flatMap(([g,l])=>l.map(x=>({g,c:x[0],ic:x[1],a:x[2],d:x[3]})));
+    slash.items=[...all.filter(x=>x.c.startsWith(q)),...all.filter(x=>!x.c.startsWith(q)&&x.c.includes(q))];slash.mode='cmd';
+  }else if(/^\/нпс\s/i.test(v)&&!v.includes('\n')){
+    const q=v.replace(/^\/нпс\s+/i,'').toLowerCase();
+    slash.items=db.npcs.filter(n=>n.name.toLowerCase().includes(q)).slice(0,8).map(n=>({c:'нпс',ic:'👥',v:n.name,d:[n.role,n.attitude].filter(Boolean).join(' · ')}));slash.mode='arg';
+  }else if(/^\/кидок\s/i.test(v)&&!v.includes('\n')){
+    const q=v.replace(/^\/кидок\s+/i,'');slash.items=['d20','2d6','1d8+3','4d6','1d100','1d4'].filter(x=>x.startsWith(q)).map(x=>({c:'кидок',ic:'🎲',v:x,d:'кубики'}));slash.mode='arg';
+  }else slash.items=[];
+  if(!slash.items.length){slashClose();return;}
+  slash.sel=Math.min(slash.sel,slash.items.length-1);slashDraw();
+}
+function slashDraw(){
+  const m=slashEl();let g='',h='';
+  slash.items.forEach((x,n)=>{
+    if(slash.mode==='cmd'&&x.g!==g){g=x.g;h+=`<div class="slash-grp">${g}</div>`;}
+    h+=`<div class="slash-item ${n===slash.sel?'on':''}" onmousedown="event.preventDefault();slashPick(${n})"><span class="ic">${x.ic}</span><span><b>${slash.mode==='cmd'?'/'+x.c:csE(x.v)}</b>${x.a?`<i>${csE(x.a)}</i>`:''}</span><small>${csE(x.d||'')}</small></div>`;
+  });
+  m.innerHTML=h+'<div class="slash-foot">↑↓ вибір · Enter або Tab — вставити · Esc — закрити</div>';
+  m.classList.add('open');m.querySelector('.slash-item.on')?.scrollIntoView({block:'nearest'});
+}
+function slashPick(n){
+  const x=slash.items[n],i=document.getElementById('chat-input');if(!x)return;
+  i.value=slash.mode==='cmd'?'/'+x.c+' ':'/'+x.c+' '+x.v;slash.sel=0;i.focus();autoResize(i);slashUpdate();
+  if(slash.mode==='arg')slashClose();
+}
+function slashKey(e){
+  const open=slashEl().classList.contains('open');if(!open)return false;
+  if(e.key==='Escape'){slashClose();return true;}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const L=slash.items.length;slash.sel=(slash.sel+(e.key==='ArrowDown'?1:-1)+L)%L;slashDraw();return true;}
+  if(e.key==='Tab'||(e.key==='Enter'&&!e.shiftKey)){
+    const v=document.getElementById('chat-input').value;
+    if(e.key==='Enter'&&slash.mode==='cmd'&&slash.items.some(x=>x.c===v.slice(1).toLowerCase()&&!x.a)){slashClose();return false;}
+    e.preventDefault();slashPick(slash.sel);return true;
+  }
+  return false;
+}
+function slashLocal(t){db.chatHistory.push({role:'system',name:'Система',content:t,time:Date.now()});renderChat();saveDB();}
+function slashSay(t){db.chatHistory.push({role:'user',name:db.characters[0]?.name||'Гравець',content:t,time:Date.now()});renderChat();saveDB();callAI();}
+function slashRun(c,arg){
+  const ch=db.characters[0];
+  switch(c){
+    case 'заклинання':{if(!ch){slashLocal('⚠️ Персонажів ще не створено.');return true;}pnMigrate(ch);
+      const mx=ch.slotMax||{},us=ch.slotUsed||{},sl=Object.keys(mx).filter(l=>mx[l]>0).map(l=>`${l} рів.: ${mx[l]-(us[l]||0)}/${mx[l]}`).join(' · ');
+      const L=pnOwn(db.spells,ch).map(([s])=>s),by=[...new Set(L.map(s=>+s.level||0))].sort((a,b)=>a-b);
+      slashLocal(`✨ **Заклинання — ${ch.name}**\n\n${sl?'Слоти: '+sl+'\n\n':''}`+(by.length?by.map(l=>`**${l?l+' рівень':'Заговори'}:** `+L.filter(s=>(+s.level||0)===l).map(s=>s.name+(s.prepared==='ні'?' ☆':'')+(s.concentration?' 🎯':'')).join(', ')).join('\n\n'):'_Заклинань немає_'));return true;}
+    case 'правило':if(!arg){slashLocal('ℹ️ Вкажіть тему: `/правило укриття`');return true;}slashSay(`Поясни правило: ${arg}. Знайди його в матеріалах (search_library) і познач джерело.`);return true;
+    case 'кидок':{const r=pnRollExpr(arg||'d20');if(!r){slashLocal('ℹ️ Приклад: `/кидок 2d6+3`');return true;}pnLog(ch?.name||'Гравець','Кидок '+(arg||'d20'),r.txt,r.t);slashLocal(`🎲 **${ch?.name||'Гравець'}**: ${r.txt} = **${r.t}**`);return true;}
+    case 'огляд':slashSay(arg?`Я уважно оглядаю: ${arg}.`:'Я уважно оглядаю все навколо.');return true;
+    case 'атака':slashSay(arg?`Я атакую: ${arg}.`:'Я атакую найближчого ворога.');return true;
+    case 'розмова':slashSay(arg?`Я заговорюю з: ${arg}.`:'Я хочу поговорити з найближчим НПС.');return true;
+    case 'зілля':slashSay(arg?`Я використовую зілля: ${arg}.`:'Я використовую зілля.');return true;
+    case 'збереження':openSlots();return true;
+    case 'аудит':openAudit();return true;
+  }
+  return false;
 }
 
 init();
