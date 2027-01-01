@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>⚔️ ДМ D&D 5e — Майстер Підземель</title>
+<title>⚔️ DM D&D 5e — Dungeon Master</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -1009,65 +1009,65 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
   <!-- LEFT PANEL: Navigation -->
   <aside class="left-panel">
     <div class="logo">
-      <h1>⚔️ ДМ D&D</h1>
-      <div class="subtitle" id="slot-name" style="cursor:pointer" onclick="openSlots()" title="Збереження: кампанії та ваншоти">Майстер Підземель</div>
+      <h1>⚔️ DM D&D</h1>
+      <div class="subtitle" id="slot-name" style="cursor:pointer" onclick="openSlots()" title="Saves: campaigns and one-shots">Dungeon Master</div>
     </div>
     <nav class="nav">
-      <div class="nav-section">Гра</div>
+      <div class="nav-section">Game</div>
       <div class="nav-item active" data-view="chat">
-        <span class="icon">💬</span><span>Чат з ДМом</span>
+        <span class="icon">💬</span><span>Chat with DM</span>
       </div>
       <div class="nav-item" data-view="combat">
-        <span class="icon">⚔️</span><span>Бій</span>
+        <span class="icon">⚔️</span><span>Combat</span>
       </div>
 
-      <div class="nav-section">Світ</div>
+      <div class="nav-section">World</div>
       <div class="nav-item" data-view="characters">
-        <span class="icon">🧙</span><span>Персонажі</span>
+        <span class="icon">🧙</span><span>Characters</span>
         <span class="badge" id="badge-chars">0</span>
       </div>
       <div class="nav-item" data-view="npcs">
-        <span class="icon">👥</span><span>НПС</span>
+        <span class="icon">👥</span><span>NPCs</span>
         <span class="badge" id="badge-npcs">0</span>
       </div>
       <div class="nav-item" data-view="quests">
-        <span class="icon">📜</span><span>Квести</span>
+        <span class="icon">📜</span><span>Quests</span>
         <span class="badge" id="badge-quests">0</span>
       </div>
       <div class="nav-item" data-view="world">
-        <span class="icon">🗺️</span><span>Світ</span>
+        <span class="icon">🗺️</span><span>World</span>
       </div>
       <div class="nav-item" data-view="bestiary">
-        <span class="icon">🐉</span><span>Бестіарій</span>
+        <span class="icon">🐉</span><span>Bestiary</span>
       </div>
 
-      <div class="nav-section">Матеріали</div>
+      <div class="nav-section">Materials</div>
       <div class="nav-item" data-view="library">
-        <span class="icon">📚</span><span>Бібліотека</span>
+        <span class="icon">📚</span><span>Library</span>
         <span class="badge" id="badge-files">0</span>
       </div>
 
-      <div class="nav-section">Записи</div>
+      <div class="nav-section">Records</div>
       <div class="nav-item" data-view="chronicle">
-        <span class="icon">📖</span><span>Хроніка</span>
+        <span class="icon">📖</span><span>Chronicle</span>
       </div>
       <div class="nav-item" data-view="dice">
-        <span class="icon">🎲</span><span>Кидки кубів</span>
+        <span class="icon">🎲</span><span>Dice rolls</span>
       </div>
 
-      <div class="nav-section">Система</div>
+      <div class="nav-section">System</div>
       <div class="nav-item" data-view="settings">
-        <span class="icon">⚙️</span><span>Налаштування</span>
+        <span class="icon">⚙️</span><span>Settings</span>
       </div>
     </nav>
     <div class="sidebar-footer">
       <div class="save-indicator">
         <div class="save-dot"></div>
-        <span id="save-status">Автозбереження активне</span>
+        <span id="save-status">Autosave on</span>
       </div>
-      <div id="folder-status" class="save-indicator" style="cursor:pointer" onclick="folderMenu()" title="Папка кампанії">📁 Папку не вибрано (клік)</div>
-      <div style="display:flex;gap:6px;margin-bottom:6px;"><button class="btn primary" onclick="openSlots()" style="flex:1;font-size:12px;">🗂️ Збереження</button><button class="btn" onclick="openAudit()" style="flex:1;font-size:12px;" title="Журнал аудиту й доступ ШІ">🛡️ Аудит</button></div>
-      <button class="btn" onclick="manualSave()" style="width:100%;font-size:12px;">💾 Зберегти зараз</button>
+      <div id="folder-status" class="save-indicator" style="cursor:pointer" onclick="folderMenu()" title="Campaign folder">📁 No folder selected (click)</div>
+      <div style="display:flex;gap:6px;margin-bottom:6px;"><button class="btn primary" onclick="openSlots()" style="flex:1;font-size:12px;">🗂️ Saves</button><button class="btn" onclick="openAudit()" style="flex:1;font-size:12px;" title="Audit log and AI access">🛡️ Audit</button></div>
+      <button class="btn" onclick="manualSave()" style="width:100%;font-size:12px;">💾 Save now</button>
     </div>
   </aside>
 
@@ -1076,23 +1076,23 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
     <!-- CHAT VIEW -->
     <div class="view active" id="view-chat">
       <div class="main-header">
-        <h2>💬 Чат з Майстром Підземель</h2>
-        <button class="btn" onclick="toggleRightPanel()" style="padding:4px 10px;font-size:12px;margin-right:8px">📋 Лист</button>
+        <h2>💬 Chat with the Dungeon Master</h2>
+        <button class="btn" onclick="toggleRightPanel()" style="padding:4px 10px;font-size:12px;margin-right:8px">📋 Sheet</button>
         <div class="api-status disconnected" id="api-status">
           <div class="dot"></div>
-          <span id="api-status-text">API не налаштовано</span>
+          <span id="api-status-text">API not configured</span>
         </div>
         <button class="header-btn" onclick="openSettings()">⚙️ API</button>
-        <button class="header-btn" onclick="clearChat()">🗑️ Очистити</button>
+        <button class="header-btn" onclick="clearChat()">🗑️ Clear</button>
       </div>
       <div class="chat-area" id="chat-area"></div>
       <div class="input-area">
         <div class="input-wrapper">
-          <textarea id="chat-input" placeholder="Опишіть дію персонажа... або введіть / для команд" rows="1"></textarea>
+          <textarea id="chat-input" placeholder="Describe your character's action... or type / for commands" rows="1"></textarea>
           <div class="input-toolbar">
-            <button class="tool-btn" onclick="slashOpen()" title="Список команд">⌘ Команди <kbd>/</kbd></button>
-            <span class="tool-hint">Enter — надіслати · Shift+Enter — новий рядок</span>
-            <button class="send-btn" id="send-btn" onclick="sendMessage()">Надіслати ➤</button>
+            <button class="tool-btn" onclick="slashOpen()" title="Command list">⌘ Commands <kbd>/</kbd></button>
+            <span class="tool-hint">Enter — send · Shift+Enter — new line</span>
+            <button class="send-btn" id="send-btn" onclick="sendMessage()">Send ➤</button>
           </div>
         </div>
       </div>
@@ -1101,10 +1101,10 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
     <!-- CHARACTERS VIEW -->
     <div class="view" id="view-characters">
       <div class="view-header">
-        <h2>🧙 Персонажі гравців</h2>
-        <button class="btn primary" onclick="openCharSheet()">+ Новий персонаж</button>
-        <button class="btn" onclick="aiCreateCharacter()">🤖 Створити з ШІ</button>
-        <button class="btn" onclick="openHeroLibrary()">📥 Герой з іншої гри</button>
+        <h2>🧙 Player characters</h2>
+        <button class="btn primary" onclick="openCharSheet()">+ New character</button>
+        <button class="btn" onclick="aiCreateCharacter()">🤖 Create with AI</button>
+        <button class="btn" onclick="openHeroLibrary()">📥 Hero from another game</button>
       </div>
       <div class="view-body" id="characters-list"></div>
     </div>
@@ -1112,8 +1112,8 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
     <!-- NPCS VIEW -->
     <div class="view" id="view-npcs">
       <div class="view-header">
-        <h2>👥 Непрохідні персонажі</h2>
-        <button class="btn primary" onclick="openNpcModal()">+ Новий НПС</button>
+        <h2>👥 Non-player characters</h2>
+        <button class="btn primary" onclick="openNpcModal()">+ New NPC</button>
       </div>
       <div class="view-body" id="npcs-list"></div>
     </div>
@@ -1121,8 +1121,8 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
     <!-- QUESTS VIEW -->
     <div class="view" id="view-quests">
       <div class="view-header">
-        <h2>📜 Квести та завдання</h2>
-        <button class="btn primary" onclick="openQuestModal()">+ Новий квест</button>
+        <h2>📜 Quests and tasks</h2>
+        <button class="btn primary" onclick="openQuestModal()">+ New quest</button>
       </div>
       <div class="view-body" id="quests-list"></div>
     </div>
@@ -1130,8 +1130,8 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
     <!-- WORLD VIEW -->
     <div class="view" id="view-world">
       <div class="view-header">
-        <h2>🗺️ Світ та локації</h2>
-        <button class="btn primary" onclick="openLocationModal()">+ Нова локація</button>
+        <h2>🗺️ World and locations</h2>
+        <button class="btn primary" onclick="openLocationModal()">+ New location</button>
       </div>
       <div class="view-body" id="world-list"></div>
     </div>
@@ -1139,8 +1139,8 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
     <!-- INVENTORY VIEW -->
     <div class="view" id="view-inventory">
       <div class="view-header">
-        <h2>🎒 Інвентар</h2>
-        <button class="btn primary" onclick="openItemModal()">+ Новий предмет</button>
+        <h2>🎒 Inventory</h2>
+        <button class="btn primary" onclick="openItemModal()">+ New item</button>
       </div>
       <div class="view-body" id="inventory-list"></div>
     </div>
@@ -1148,8 +1148,8 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
     <!-- SPELLS VIEW -->
     <div class="view" id="view-spells">
       <div class="view-header">
-        <h2>✨ Заклинання</h2>
-        <button class="btn primary" onclick="openSpellModal()">+ Нове заклинання</button>
+        <h2>✨ Spells</h2>
+        <button class="btn primary" onclick="openSpellModal()">+ New spell</button>
       </div>
       <div class="view-body" id="spells-list"></div>
     </div>
@@ -1157,8 +1157,8 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
     <!-- BESTIARY VIEW -->
     <div class="view" id="view-bestiary">
       <div class="view-header">
-        <h2>🐉 Бестіарій</h2>
-        <button class="btn primary" onclick="openMonsterModal()">+ Новий монстр</button>
+        <h2>🐉 Bestiary</h2>
+        <button class="btn primary" onclick="openMonsterModal()">+ New monster</button>
       </div>
       <div class="view-body" id="bestiary-list"></div>
     </div>
@@ -1166,9 +1166,9 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
     <!-- LIBRARY VIEW -->
     <div class="view" id="view-library">
       <div class="view-header">
-        <h2>📚 Бібліотека матеріалів</h2>
-        <button class="btn primary" onclick="selectMaterialsFolder()">📁 Вибрати папку materials</button>
-        <button class="btn" onclick="rescanFolder()">🔄 Сканувати</button>
+        <h2>📚 Materials library</h2>
+        <button class="btn primary" onclick="selectMaterialsFolder()">📁 Choose materials folder</button>
+        <button class="btn" onclick="rescanFolder()">🔄 Scan</button>
       </div>
       <div class="view-body" id="library-list"></div>
     </div>
@@ -1176,10 +1176,10 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
     <!-- COMBAT VIEW -->
     <div class="view" id="view-combat">
       <div class="view-header">
-        <h2>⚔️ Поточний бій</h2>
-        <button class="btn" onclick="toggleCombat()" id="combat-toggle">▶️ Почати бій</button>
-        <button class="btn" onclick="nextRound()" id="next-round-btn" style="display:none;">⏭️ Наступний раунд</button>
-        <button class="btn danger" onclick="endCombat()" id="end-combat-btn" style="display:none;">🏁 Завершити</button>
+        <h2>⚔️ Current combat</h2>
+        <button class="btn" onclick="toggleCombat()" id="combat-toggle">▶️ Start combat</button>
+        <button class="btn" onclick="nextRound()" id="next-round-btn" style="display:none;">⏭️ Next round</button>
+        <button class="btn danger" onclick="endCombat()" id="end-combat-btn" style="display:none;">🏁 End</button>
       </div>
       <div class="view-body" id="combat-view-body"></div>
     </div>
@@ -1187,8 +1187,8 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
     <!-- CHRONICLE VIEW -->
     <div class="view" id="view-chronicle">
       <div class="view-header">
-        <h2>📖 Хроніка пригод</h2>
-        <button class="btn primary" onclick="openChronicleModal()">+ Новий запис</button>
+        <h2>📖 Adventure chronicle</h2>
+        <button class="btn primary" onclick="openChronicleModal()">+ New entry</button>
       </div>
       <div class="view-body" id="chronicle-list"></div>
     </div>
@@ -1196,8 +1196,8 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
     <!-- DICE LOG VIEW -->
     <div class="view" id="view-dice">
       <div class="view-header">
-        <h2>🎲 Журнал кидків</h2>
-        <button class="btn" onclick="clearDiceLog()">🗑️ Очистити</button>
+        <h2>🎲 Roll log</h2>
+        <button class="btn" onclick="clearDiceLog()">🗑️ Clear</button>
       </div>
       <div class="view-body" id="dice-list"></div>
     </div>
@@ -1205,7 +1205,7 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
     <!-- SETTINGS VIEW -->
     <div class="view" id="view-settings">
       <div class="view-header">
-        <h2>⚙️ Налаштування кампанії</h2>
+        <h2>⚙️ Campaign settings</h2>
       </div>
       <div class="view-body" id="settings-view-body"></div>
     </div>
@@ -1214,8 +1214,8 @@ details.pn-d>summary{cursor:pointer;color:var(--gold-bright);font-size:12px;marg
   <!-- RIGHT PANEL: Context info -->
   <aside class="right-panel" id="right-panel">
     <div class="right-header">
-      <h3 id="right-title">📋 Контекст</h3>
-      <span><button class="btn" onclick="document.querySelector('.app').classList.toggle('rp-wide')" title="Ширше / вужче" style="padding:4px 8px;font-size:11px;">⇔</button> <button class="btn" onclick="toggleRightPanel()" style="padding:4px 8px;font-size:11px;">✕</button></span>
+      <h3 id="right-title">📋 Context</h3>
+      <span><button class="btn" onclick="document.querySelector('.app').classList.toggle('rp-wide')" title="Wider / narrower" style="padding:4px 8px;font-size:11px;">⇔</button> <button class="btn" onclick="toggleRightPanel()" style="padding:4px 8px;font-size:11px;">✕</button></span>
     </div>
     <div class="right-content" id="right-content"></div>
   </aside>
@@ -1335,10 +1335,11 @@ const DB_KEY = 'dnd_dm_db_v1';
 const DEFAULT_DB = {
   audit: [],
   settings: {
-    campaignName: 'Нова кампанія',
+    aiLang: 'Ukrainian',
+    campaignName: 'New campaign',
     format: 'соло',
-    world: 'Власний світ',
-    tone: 'героїчне фентезі',
+    world: 'Custom world',
+    tone: 'heroic fantasy',
     comfortLimits: '',
     optionalRules: '',
     charMethod: '4d6 відкинути найменший',
@@ -1419,7 +1420,7 @@ function updateSaveStatus() {
   const el = document.getElementById('save-status');
   if (db.lastSave) {
     const d = new Date(db.lastSave);
-    el.textContent = `Збережено: ${d.toLocaleTimeString('uk-UA')}`;
+    el.textContent = `Збережено: ${d.toLocaleTimeString(LOC())}`;
   }
 }
 
@@ -1793,7 +1794,7 @@ async function renderLibrary() {
             <div class="file-icon">${getFileIcon(f.type)}</div>
             <div class="file-info">
               <div class="file-name">${f.name}</div>
-              <div class="file-meta">${formatFileSize(f.size)} • ${f.path} • ${new Date(f.uploaded).toLocaleDateString('uk-UA')}</div>
+              <div class="file-meta">${formatFileSize(f.size)} • ${f.path} • ${new Date(f.uploaded).toLocaleDateString(LOC())}</div>
             </div>
             <div class="file-actions">
               <button onclick="viewFile('${f.id}')" title="Переглянути">👁️</button>
@@ -1827,7 +1828,7 @@ async function viewFile(id) {
   const body = `
     <div style="margin-bottom:12px;">
       <div style="font-size:18px;font-weight:600;color:var(--gold-bright);margin-bottom:6px;">${file.name}</div>
-      <div style="font-size:12px;color:var(--text-dim);">${formatFileSize(file.size)} • ${file.path} • ${new Date(file.uploaded).toLocaleDateString('uk-UA')}</div>
+      <div style="font-size:12px;color:var(--text-dim);">${formatFileSize(file.size)} • ${file.path} • ${new Date(file.uploaded).toLocaleDateString(LOC())}</div>
     </div>
     <div style="background:var(--bg-dark);border:1px solid var(--border);border-radius:6px;padding:12px;max-height:400px;overflow-y:auto;font-size:12px;white-space:pre-wrap;font-family:monospace;">${escapeHtml(preview)}${file.content.length > 3000 ? '\n\n... (обрізано)' : ''}</div>
   `;
@@ -1854,7 +1855,7 @@ function renderChat() {
         <div class="title">Ласкаво просимо до пригод!</div>
         <p>Я — ваш Майстер Підземель. Налаштуйте API у ⚙️ Налаштуваннях, щоб почати гру, або створіть персонажа у розділі 🧙 Персонажі.</p>
         <div class="ornament">❦ ❦ ❦</div>
-        <p style="font-size:12px;color:var(--text-dim);">Підказка: Використовуйте команди <code>/лист</code>, <code>/квест</code>, <code>/бій</code> тощо для швидкого доступу до функцій.</p>
+        <p style="font-size:12px;color:var(--text-dim);">Підказка: Використовуйте команди <code>/sheet</code>, <code>/quests</code>, <code>/combat</code> тощо для швидкого доступу до функцій.</p>
       </div>
     `;
     return;
@@ -1864,10 +1865,10 @@ function renderChat() {
 }
 
 function renderMessage(msg) {
-  const time = new Date(msg.time).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
-  let avatarClass = 'player', avatarIcon = '🧙', name = msg.name || 'Гравець', contentClass = 'player-msg';
-  if (msg.role === 'assistant') { avatarClass = 'dm'; avatarIcon = '🐲'; name = 'Майстер Підземель'; contentClass = 'dm-msg'; }
-  else if (msg.role === 'system') { avatarClass = 'system'; avatarIcon = '⚙️'; name = 'Система'; contentClass = 'system-msg'; }
+  const time = new Date(msg.time).toLocaleTimeString(LOC(), { hour: '2-digit', minute: '2-digit' });
+  let avatarClass = 'player', avatarIcon = '🧙', name = msg.name || 'Player', contentClass = 'player-msg';
+  if (msg.role === 'assistant') { avatarClass = 'dm'; avatarIcon = '🐲'; name = 'Dungeon Master'; contentClass = 'dm-msg'; }
+  else if (msg.role === 'system') { avatarClass = 'system'; avatarIcon = '⚙️'; name = 'System'; contentClass = 'system-msg'; }
   const html = msg.role === 'system' ? escapeHtml(msg.content) : marked.parse(msg.content || '');
   return `
     <div class="message">
@@ -1937,7 +1938,8 @@ async function sendMessage() {
 }
 
 function handleCommand(cmd) {
-  const [command, ...args] = cmd.slice(1).split(' ');
+  const [command0, ...args] = cmd.slice(1).split(' ');
+  const command = CMD_REV[command0.toLowerCase()] || command0;
   const argStr = args.join(' ');
   if (slashRun(command.toLowerCase(), argStr)) return;
   let response = '';
@@ -2070,7 +2072,7 @@ async function buildSystemPrompt() {
     prompt += '\nВикористовуй інформацію з цих файлів, коли гравець запитує про правила, монстрів, заклинання тощо. Якщо чогось немає в файлах, скажи: "У моїх джерелах цього не знайшов".\n';
   }
 
-  return dmInstruction + '\n\n' + APP_NOTE + (await toolNote()) + combatNote() + slotNote() + permNote() + '\n\n' + prompt + '\n\n' + buildStateDump();
+  return langNote() + dmInstruction + '\n\n' + APP_NOTE + (await toolNote()) + combatNote() + slotNote() + permNote() + '\n\n' + prompt + '\n\n' + buildStateDump();
 }
 const APP_NOTE = "## Інтеграція із застосунком\nЗміни бази передавай прихованим блоком <dm_state> (формат нижче). Окрім combat, characters, inventory, у ньому можна передавати: quests, npcs, locations, spells, bestiary (масиви об'єктів; запис шукається за полем name й оновлюється, нові додаються; використовуй ті самі назви полів, що в даних бази нижче), chronicle (один об'єкт із полями session, date, summary, decisions, open, next — додається як запис Хроніки) і settings ({\"inGameDate\":\"...\",\"sessionNumber\":N}). Після блоку або перед ним у видимому тексті напиши один короткий рядок «Збережено: ...». Для персонажів можна передавати також slotUsed, featureUses ({\"Назва вміння\":використано}) і concentration (назва заклинання або порожньо). Гравець керує інвентарем, закляттями й вміннями у листі персонажа: перед відповіддю звіряйся з даними бази (інвентар, закляття, вміння) і не вигадуй предметів, яких там немає.";
 
@@ -2899,7 +2901,7 @@ function renderDiceLog() {
     <thead><tr><th>Час</th><th>Хто</th><th>Що</th><th>Кубик</th><th>Результат</th><th>Наслідок</th></tr></thead>
     <tbody>${db.diceLog.slice().reverse().map(d => `
       <tr>
-        <td style="font-size:11px;">${new Date(d.time).toLocaleString('uk-UA')}</td>
+        <td style="font-size:11px;">${new Date(d.time).toLocaleString(LOC())}</td>
         <td>${d.who}</td>
         <td>${d.what}</td>
         <td><span class="dice-roll">${d.dice}</span></td>
@@ -2917,10 +2919,20 @@ function clearDiceLog() {
 }
 
 /* ==================== SETTINGS ==================== */
+const AI_LANGS = ['Ukrainian', 'English', 'Polish', 'German', 'French', 'Spanish', 'Italian', 'Czech'];
 function renderSettingsView() {
+  const curAi = db.settings.aiLang || 'Ukrainian';
   const s = db.settings;
   const body = document.getElementById('settings-view-body');
   body.innerHTML = `
+    <div class="info-card" data-notr>
+      <h4>🗣️ AI language</h4>
+      <div class="form-group"><label>The DM talks to you in</label>
+        <select id="s-ailang" onchange="setAiLang(this.value)" style="background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;">${AI_LANGS.map(l => `<option ${l === curAi ? 'selected' : ''}>${l}</option>`).join('')}<option value="__other" ${AI_LANGS.includes(curAi) ? '' : 'selected'}>Other…</option></select>
+      </div>
+      <div class="form-group" id="s-ailang-wrap" style="${AI_LANGS.includes(curAi) ? 'display:none' : ''}"><label>Language name (e.g. Japanese)</label><input id="s-ailang-other" value="${csE(AI_LANGS.includes(curAi) ? '' : curAi)}" onchange="setAiLang(this.value.trim())"></div>
+      <p style="font-size:12px;color:var(--text-dim);margin-top:6px;">Applies to the AI's replies and generated texts only. The interface always stays in English.</p>
+    </div>
     <div class="info-card">
       <h4>🎮 Кампанія</h4>
       <div class="form-group"><label>Назва кампанії</label><input id="s-camp" value="${csE(s.campaignName)}"></div>
@@ -3326,7 +3338,7 @@ async function aiGenerateCharacter(){
   if(!apiReady()){toast('Спочатку підключіть ШІ у налаштуваннях','error');return;}
   const lvl=parseInt(document.getElementById('ai-lvl').value)||1,pref=document.getElementById('ai-pref').value;
   const btn=document.getElementById('ai-go');btn.disabled=true;btn.textContent='⏳ ШІ думає...';
-  const sys=`Ти допомагаєш створити персонажа D&D 5e за концептом гравця. Відповідай ЛИШЕ одним валідним JSON-об'єктом, без пояснень і без markdown. Мова текстів: українська. Метод характеристик: ${db.settings.charMethod}. Рівень: ${lvl}. Лише офіційні правила (PHB, XGtE, TCoE). Усі числа мають бути правильно пораховані за правилами (КЗ, HP, бонуси атак, слоти).
+  const sys=`Ти допомагаєш створити персонажа D&D 5e за концептом гравця. Відповідай ЛИШЕ одним валідним JSON-об'єктом, без пояснень і без markdown. Мова текстів: ${db.settings.aiLang||'Ukrainian'}. Метод характеристик: ${db.settings.charMethod}. Рівень: ${lvl}. Лише офіційні правила (PHB, XGtE, TCoE). Усі числа мають бути правильно пораховані за правилами (КЗ, HP, бонуси атак, слоти).
 Поля: name, race, classSubclass, level, background, alignment, str, dex, con, int, wis, cha (фінальні, з расовими бонусами), hpMax, ac, speed, hitDice (напр. "3d8"), saveProf (масив з "str","dex","con","int","wis","cha"), skillProf (об'єкт {назва:1 або 2}; назви СТРОГО з переліку: ${SKILLS.map(s=>s[0]).join(', ')}), attacks (масив {name,bonus,dmg,notes}, до 5), spellAbility ("int"|"wis"|"cha" або ""), slotMax (об'єкт {"1":n,...}), featureList (масив {name, source ("Клас"|"Раса"|"Передісторія"|"Риса"), desc (опис за правилами: короткі абзаци, списки через "- "), max (кількість використань, 0 якщо необмежено), rest ("short"|"long"|"")}), spells (масив {name, level, school, castTime, range, duration, components, concentration, ritual, prepared ("так"|"ні"), notes (ефект)}; лише реальні заклинання за правилами), inventory (масив {name, quantity, weight, type ("зброя"|"обладунок"|"щит"|"зілля"|"інструмент"|"спорядження"|"інше"), equipped, magic, notes}), proficiencies, languages, coins (об'єкт {cp,sp,ep,gp,pp}), personality, ideals, bonds, flaws, appearance, backstory (2-4 речення), age, height, weight, portrait (один емодзі).`;
   try{
     const raw=await aiRaw([{role:'system',content:sys},{role:'user',content:`Концепт: ${concept}${pref?`\nПобажання: ${pref}`:''}`}]);
@@ -3415,8 +3427,8 @@ async function writeCampaign(){
   if(!campDir||campLock)return;if(folderBusy){scheduleFolderSave();return;}folderBusy=true;
   try{
     for(const[k,f]of Object.entries(DB_FILES)){let v=db[k];if(k==='settings'){v={...v};delete v.apiKey;}await wfile(campDir,f,JSON.stringify(v,null,2));}
-    await wfile(campDir,'ПЕРЕВІРКА.db',JSON.stringify({lastSave:db.lastSave,session:db.settings.sessionNumber},null,2));
-    await wfile(campDir,'ШІ_стан.md',buildStateDump());
+    await wfile(campDir,'check.db',JSON.stringify({lastSave:db.lastSave,session:db.settings.sessionNumber},null,2));
+    await wfile(campDir,'ai_state.md',buildStateDump());
     if(await rfile(campDir,'instruction.md')===null)await wfile(campDir,'instruction.md',dmInstruction);
     setFolderStatus(true);
   }catch(e){console.error(e);auditLog('system','запис застосунку в папку',campDir?campDir.name:'','error',e.message);toast('❌ Запис у папку: '+e.message,'error');setFolderStatus(false);}
@@ -3434,7 +3446,7 @@ async function pickCampaignFolder(){
   try{
     const root=await window.showDirectoryPicker({mode:'readwrite'});
     let dir=root;
-    if(await rfile(root,'settings.db')===null){const nm='DnD_'+(db.settings.campaignName||'Кампанія').replace(/[^\wа-яіїєґ0-9]+/gi,'_');dir=await root.getDirectoryHandle(nm,{create:true});}
+    if(await rfile(root,'settings.db')===null){const nm='DnD_'+(db.settings.campaignName||'Campaign').replace(/[^\wа-яіїєґ0-9]+/gi,'_');dir=await root.getDirectoryHandle(nm,{create:true});}
     campDir=dir;campParent=(dir!==root)?root:null;await idbPut('campaignRoot',campParent);auditLog('access','доступ до папки',dir.name,'ok','користувач надав читання й запис');await idbPut('campaignDir',dir);await loadCampaign();
     const mat=await dir.getDirectoryHandle('materials',{create:true});
     if(!folderHandle){folderHandle=mat;await saveFolderHandle(mat);scanFolder().catch(()=>{});}
@@ -3447,7 +3459,7 @@ async function restoreFolder(){
 function showFolderModal(h){
   if(!window.showDirectoryPicker){toast('Вибір папки потребує Chrome/Edge. Дані зберігаються лише в браузері.','error');return;}
   pendingHandle=h||null;
-  openModal('📁 Папка кампанії',`<p style="font-size:13px;line-height:1.6">Оберіть директорію: у ній програма створить окрему папку кампанії. Усі дані (персонажі, НПС, квести, інвентар, бій, хроніка тощо) зберігатимуться там у файлах <code>.db</code> (JSON), а також у <code>ШІ_стан.md</code> та <code>instruction.md</code>, які може читати ШІ. API-ключ у папку не записується.</p>${h?`<p style="color:var(--gold)">Раніше обрана папка: <b>${csE(h.name)}</b></p>`:''}`,
+  openModal('📁 Папка кампанії',`<p style="font-size:13px;line-height:1.6">Оберіть директорію: у ній програма створить окрему папку кампанії. Усі дані (персонажі, НПС, квести, інвентар, бій, хроніка тощо) зберігатимуться там у файлах <code>.db</code> (JSON), а також у <code>ai_state.md</code> та <code>instruction.md</code>, які може читати ШІ. API-ключ у папку не записується.</p>${h?`<p style="color:var(--gold)">Раніше обрана папка: <b>${csE(h.name)}</b></p>`:''}`,
    `${h?'<button class="btn" onclick="restoreFolder()">🔓 Відновити доступ</button>':''}<button class="btn" onclick="closeModal()">Пропустити</button><button class="btn primary" onclick="pickCampaignFolder()">📁 Обрати папку</button>`);
 }
 function folderMenu(){showFolderModal(campDir||pendingHandle);}
@@ -3766,6 +3778,13 @@ async function extractState(reply){
 }
 
 let pendingImport=null;
+function setAiLang(v){
+  const w=document.getElementById('s-ailang-wrap');
+  if(v==='__other'){if(w)w.style.display='';document.getElementById('s-ailang-other')?.focus();return;}
+  if(w&&AI_LANGS.includes(v))w.style.display='none';
+  v=(v||'').trim()||'Ukrainian';db.settings.aiLang=v;saveDB();auditLog('system','AI language changed',v,'ok');toast('🗣️ The DM will reply in '+v,'success');
+}
+const slT=(uk,en)=>(db.settings.aiLang||'Ukrainian')==='Ukrainian'?uk:en;
 /* ==================== ЛИСТ ПЕРСОНАЖА: ПАНЕЛЬ ІЗ ВКЛАДКАМИ (інвентар, закляття, вміння) ==================== */
 const pnl={idx:0,tab:'main'};let pnSubFrom=false;
 const pnc=()=>db.characters[pnl.idx]||db.characters[0];
@@ -3971,7 +3990,7 @@ function formatCharacterCompact(c){
 }
 
 /* ==================== СЛОТИ ЗБЕРЕЖЕНЬ: кампанії, ваншоти, перенесення героїв ==================== */
-const SLOT_API_KEYS=['apiProvider','apiEndpoint','apiKey','apiModel','autoSaveInterval'];
+const SLOT_API_KEYS=['apiProvider','apiEndpoint','apiKey','apiModel','autoSaveInterval','aiLang'];
 function pickApi(s){return Object.fromEntries(SLOT_API_KEYS.filter(k=>k in s).map(k=>[k,s[k]]));}
 function slotsIdx(){try{return JSON.parse(localStorage.getItem('dnd_slots_v1'));}catch(e){return null;}}
 function slotsSave(ix){localStorage.setItem('dnd_slots_v1',JSON.stringify(ix));}
@@ -3986,7 +4005,7 @@ function slotsInit(){
   let ix=slotsIdx();
   if(!ix||!ix.slots||!ix.slots.length){
     const id='s'+Date.now().toString(36);
-    ix={active:id,slots:[{id,name:db.settings.campaignName||'Моя кампанія',kind:'campaign',created:Date.now()}]};
+    ix={active:id,slots:[{id,name:db.settings.campaignName||'My campaign',kind:'campaign',created:Date.now()}]};
     slotsSave(ix);db.settings.slotId=id;saveDB();
     if(localStorage.getItem('dnd_slot_'+id))try{localStorage.removeItem('dnd_dm_db_v1');}catch(e){}
   }else{
@@ -3995,9 +4014,9 @@ function slotsInit(){
   }
   updateSlotLabel();
 }
-function updateSlotLabel(){const e=document.getElementById('slot-name');if(e)e.textContent=(db.settings.kind==='oneshot'?'⚔️ ':'🏰 ')+(db.settings.campaignName||'Кампанія');}
+function updateSlotLabel(){const e=document.getElementById('slot-name');if(e)e.textContent=(db.settings.kind==='oneshot'?'⚔️ ':'🏰 ')+(db.settings.campaignName||'Campaign');}
 function slotData(id){const ix=slotsIdx();if(ix&&ix.active===id)return db;try{return JSON.parse(localStorage.getItem('dnd_slot_'+id));}catch(e){return null;}}
-const slFmt=t=>t?new Date(t).toLocaleString('uk-UA',{dateStyle:'short',timeStyle:'short'}):'—';
+const slFmt=t=>t?new Date(t).toLocaleString(LOC(),{dateStyle:'short',timeStyle:'short'}):'—';
 const slOwned=(d,arr,c)=>arr.filter(x=>x.owner===c.name||(!x.owner&&d.characters.length===1));
 /* ---- герої ---- */
 function heroPack(d,name){const c=d.characters.find(x=>x.name===name);return c?{char:structuredClone(c),inv:structuredClone(slOwned(d,d.inventory,c)),spells:structuredClone(slOwned(d,d.spells,c))}:null;}
@@ -4046,14 +4065,14 @@ function openSlots(){
 function openNewSlot(kind){
   const os=kind==='oneshot';
   openModal(os?'⚔️ Новий ваншот':'➕ Нова кампанія',`
-   <div class="form-group"><label>Назва</label><input id="ns-name" value="${os?'Ваншот':'Нова кампанія'}"></div>
+   <div class="form-group"><label>Назва</label><input id="ns-name" value="${os?'One-shot':'New campaign'}"></div>
    <div class="form-group"><label>Герої (необов'язково): візьміть уже створених</label>${heroRows('ns-h-',false)}</div>
    <label style="font-size:12px"><input type="checkbox" id="ns-fresh" checked> Свіжий старт героїв (повне HP, слоти й вміння; рівень, спорядження й закляття зберігаються)</label>`,
    `<button class="btn" onclick="openSlots()">← Назад</button><button class="btn primary" onclick="slotCreate('${kind}')">Створити</button>`);
 }
 function slotCreate(kind){
   if(isGenerating){toast('Дочекайтесь відповіді ДМа','error');return;}
-  const name=document.getElementById('ns-name').value.trim()||(kind==='oneshot'?'Ваншот':'Нова кампанія'),P=heroPicked('ns-h-'),fresh=document.getElementById('ns-fresh').checked;
+  const name=document.getElementById('ns-name').value.trim()||(kind==='oneshot'?'One-shot':'New campaign'),P=heroPicked('ns-h-'),fresh=document.getElementById('ns-fresh').checked;
   saveDB();
   const nd=structuredClone(DEFAULT_DB),id='s'+Date.now().toString(36);
   nd.settings={...nd.settings,...pickApi(db.settings),campaignName:name,kind,sessionNumber:0,slotId:id};
@@ -4086,7 +4105,7 @@ function slotRename(id){
 }
 function slotDup(id){
   saveDB();const ix=slotsIdx(),s=ix.slots.find(x=>x.id===id),d=structuredClone(slotData(id)),nid='s'+Date.now().toString(36);
-  d.settings.campaignName=s.name+' (копія)';d.settings.slotId=nid;
+  d.settings.campaignName=s.name+' (copy)';d.settings.slotId=nid;
   try{localStorage.setItem('dnd_slot_'+nid,JSON.stringify(d));}catch(e){toast('❌ Немає місця у сховищі браузера','error');return;}
   ix.slots.push({...s,id:nid,name:d.settings.campaignName,created:Date.now(),updated:Date.now()});slotsSave(ix);openSlots();toast('📋 Копію створено','success');
 }
@@ -4195,7 +4214,7 @@ function auditRender(){
   const label=e=>e.k==='tool'?(AUD_NAMES[e.a]?.[1]||e.a):e.k==='state'?`Зміна стану гри (${csE(e.a)})`:e.a;
   el.innerHTML=`<div class="au-perm">${sel('read','Читання папки кампанії',AD)}${sel('write','Запис у папку кампанії',W)}${sel('lib','Матеріали бібліотеки',AD)}${sel('state','Зміни гри від ШІ (HP, бій, інвентар…)',AD)}</div>
   <div class="pn-row" style="margin-bottom:8px">${F.map(([k,l,fn])=>`<button class="pn-btn ${audF.k===k?'pri':''}" onclick="audF.k='${k}';auditRender()">${l} (${A.filter(fn).length})</button>`).join('')}</div>
-  ${rows.length?rows.map(e=>`<div class="au-row"><div class="au-t">${new Date(e.t).toLocaleString('uk-UA',{dateStyle:'short',timeStyle:'medium'})}</div><div><b>${icon(e)} ${label(e)}</b>${e.g?` <code>${csE(e.g)}</code>`:''}${e.i?`<div class="au-t">${csE(e.i)}</div>`:''}${e.d?`<div class="au-diff">${e.d.map(x=>'• '+csE(x)).join('<br>')}</div>`:''}</div><span class="au-st ${e.s}">${({ok:'ок',denied:'відмова',error:'помилка'})[e.s]||e.s}</span></div>`).join(''):'<div style="color:var(--text-dim);padding:14px 0">Записів немає.</div>'}
+  ${rows.length?rows.map(e=>`<div class="au-row"><div class="au-t">${new Date(e.t).toLocaleString(LOC(),{dateStyle:'short',timeStyle:'medium'})}</div><div><b>${icon(e)} ${label(e)}</b>${e.g?` <code>${csE(e.g)}</code>`:''}${e.i?`<div class="au-t">${csE(e.i)}</div>`:''}${e.d?`<div class="au-diff">${e.d.map(x=>'• '+csE(x)).join('<br>')}</div>`:''}</div><span class="au-st ${e.s}">${({ok:'ок',denied:'відмова',error:'помилка'})[e.s]||e.s}</span></div>`).join(''):'<div style="color:var(--text-dim);padding:14px 0">Записів немає.</div>'}
   <div class="au-t" style="margin-top:8px">Показано до 200 останніх записів (усього зберігається до 300). Журнал належить поточному збереженню гри.</div>`;
 }
 function auditExport(){
@@ -4205,25 +4224,25 @@ function auditExport(){
 function auditClear(){if(!confirm('Очистити журнал аудиту?'))return;db.audit=[];auditLog('system','журнал очищено користувачем','','ok');saveDB();auditRender();}
 /* ==================== SLASH-МЕНЮ (як у Discord) ==================== */
 const SLASH=[
- ['Гра',[['лист','📋','','Показати лист персонажа'],['інвентар','🎒','','Предмети персонажа'],['заклинання','✨','','Заклинання та слоти'],['квести','📜','','Активні квести'],['нпс','👥','[ім\'я]','Що відомо про НПС'],['бій','⚔️','','Стан поточного бою'],['раніше','📖','','Переказ попередніх подій']]],
- ['Дії',[['огляд','👁️','[що]','Оглянути місце чи предмет'],['атака','🗡️','[ціль]','Атакувати'],['розмова','💬','[з ким]','Заговорити з НПС'],['зілля','🧪','[яке]','Використати зілля'],['відпочинок','🛏️','','Короткий або довгий відпочинок'],['кидок','🎲','[2d6+3]','Кинути кубики']]],
- ['Правила',[['правило','📚','[тема]','Пояснити правило з джерел']]],
- ['Система',[['збереж','💾','','Зберегти гру'],['пауза','⏸️','','Зберегти й завершити сесію'],['збереження','🗂️','','Слоти збережень'],['аудит','🛡️','','Журнал аудиту й доступ ШІ'],['налаштування','⚙️','','Налаштування кампанії']]]
+ ['Game',[['лист','📋','','Show the character sheet'],['інвентар','🎒','','Character items'],['заклинання','✨','','Spells and slots'],['квести','📜','','Active quests'],['нпс','👥','[name]','What is known about an NPC'],['бій','⚔️','','Current combat state'],['раніше','📖','','Recap of previous events']]],
+ ['Actions',[['огляд','👁️','[what]','Examine a place or item'],['атака','🗡️','[target]','Attack'],['розмова','💬','[who]','Talk to an NPC'],['зілля','🧪','[which]','Use a potion'],['відпочинок','🛏️','','Short or long rest'],['кидок','🎲','[2d6+3]','Roll dice']]],
+ ['Rules',[['правило','📚','[topic]','Explain a rule from the sources']]],
+ ['System',[['збереж','💾','','Save the game'],['пауза','⏸️','','Save and end the session'],['збереження','🗂️','','Save slots'],['аудит','🛡️','','Audit log and AI access'],['налаштування','⚙️','','Campaign settings']]]
 ];
 const slash={items:[],sel:0,mode:'cmd'};
 function slashEl(){let m=document.getElementById('slash-menu');if(!m){m=document.createElement('div');m.id='slash-menu';m.className='slash-menu';document.querySelector('.input-area').appendChild(m);}return m;}
 function slashClose(){slashEl().classList.remove('open');slash.items=[];}
 function slashOpen(){const i=document.getElementById('chat-input');if(!i.value.startsWith('/'))i.value='/';i.focus();slashUpdate();}
 function slashUpdate(){
-  const i=document.getElementById('chat-input'),v=i.value;
+  const i=document.getElementById('chat-input'),v=slashNorm(i.value);
   if(/^\/[^\s\n]*$/.test(v)){
-    const q=v.slice(1).toLowerCase(),all=SLASH.flatMap(([g,l])=>l.map(x=>({g,c:x[0],ic:x[1],a:x[2],d:x[3]})));
+    const q=v.slice(1).toLowerCase(),all=SLASH.flatMap(([g,l])=>l.map(x=>({g,c:slashName(x[0]),ic:x[1],a:x[2],d:x[3]})));
     slash.items=[...all.filter(x=>x.c.startsWith(q)),...all.filter(x=>!x.c.startsWith(q)&&x.c.includes(q))];slash.mode='cmd';
   }else if(/^\/нпс\s/i.test(v)&&!v.includes('\n')){
     const q=v.replace(/^\/нпс\s+/i,'').toLowerCase();
-    slash.items=db.npcs.filter(n=>n.name.toLowerCase().includes(q)).slice(0,8).map(n=>({c:'нпс',ic:'👥',v:n.name,d:[n.role,n.attitude].filter(Boolean).join(' · ')}));slash.mode='arg';
+    slash.items=db.npcs.filter(n=>n.name.toLowerCase().includes(q)).slice(0,8).map(n=>({c:slashName('нпс'),ic:'👥',v:n.name,d:[n.role,n.attitude].filter(Boolean).join(' · ')}));slash.mode='arg';
   }else if(/^\/кидок\s/i.test(v)&&!v.includes('\n')){
-    const q=v.replace(/^\/кидок\s+/i,'');slash.items=['d20','2d6','1d8+3','4d6','1d100','1d4'].filter(x=>x.startsWith(q)).map(x=>({c:'кидок',ic:'🎲',v:x,d:'кубики'}));slash.mode='arg';
+    const q=v.replace(/^\/кидок\s+/i,'');slash.items=['d20','2d6','1d8+3','4d6','1d100','1d4'].filter(x=>x.startsWith(q)).map(x=>({c:slashName('кидок'),ic:'🎲',v:x,d:'dice'}));slash.mode='arg';
   }else slash.items=[];
   if(!slash.items.length){slashClose();return;}
   slash.sel=Math.min(slash.sel,slash.items.length-1);slashDraw();
@@ -4262,12 +4281,12 @@ function slashRun(c,arg){
       const mx=ch.slotMax||{},us=ch.slotUsed||{},sl=Object.keys(mx).filter(l=>mx[l]>0).map(l=>`${l} рів.: ${mx[l]-(us[l]||0)}/${mx[l]}`).join(' · ');
       const L=pnOwn(db.spells,ch).map(([s])=>s),by=[...new Set(L.map(s=>+s.level||0))].sort((a,b)=>a-b);
       slashLocal(`✨ **Заклинання — ${ch.name}**\n\n${sl?'Слоти: '+sl+'\n\n':''}`+(by.length?by.map(l=>`**${l?l+' рівень':'Заговори'}:** `+L.filter(s=>(+s.level||0)===l).map(s=>s.name+(s.prepared==='ні'?' ☆':'')+(s.concentration?' 🎯':'')).join(', ')).join('\n\n'):'_Заклинань немає_'));return true;}
-    case 'правило':if(!arg){slashLocal('ℹ️ Вкажіть тему: `/правило укриття`');return true;}slashSay(`Поясни правило: ${arg}. Знайди його в матеріалах (search_library) і познач джерело.`);return true;
-    case 'кидок':{const r=pnRollExpr(arg||'d20');if(!r){slashLocal('ℹ️ Приклад: `/кидок 2d6+3`');return true;}pnLog(ch?.name||'Гравець','Кидок '+(arg||'d20'),r.txt,r.t);slashLocal(`🎲 **${ch?.name||'Гравець'}**: ${r.txt} = **${r.t}**`);return true;}
-    case 'огляд':slashSay(arg?`Я уважно оглядаю: ${arg}.`:'Я уважно оглядаю все навколо.');return true;
-    case 'атака':slashSay(arg?`Я атакую: ${arg}.`:'Я атакую найближчого ворога.');return true;
-    case 'розмова':slashSay(arg?`Я заговорюю з: ${arg}.`:'Я хочу поговорити з найближчим НПС.');return true;
-    case 'зілля':slashSay(arg?`Я використовую зілля: ${arg}.`:'Я використовую зілля.');return true;
+    case 'правило':if(!arg){slashLocal('ℹ️ Вкажіть тему: `/rule cover`');return true;}slashSay(slT(`Поясни правило: ${arg}. Знайди його в матеріалах (search_library) і познач джерело.`,`Explain the rule: ${arg}. Find it in the materials (search_library) and cite the source.`));return true;
+    case 'кидок':{const r=pnRollExpr(arg||'d20');if(!r){slashLocal('ℹ️ Приклад: `/roll 2d6+3`');return true;}pnLog(ch?.name||'Гравець','Кидок '+(arg||'d20'),r.txt,r.t);slashLocal(`🎲 **${ch?.name||'Гравець'}**: ${r.txt} = **${r.t}**`);return true;}
+    case 'огляд':slashSay(arg?slT(`Я уважно оглядаю: ${arg}.`,`I carefully examine: ${arg}.`):slT('Я уважно оглядаю все навколо.','I carefully look around.'));return true;
+    case 'атака':slashSay(arg?slT(`Я атакую: ${arg}.`,`I attack: ${arg}.`):slT('Я атакую найближчого ворога.','I attack the nearest enemy.'));return true;
+    case 'розмова':slashSay(arg?slT(`Я заговорюю з: ${arg}.`,`I start talking to: ${arg}.`):slT('Я хочу поговорити з найближчим НПС.','I want to talk to the nearest NPC.'));return true;
+    case 'зілля':slashSay(arg?slT(`Я використовую зілля: ${arg}.`,`I use the potion: ${arg}.`):slT('Я використовую зілля.','I use a potion.'));return true;
     case 'збереження':openSlots();return true;
     case 'аудит':openAudit();return true;
   }
@@ -4276,7 +4295,7 @@ function slashRun(c,arg){
 
 /* ==================== ПАПКА ЗБЕРЕЖЕННЯ: власна папка для кожної гри, перейменування разом із назвою ==================== */
 let campParent=null,campLock=false;
-const folderNameFor=n=>'DnD_'+(String(n||'Кампанія').replace(/[^\wа-яіїєґ0-9]+/gi,'_').replace(/^_+|_+$/g,'').slice(0,60)||'Кампанія');
+const folderNameFor=n=>'DnD_'+(String(n||'Campaign').replace(/[^\wа-яіїєґ0-9]+/gi,'_').replace(/^_+|_+$/g,'').slice(0,60)||'Campaign');
 async function parentOk(){
   if(!campParent)return false;
   try{if(await campParent.queryPermission({mode:'readwrite'})==='granted')return true;return (await campParent.requestPermission({mode:'readwrite'}))==='granted';}catch(e){return false;}
@@ -4335,6 +4354,70 @@ async function ensureCampFolder(sid=db.settings.slotId,name=db.settings.campaign
     console.warn(e);auditLog('system','перейменування папки',name,'error',e.message);toast('⚠️ Папку не вдалося перейменувати: '+e.message,'error');
   }finally{if(act){campLock=false;if(campDir)scheduleFolderSave();}}
 }
+
+/* ==================== МОВА ІНТЕРФЕЙСУ: Українська / English ==================== */
+const LANG='en'; // мова інтерфейсу фіксована; мова ШІ — окреме налаштування (db.settings.aiLang)
+const LOC=()=>LANG==='en'?'en-GB':'uk-UA';
+const TR_SRC="Майстер Підземель=Dungeon Master\nДМ=DM\nДМа=DM's\nДМом=DM\nДМу=DM\nГра=Game\nЧат з ДМом=Chat with DM\nЧат з Майстром Підземель=Chat with the Dungeon Master\nБій=Combat\nСвіт=World\nПерсонажі=Characters\nПерсонаж=Character\nНПС=NPCs\nКвести=Quests\nКвест=Quest\nБестіарій=Bestiary\nМатеріали=Materials\nБібліотека=Library\nЗаписи=Records\nХроніка=Chronicle\nКидки кубів=Dice rolls\nСистема=System\nНалаштування=Settings\nНалаштуваннях=Settings\nАвтозбереження активне=Autosave on\nПапку не вибрано=No folder selected\nклік=click\nЗбереження=Saves\nАудит=Audit\nЗберегти зараз=Save now\nЛист=Sheet\nAPI не налаштовано=API not configured\nAPI не підключено=API not connected\nОчистити=Clear\nКоманди=Commands\nНадіслати=Send\nновий рядок=new line\nПерсонажі гравців=Player characters\nНовий персонаж=New character\nСтворити з ШІ=Create with AI\nГерой з іншої гри=Hero from another game\nНепрохідні персонажі=Non-player characters\nНовий НПС=New NPC\nКвести та завдання=Quests and tasks\nНовий квест=New quest\nСвіт та локації=World and locations\nНова локація=New location\nНовий предмет=New item\nНове заклинання=New spell\nНовий монстр=New monster\nБібліотека матеріалів=Materials library\nВибрати папку materials=Choose materials folder\nСканувати=Scan\nПоточний бій=Current combat\nПочати бій=Start combat\nПочати новий бій=Start a new combat\nНаступний раунд=Next round\nЗавершити=End\nХроніка пригод=Adventure chronicle\nНовий запис=New entry\nЖурнал кидків=Roll log\nНалаштування кампанії=Campaign settings\nСканування папки=Scanning folder\nПідготовка=Preparing\nПапка порожня=Folder is empty\nПомилка сканування=Scan error\nПапку підключено=Folder connected\nОновити=Refresh\nВибрати=Choose\nБібліотека порожня=Library is empty\nПідтримуються=Supported\nта інші формати=and other formats\nДодайте файли в папку=Add files to the folder\nі натисніть=and click\nфайлів=files\nЛаскаво просимо до пригод!=Welcome to the adventure!\nЯ — ваш Майстер Підземель.=I am your Dungeon Master.\nНалаштуйте API у=Set up the API in\nщоб почати гру, або створіть персонажа у розділі=to start playing, or create a character in\nПідказка=Tip\nВикористовуйте команди=Use the commands\nтощо для швидкого доступу до функцій=etc. for quick access to features\nСтворіть першого героя вручну або разом з ШІ за вашим концептом=Create your first hero manually or together with AI from your concept\nНемає персонажів=No characters\nНемає НПС=No NPCs\nНемає квестів=No quests\nНемає локацій=No locations\nНемає заклинань=No spells\nНемає активних квестів=No active quests\nДодайте непрохідних персонажів вашого світу=Add non-player characters of your world\nСтворіть перше завдання для героїв=Create the first task for your heroes\nОпишіть світ вашої кампанії=Describe your campaign world\nІнвентар порожній=Inventory is empty\nБестіарій порожній=Bestiary is empty\nХроніка порожня=Chronicle is empty\nЗаписуйте важливі події вашої кампанії=Record important events of your campaign\nЖурнал порожній=Log is empty\nБій не активний=Combat is not active\nБій не триває=No combat in progress\nЗаписів немає=No entries\nСтворіть персонажа, щоб бачити його лист тут=Create a character to see their sheet here\nСкасувати=Cancel\nЗакрити=Close\nЗберегти=Save\nДодати=Add\nСтворити=Create\nВидалити=Delete\nРедагувати=Edit\nПропустити=Skip\nНазад=Back\nНазва=Name\nІм'я=Name\nГравець=Player\nРівень=Level\nРаса=Race\nКлас=Class\nВласник=Owner\nКампанія=Campaign\nНова кампанія=New campaign\nНотатки=Notes\nПримітки=Notes\nЛокація=Location\nСтатус=Status\nТип=Type\nОпис=Description\nВага=Weight\nДата=Date\nЦіль=Goal\nСтавлення=Attitude\nРоль=Role\nРоль/Професія=Role/Profession\nМотивація=Motivation\nСекрет=Secret\nВидавець=Giver\nПрогрес=Progress\nНагорода=Reward\nСесія=Session\nХід=Turn\nхід=turn\nРаунд=Round\nШвидкість=Speed\nШвидк=Speed\nІніціатива=Initiative\nІніц=Init\nЗдоров'я=Health\nНавички=Skills\nАтаки=Attacks\nАтака=Attack\nЗакляття=Spells\nЗаклинання=Spells\nЗаклинання та слоти=Spells and slots\nВміння=Abilities\nВміння та риси=Abilities and features\nРиса=Trait\nБіо=Bio\nОсновне=Main\nІнвентар=Inventory\nПредмети=Items\nПредмет=Item\nМонети=Coins\nГроші=Money\nСтани=Conditions\nСтан=Condition\nІнше=Other\nБез категорії=Uncategorized\nДодати в гру=Add to game\nСтворіть=Create\nНП=NP\nКЗ=AC\nБМ=PB\nСИЛ=STR\nСПР=DEX\nСТІ=CON\nІНТ=INT\nМУД=WIS\nХАР=CHA\nХарактеристики=Ability scores\nХарактеристика=Ability\nРятівний=Saving\nРятівні кидки=Saving throws\nРятівні кидки та навички=Saving throws and skills\nРятівний кидок=Saving throw\nБонус майстерності=Proficiency bonus\nБонус=Bonus\nПасивна уважність=Passive Perception\nПеревірка=Check\nКритичний успіх=Critical success\nКритичний провал=Critical failure\nАкробатика=Acrobatics\nАтлетика=Athletics\nОбман=Deception\nІсторія=History\nПроникливість=Insight\nЗалякування=Intimidation\nРозслідування=Investigation\nМагія=Arcana\nМедицина=Medicine\nПрирода=Nature\nСприйняття=Perception\nВиступ=Performance\nПереконання=Persuasion\nРелігія=Religion\nСпритність рук=Sleight of Hand\nПрихованість=Stealth\nВиживання=Survival\nПоводження з тваринами=Animal Handling\nПередісторія=Background\nКлас/Підклас=Class/Subclass\nСвітогляд=Alignment\nПортрет (emoji)=Portrait (emoji)\nНавички (з майстерством)=Skills (with proficiency)\nНавички (вільний текст)=Skills (free text)\nЧаклунство=Spellcasting\nШкода / тип=Damage / type\nШкода=Damage\nЗакляття, вміння, інвентар=Spells, abilities, inventory\nМайстерність (зброя, обладунки, інструменти) та мови=Proficiencies (weapons, armor, tools) and languages\nКонцепт персонажа=Character concept\nПобажання до класу/раси (необов'язково)=Class/race preferences (optional)\nРиси характеру=Personality traits\nІдеали=Ideals\nВади=Flaws\nЗовнішність=Appearance\nІсторія персонажа=Character backstory\nМайстерність=Proficiencies\nМови=Languages\nВік=Age\nЗріст=Height\nРедагувати лист=Edit sheet\nРедагувати персонажа=Edit character\nРедагувати НПС=Edit NPC\nРедагувати квест=Edit quest\nРедагувати локацію=Edit location\nРедагувати монстра=Edit monster\nРедагувати учасника=Edit participant\nРедагувати запис=Edit entry\nРедагувати предмет=Edit item\nРедагувати заклинання=Edit spell\nРедагувати вміння=Edit ability\nНове вміння=New ability\nНовий запис хроніки=New chronicle entry\nДодати учасника бою=Add combatant\nБезіменний=Unnamed\nЛист персонажа=Character sheet\nАктивний персонаж=Active character\nСтатус бою=Combat status\nАктивні квести=Active quests\nБіографію не заповнено=Biography is empty\nСтворити персонажа з ШІ=Create character with AI\nШІ думає=AI is thinking\nЛист готовий — перегляньте та збережіть=Sheet is ready: review and save it\nОпишіть концепт=Describe the concept\nГерої (необов'язково): візьміть уже створених=Heroes (optional): take already created ones\nСтворіть персонажа=Create a character\nсоюзник=ally\nСоюзник=Ally\nнейтрал=neutral\nворог=enemy\nВорог=Enemy\nживий=alive\nмертвий=dead\nзник=missing\nосновний=main\nпобічний=side\nособистий=personal\nвиконаний=completed\nпровалений=failed\nактивний=active\nСторона=Side\nКлючові НПС=Key NPCs\nПов'язані квести=Related quests\nВідомо гравцям=Known to players\nТаємниці ДМа (не показувати гравцям)=DM secrets (do not show to players)\nСекрет (тільки для ДМа)=Secret (DM only)\nЗовнішність і манера мови=Appearance and manner of speech\nСтатблок / ключові цифри=Stat block / key numbers\nСтосунки з іншими НПС=Relationships with other NPCs\nЗдібності=Abilities\nНазва (укр.)=Name (Ukrainian)\nНазва [англ.]=Name [English]\nCR (небезпека)=CR (challenge)\nАтаки (бонус і шкода)=Attacks (bonus and damage)\nОсобливі здібності=Special abilities\nСесія №=Session #\nДата в грі=In-game date\nПідсумок подій (5-10 речень)=Summary of events (5-10 sentences)\nКлючові рішення=Key decisions\nВідкриті нитки / питання=Open threads / questions\nНаступний крок=Next step\n^Час=Time\n^Хто=Who\n^Що=What\n^Кубик=Die\n^Результат=Result\n^Наслідок=Outcome\nКидок=Roll\nВаншот=One-shot\nНовий ваншот=New one-shot\nФормат гри=Game format\nНазва кампанії=Campaign name\nсоло=solo\nсоло з напарниками=solo with companions\nкілька гравців=multiple players\nТон=Tone\nПочатковий рівень=Starting level\nМежі комфорту=Comfort limits\nПравила=Rules\nМетод характеристик=Ability score method\nСистема прокачування=Leveling system\nПравила відпочинку=Rest rules\nКритичні влучання=Critical hits\nОпціональні правила=Optional rules\n4d6 відкинути найменший=4d6 drop lowest\nстандартний набір=standard array\nкупівля очок=point buy\nвіхи (milestone)=milestones\nШІ-модель=AI model\nДе працює модель=Where the model runs\nМодель=Model\nAPI ключ=API key\nАдреса=Address\nПеревірити=Test\nЗнайти моделі=Find models\nПапка кампанії=Campaign folder\nОбрати / змінити папку=Choose / change folder\nІнструкція для ШІ=AI instructions\nВідновити вбудовану=Restore built-in\nДані=Data\nЖурнал аудиту=Audit log\nЕкспорт .db=Export .db\nІмпорт .db=Import .db\nСкинути все=Reset all\nЗберегти налаштування=Save settings\nЕкспорт=Export\nІмпорт=Import\nНова назва=New name\nНазва=Name\nКопія=Copy\nЕкспорт бази=Database export\nФт=Ft\nфт=ft\nфнт=lb\nКБ=KB\nМБ=MB\nРів=Lv\nрівень=level\nвикористано=used\nКлітинка=Cell\nВага (фнт)=Weight (lb)\nКількість=Quantity\nК-сть=Qty\nНалашт=Attuned\nКонц=Conc.\nНалаштований=Attuned\nМагічний=Magical\nЕкіпіровано=Equipped\nПідготовлене=Prepared\nСтан / заряди=Condition / charges\nВикористати=Use\nКастувати=Cast\nВідпочинок=Rest\nКороткий відпочинок=Short rest\nДовгий відпочинок=Long rest\nЯкий слот витратити?=Which slot to spend?\nКонцентрація=Concentration\nРитуал=Ritual\nШкола=School\nДжерело=Source\nЧас накладання=Casting time\nДистанція=Range\nКомпоненти=Components\nТривалість=Duration\nВідновлення=Recovery\nВикористань=Uses\nОпис і властивості=Description and properties\nОпис і ефект=Description and effect\nСмерть=Death\nНатхнення=Inspiration\nХарактеристики · клік кидає перевірку=Ability scores · click to roll a check\nСтани (напр. Отруєний)=Conditions (e.g. Poisoned)\nКинути перевірку=Roll a check\nЛікування=Healing\nВідновлює слоти=Restores slots\nШирше / вужче=Wider / narrower\nСписок команд=Command list\nОпишіть дію персонажа... або введіть / для команд=Describe your character's action... or type / for commands\nЗбереження: кампанії та ваншоти=Saves: campaigns and one-shots\nналаштовано=attuned\nСлоти=Slots\nКонцентрація:=Concentration:\nпорожньо=empty\nПорожньо=Empty\nРівень=Level\nІніціатива:=Initiative:\nРаунд=Round\nЖурнал бою=Combat log\nПрибрати тіла=Remove bodies\nРучне керування (я сам Майстер)=Manual control (I am the Master)\nНемає активного бою=No active combat\nШІ-ДМ сам визначить початок бою за ходом гри. За потреби можна запустити вручну.=The AI DM will decide when combat starts. You can start it manually if needed.\nСіткою керує ШІ-ДМ: він розставляє й рухає токени за правилами.=The AI DM controls the grid: it places and moves tokens according to the rules.\nРучний режим: клік по токену, потім по порожній клітинці. Рух перевіряється за правилами.=Manual mode: click a token, then an empty cell. Movement is checked against the rules.\nНаступний хід=Next turn\nУчасник=Participant\nСтіна=Wall\nВода=Water\nУкриття=Cover\nСкладна місцевість=Difficult terrain\nНебезпека=Hazard\nДвері=Door\nПерешкода=Obstacle\nзелена рамка: союзники=green border: allies\nчервона рамка: вороги=red border: enemies\nзолоте сяйво: чий хід=golden glow: whose turn\nпереможений ворог (тіло не заважає руху)=defeated enemy (the body does not block movement)\nсоюзник без свідомості (0 HP)=unconscious ally (0 HP)\nсмужка під токеном: HP=bar under the token: HP\nПереможені=Defeated\nДія=Action\nБонусна дія=Bonus action\nРух=Movement\nРеакція=Reaction\nРивок=Dash\nВідступ=Disengage\nХід:=Turn:\nГерой=Hero\nСвіжий старт (повне HP, слоти й вміння, без станів)=Fresh start (full HP, slots and abilities, no conditions)\nОберіть героїв зі збережень: вони додадуться в=Choose heroes from saves: they will be added to\nпоточну=the current\nГероїв у інших збереженнях немає=There are no heroes in other saves\nповідомлень=messages\nзбережено=saved\nНазва=Name\nКопія створена=Copy created\nактивне=active\nкампанія=campaign\nваншот=one-shot\nГрати=Play\nВидалити збереження=Delete save\nКожне збереження — окрема гра зі своїм чатом, світом, НПС, квестами та героями.=Each save is a separate game with its own chat, world, NPCs, quests and heroes.\nПоточна гра зберігається автоматично; API-налаштування спільні для всіх слотів.=The current game is saved automatically; API settings are shared across all slots.\nЖурнал аудиту та доступ ШІ=Audit log and AI access\nЧитання папки кампанії=Reading the campaign folder\nЗапис у папку кампанії=Writing to the campaign folder\nМатеріали бібліотеки=Library materials\nЗміни гри від ШІ (HP, бій, інвентар…)=Game changes by AI (HP, combat, inventory…)\nДозволено=Allowed\nЗаборонено=Forbidden\nЗ підтвердженням=With confirmation\nУсе=All\nЧитання=Reading\nЗапис=Writing\nЗміни гри=Game changes\nЗапити до ШІ=Requests to AI\nВідмови й помилки=Denials and errors\nПерегляд файлів=Viewing files\nЧитання файлу=Reading a file\nЗапис файлу=Writing a file\nПошук у матеріалах=Searching materials\nЧитання матеріалу=Reading a material\nЗміна стану гри=Game state change\nзапит до ШІ=request to AI\nслужбовий запит до ШІ=service request to AI\nдоступ до папки=folder access\nбаза кампанії=campaign database\nзміна дозволу ШІ=AI permission change\nполя=fields\nок=ok\nвідмова=denied\nпомилка=error\nЕкспорт=Export\nОчистити журнал аудиту?=Clear the audit log?\nПоказано до 200 останніх записів (усього зберігається до 300). Журнал належить поточному збереженню гри.=Showing up to the 200 latest entries (up to 300 are stored). The log belongs to the current game save.\nПоказати лист персонажа=Show the character sheet\nПредмети персонажа=Character items\nЩо відомо про НПС=What is known about an NPC\nСтан поточного бою=Current combat state\nПереказ попередніх подій=Recap of previous events\nДії=Actions\nОглянути місце чи предмет=Examine a place or item\nАтакувати=Attack\nЗаговорити з НПС=Talk to an NPC\nВикористати зілля=Use a potion\nКороткий або довгий відпочинок=Short or long rest\nКинути кубики=Roll dice\nПояснити правило з джерел=Explain a rule from the sources\nЗберегти гру=Save the game\nЗберегти й завершити сесію=Save and end the session\nСлоти збережень=Save slots\nЖурнал аудиту й доступ ШІ=Audit log and AI access\n^ім'я=name\n^що=what\n^ціль=target\n^з ким=with whom\n^яке=which\n^тема=topic\n^кубики=dice\n^вибір=select\n^вставити=insert\n^закрити=close\n^або=or\nСкасувати=Cancel\nДочекайтесь відповіді ДМа=Wait for the DM's reply\n✓ Персонажа збережено=✓ Character saved\nГру збережено=Game saved\nВсі дані записано в базу=All data has been written to the database\nБазу даних експортовано=Database exported\nБазу даних імпортовано=Database imported\nПомилка імпорту=Import error\nПомилка вибору папки=Folder selection error\nСпочатку виберіть папку=Choose a folder first\nФайл видалено з бази=File removed from the database\nЧат очищено=Chat cleared\nВкажіть назву квесту=Enter the quest title\nВкажіть назву локації=Enter the location name\nВкажіть назву монстра=Enter the monster name\nВкажіть назву предмета=Enter the item name\nВкажіть назву заклинання=Enter the spell name\nВкажіть назву=Enter a name\nВкажіть ім'я персонажа=Enter the character name\nВкажіть підсумок подій=Enter a summary of events\nВкажіть модель=Enter a model\nабо натисніть «Знайти моделі»=or click “Find models”\nБій розпочато=Combat started\nЗавершити бій?=End combat?\nБій завершено=Combat ended\nІніціативу перекинуто=Initiative rerolled\nВидалити запис?=Delete this entry?\nОчистити журнал кидків?=Clear the roll log?\nНалаштування збережено=Settings saved\nВсі дані скинуто=All data has been reset\nСпочатку підключіть ШІ у налаштуваннях=Connect the AI in Settings first\nШІ завершив бій=The AI ended the combat\nШІ розпочав бій!=The AI started a combat!\nЗапис у папку=Writing to the folder\nДоступ відновлено=Access restored\nДоступ не надано=Access not granted\nШукаю моделі=Searching for models\nНе вдалося отримати список моделей=Could not get the list of models\nВведіть API ключ=Enter the API key\nВкажіть endpoint=Enter the endpoint\nПеревірка з'єднання=Testing the connection\nЗ'єднання працює! Не забудьте зберегти налаштування.=Connection works! Don't forget to save the settings.\nТіла прибрано=Bodies removed\nСтан гри оновлено автоматично=Game state updated automatically\nНемає вільних слотів потрібного рівня=No free slots of the required level\nВикористання вичерпано=Uses exhausted\nОберіть героя=Choose a hero\nЗамінити існуючих героїв=Replace existing heroes\nЗбереження не знайдено=Save not found\nЗбереження пошкоджено=Save is corrupted\nНемає місця у сховищі браузера=No space left in browser storage\nКопію створено=Copy created\nЗбереження експортовано=Save exported\nЗбереження імпортовано=Save imported\nІмпорт=Import\nПапку перейменовано=Folder renamed\nПапку не вдалося перейменувати=Could not rename the folder\nДодано героїв=Heroes added\nЗавантажено=Loaded\nназавжди? Герої з нього зникнуть (їх можна спершу перенести в іншу гру)=forever? Its heroes will disappear (you can move them to another game first)\nШІ хоче записати файл=The AI wants to write the file\nсимволів=characters\nДозволити?=Allow?\nНова назва:=New name:\nВидалити персонажа=Delete character\nВидалити НПС=Delete NPC\nВидалити квест=Delete quest\nВидалити локацію=Delete location\nУВАГА! Це видалить ВСІ дані кампанії. Продовжити?=WARNING! This will delete ALL campaign data. Continue?\nТочно? Це незворотньо!=Are you sure? This cannot be undone!\nОчистити історію чату?=Clear the chat history?\nДані персонажів, квестів тощо залишаться=Characters, quests, etc. will remain\nВидалити файл з бази даних?=Delete the file from the database?\nФайл залишиться в папці=The file will remain in the folder\nВаш браузер не підтримує вибір папок. Використовуйте Chrome/Edge 86+=Your browser does not support folder selection. Use Chrome/Edge 86+\nБібліотеку оновлено=Library updated\nвибрано=selected\nЗнайдено моделей=Models found\nОбрано=Selected\nПомилка=Error\nПомилка збереження=Save error\nПапку кампанії не вибрано=Campaign folder is not selected\nНемає персонажів=No characters\nВАЖЛИВО=IMPORTANT\nЛист персонажа:=Character sheet:\nАктивні квести:=Active quests:\nРаніше в нашій пригоді:=Previously in our adventure:\nІнвентар:=Inventory:\nНПС не знайдено=NPC not found\nПерсонажів ще не створено=No characters have been created yet\nНевідома команда=Unknown command\nВведіть команду=Enter a command\nКастує=Casts\nПапка кампанії (.db)=Campaign folder (.db)\nПапку не вибрано: дані зберігаються лише в браузері.=No folder selected: data is stored in the browser only.\nДані пишуться у файли .db автоматично після кожної дії.=Data is written to .db files automatically after every action.\nНазва папки збігається з назвою гри й змінюється разом із нею.=The folder name matches the game name and changes with it.\nПапку було вибрано напряму, тому її назва не змінюється.=The folder was chosen directly, so its name does not change.\nНадсилається ШІ з кожним запитом і зберігається у файлі instruction.md в папці кампанії. Можна замінити повним текстом.=Sent to the AI with every request and stored in instruction.md in the campaign folder. You can replace it with the full text.\nІнтервал автозбереження (сек)=Autosave interval (sec)\nПапка кампанії підключена=Campaign folder connected\nПапка кампанії=Campaign folder\nОберіть директорію: у ній програма створить окрему папку кампанії.=Choose a directory: the app will create a separate campaign folder in it.\nРаніше обрана папка=Previously selected folder\nВідновити доступ=Restore access\nОбрати папку=Choose folder\nУсі дані (персонажі, НПС, квести, інвентар, бій, хроніка тощо) зберігатимуться там у файлах=All data (characters, NPCs, quests, inventory, combat, chronicle, etc.) will be stored there in files\nякі може читати ШІ. API-ключ у папку не записується.=which the AI can read. The API key is not written to the folder.\nПоле=Field\nШкода та атаки=Damage and attacks\nЗберегти і закрити=Save and close\nНевірна структура=Invalid structure\nВласний світ=Custom world\nгероїчне фентезі=heroic fantasy\n1-й день, 1-й місяць=day 1, month 1\nстандартні=standard\nмісто, підземелля, ліс, храм=city, dungeon, forest, temple\nвимкнено=off\nувімкнено=on\n^так=yes\n^ні=no\n^Так=Yes\n^Ні=No\nподвійні кубики=double dice\nприродна 20=natural 20\nHP поточні=HP current\nHP макс=HP max\nКонтекст=Context\nключ API не включено=API key not included\nВкажіть тему=Specify a topic\nПриклад=Example\nдрукує=is typing\nрядки з «- » стануть списком=lines starting with “- ” become a list\nзаговір=cantrip\nбез обмежень=unlimited\nпорожній рядок=blank line\nновий абзац=new paragraph\nсписок=list\nжирний=bold\n↑↓ вибір · Enter або Tab — вставити · Esc — закрити=↑↓ select · Enter or Tab — insert · Esc — close\nПапка називається=The folder is named\nа не=not\nПродовжити?=Continue?\nПапку=Folder\nВибір папки потребує Chrome/Edge. Дані зберігаються лише в браузері.=Folder selection requires Chrome/Edge. Data is stored in the browser only.\nШІ=AI\nШІ-модель=AI model\nКлюч=Key\nЛокально=Local\nІнший=Other\nсумісний=compatible\nзброя=weapon\nобладунок=armor\nщит=shield\nсвиток=scroll\nінструмент=tool\nспорядження=gear\nскарб=treasure\nексп=exp\nМоя кампанія=My campaign\nімпорт героїв=heroes imported\nслот: завантажено=slot loaded\nслот: видалено=slot deleted\nпапку збереження перейменовано=save folder renamed\nперейменування папки=folder renaming\nзапис застосунку в папку=app write to folder\nавтовитягування=auto-extraction\nкористувач надав читання й запис=user granted read and write access\nдоступ відновлено користувачем=access restored by user\nдозвіл браузера чинний=browser permission is valid\nзміни стану від ШІ вимкнено користувачем=AI state changes are disabled by the user\nжурнал аудиту захищено від запису=the audit log is write-protected\nкористувач відхилив запит=user rejected the request\nжурнал очищено користувачем=log cleared by user\nвимкнено користувачем у налаштуваннях доступу=disabled by the user in the access settings\nЦе не збереження гри=This is not a game save\nБій розпочато (визначено ШІ)=Combat started (detected by the AI)\nкидає ДМ автоматично=rolled by the DM automatically\nДМ замовк=The DM fell silent\nВ, С, М=V, S, M\nмиттєво=instant\nЗамовляння=Cantrips\nУ полі шкоди немає кубиків=There are no dice in the damage field\nнапр=e.g.\nІніціатива (кидає ДМ автоматично)=Initiative (rolled by the DM automatically)\nПорядок ходів=Turn order\nПершим ходить=Goes first\nПомилка запису в=Write error in\nЛаскаво просимо до пригод=Welcome to the adventure";
+const TR_MAP=new Map(),TR_EX=new Map(),CYR=/[А-Яа-яІіЇїЄєҐґ]/,TR_SKIP='script,style,textarea,input,[data-notr],.dm-msg,.player-msg';
+let TR_RE=null;
+function trBuild(){
+  TR_SRC.split('\n').forEach(l=>{
+    const i=l.indexOf('=');if(i<1)return;let k=l.slice(0,i).trim();const v=l.slice(i+1).trim();if(!k)return;
+    const ex=k[0]==='^';if(ex)k=k.slice(1);const M=ex?TR_EX:TR_MAP;
+    M.set(k,v);
+    if(/[А-ЯІЇЄҐ]/.test(k[0])){const lk=k[0].toLowerCase()+k.slice(1);if(!M.has(lk))M.set(lk,/^[A-Z][a-z]/.test(v)?v[0].toLowerCase()+v.slice(1):v);}
+  });
+  const keys=[...TR_MAP.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  TR_RE=new RegExp('(?<![А-Яа-яІіЇїЄєҐґ])(?:'+keys.join('|')+')(?![А-Яа-яІіЇїЄєҐґ])','g');
+}
+function trStr(s){s=String(s);const t=s.trim();if(TR_EX.has(t))return s.replace(t,TR_EX.get(t));return TR_RE?s.replace(TR_RE,m=>TR_MAP.get(m)??m):s;}
+function trText(n){
+  if(n.__en!==undefined&&n.nodeValue===n.__en)return;
+  const v=n.nodeValue;if(!CYR.test(v))return;
+  const p=n.parentElement;if(!p||p.closest(TR_SKIP))return;
+  const t=trStr(v);if(t===v)return;
+  if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',v.trim());
+  n.__uk=v;n.__en=t;n.nodeValue=t;
+}
+function trAttr(el,a){
+  const v=el.getAttribute(a);if(!v||!CYR.test(v)||el.closest(TR_SKIP.replace('input,','')))return;
+  el.__ua=el.__ua||{};if(el.__ua[a]&&el.__ua[a].en===v)return;
+  const t=trStr(v);if(t!==v){el.__ua[a]={uk:v,en:t};el.setAttribute(a,t);}
+}
+function trTree(root){
+  if(LANG!=='en'||!TR_RE)return;
+  if(root.nodeType===3){trText(root);return;}
+  if(root.nodeType!==1)return;
+  ['placeholder','title'].forEach(a=>{if(root.hasAttribute&&root.hasAttribute(a))trAttr(root,a);});
+  root.querySelectorAll?.('[placeholder],[title]').forEach(e=>['placeholder','title'].forEach(a=>{if(e.hasAttribute(a))trAttr(e,a);}));
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))trText(n);
+}
+const TR_TITLE=document.title;
+const trObs=new MutationObserver(ms=>{
+  if(LANG!=='en')return;
+  ms.forEach(m=>{
+    if(m.type==='characterData')trText(m.target);
+    else if(m.type==='attributes')trAttr(m.target,m.attributeName);
+    else m.addedNodes.forEach(trTree);
+  });
+});
+trBuild();
+trObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title']});
+{const _cf=window.confirm.bind(window),_pr=window.prompt.bind(window);
+ window.confirm=m=>_cf(LANG==='en'?trStr(String(m)):m);
+ window.prompt=(m,d)=>_pr(LANG==='en'?trStr(String(m)):m,d);}
+document.documentElement.lang='en';document.title=trStr(TR_TITLE);trTree(document.body);
+/* ---- ШІ відповідає обраною мовою ---- */
+function langNote(){
+  const L=db.settings.aiLang||'Ukrainian';
+  return `## LANGUAGE (highest priority)\nThe player chose ${L} as the language of the game. ALWAYS write every reply, narration, dialogue, rules explanation and every text you generate (character sheets, NPCs, quests, log lines, chronicle entries) in ${L}. Use the official ${L} names of spells, classes, monsters, conditions and rules when they exist; otherwise use the English name. The instructions below are written in Ukrainian: follow them, but write your output in ${L}. Keep JSON field names, slash-command names, the Ukrainian skill names used as JSON keys (e.g. in skillProf) and the <dm_state> format exactly as specified.\n\n`;
+}
+/* ---- slash-команди англійською ---- */
+const CMD_EN={'лист':'sheet','інвентар':'inventory','заклинання':'spells','квести':'quests','нпс':'npc','бій':'combat','раніше':'recap','огляд':'look','атака':'attack','розмова':'talk','зілля':'potion','відпочинок':'rest','кидок':'roll','правило':'rule','збереж':'save','пауза':'pause','збереження':'saves','аудит':'audit','налаштування':'settings'};
+const CMD_REV=Object.fromEntries(Object.entries(CMD_EN).map(([k,v])=>[v,k]));
+const slashName=c=>LANG==='en'?(CMD_EN[c]||c):c;
+const slashNorm=v=>v.replace(/^\/(npc|roll)(\s)/i,(m,c,sp)=>'/'+(c.toLowerCase()==='npc'?'нпс':'кидок')+sp);
 
 init();
 </script>
